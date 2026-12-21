@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amable Mind · Diálogo de voces</title>
+  <meta name="description" content="Amable Mind: diálogo de voces (Hal y Sidra Stone). Escucha a las dos partes de ti sin reprimir ninguna." />
+  <meta name="theme-color" content="#F6F3EC" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-title" content="Amable Mind" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'serif'],
+          },
+          colors: {
+            sandBg: '#F6F3EC',
+            creamCard: '#FCFBF8',
+            terracotta: {
+              50: '#FDF4EE',
+              100: '#F9E4D6',
+              200: '#F1C6AA',
+              500: '#C46841',
+              600: '#A95330',
+              700: '#863F22',
+            },
+            tealVoice: {
+              50: '#F0F7F7',
+              100: '#DCECEB',
+              200: '#B8D8D6',
+              500: '#3B7574',
+              600: '#2E5E5D',
+              700: '#224747',
+            },
+            egoNeutral: {
+              50: '#FAF7F1',
+              100: '#F1EAD9',
+              200: '#E2D3B5',
+              500: '#8E734B',
+              600: '#725A38',
+              700: '#493A23',
+            },
+            warmCharcoal: '#272522'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F3EC;
+      color: #272522;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fade-view {
+      animation: fadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mic-pulse {
+      animation: pulseMic 1.3s infinite;
+    }
+    @keyframes pulseMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(196, 104, 65, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(196, 104, 65, 0); }
+    }
+    .orb-speak {
+      animation: orbSpeak 1.7s ease-in-out infinite;
+    }
+    .orb-listen {
+      animation: orbListen 1.25s ease-in-out infinite;
+    }
+    .orb-bowl {
+      animation: orbBowl 2.8s ease-in-out infinite;
+    }
+    @keyframes orbSpeak {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    @keyframes orbListen {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 117, 116, 0.38); }
+      50% { transform: scale(1.09); box-shadow: 0 0 0 18px rgba(59, 117, 116, 0); }
+    }
+    @keyframes orbBowl {
+      0%, 100% { transform: scale(0.96); opacity: 0.78; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] {
+      accent-color: #725A38;
+    }
+
+    /* ===== Rasgos comunes de la familia Amable ===== */
+    /* Bienvenida: logotipo, nombre, versión y sellos; se salta tocando */
+    .splash { position: fixed; inset: 0; z-index: 80; background: #F6F3EC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transition: opacity .45s ease; cursor: pointer; }
+    .splash.fuera { opacity: 0; pointer-events: none; }
+    .splash-logo { width: 132px; height: 132px; animation: logoIn .7s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes logoIn { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+    .marca { font-family: 'Lora', serif; font-size: 34px; line-height: 40px; color: #272522; font-weight: 500; }
+    .marca b { font-weight: 600; color: #A95330; }
+    .splash-sub { font-size: 13px; color: #78716c; margin-top: -8px; }
+    .splash-ver { position: absolute; right: 16px; bottom: 14px; font-size: 11px; color: #a8a29e; }
+
+    /* Sellos «by Práctica Integral» + «with Grow Panel» (código de Grow PANEL/SELLO.md; app clara: icono sin fondo) */
+    .sellos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    .pi-seal,.gp-seal{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.3px;
+      line-height:16px;white-space:nowrap;color:#78716c;border:1px solid #D6CFC2;border-radius:999px;padding:6px 12px;text-decoration:none;background:#FCFBF8}
+    .pi-seal::before{content:"";width:18px;height:16px;flex:none;border-radius:4px;
+      background:transparent url(https://gcalabro12.github.io/Grow-Panel/logo-pi-sello.png) no-repeat center/contain}
+    .gp-seal svg{width:14px;height:14px;flex:none}
+    .pi-seal:hover{border-color:#4ADE80}
+    .gp-seal:hover{border-color:#8b5cf6}
+
+    /* Barra fija de las pantallas (no en el Inicio): «<» volver a la anterior, logotipo y nombre de la pantalla */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 35; background: #FCFBF8; border-bottom: 1px solid #E2D9C8; box-shadow: 0 4px 14px rgba(39,37,34,0.08); }
+    .navbar-in { max-width: 32rem; margin: 0 auto; min-height: 60px; display: flex; align-items: center; gap: 10px; padding: 6px 14px; box-sizing: border-box; }
+    .nav-back { width: 40px; height: 40px; min-width: 40px; border: 0; border-radius: 10px; background: #493A23; color: #fff; display: grid; place-items: center; flex: none; box-shadow: 0 2px 8px rgba(39,37,34,0.25); }
+    .nav-back:active { transform: scale(.95); }
+    .nav-back svg { width: 22px; height: 22px; }
+    .nav-logo { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+    .nav-title { font-family: 'Lora', serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #272522; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+    body.has-nav { padding-top: 60px; }
+
+    /* Inicio: arriba el botón de Grow Panel y el menú ☰; la versión, pequeña */
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 0; }
+    .menu-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #E2D9C8; background: #FCFBF8; color: #493A23; display: grid; place-items: center; }
+    .menu-btn svg { width: 22px; height: 22px; }
+    .ver-pill { font-size: 11px; color: #a8a29e; text-align: right; padding: 2px 16px 0; }
+    .home-op { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px; border-radius: 20px; border: 1px solid #E2D9C8; background: #FCFBF8; box-shadow: 0 1px 2px rgba(39,37,34,.05); transition: transform .15s; }
+    .home-op:active { transform: scale(.99); }
+    .home-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+    .home-ico svg { width: 24px; height: 24px; }
+
+    /* Menú ☰ (panel lateral) */
+    .menu-fondo { position: fixed; inset: 0; z-index: 60; background: rgba(39,37,34,.35); }
+    .menu-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 61; width: min(82vw, 320px); background: #F6F3EC; border-left: 1px solid #E2D9C8; padding: 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: -8px 0 24px rgba(39,37,34,.15); overflow-y: auto; }
+    .menu-panel button.mi { width: 100%; text-align: left; padding: 12px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: #272522; display: flex; align-items: center; gap: 10px; }
+    .menu-panel button.mi:hover { background: #F1EAD9; }
+    .menu-panel button.mi svg { width: 20px; height: 20px; color: #725A38; flex: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center selection:bg-egoNeutral-200 selection:text-warmCharcoal">
+
+  <!-- BIENVENIDA: logotipo, nombre, versión y sellos (se salta tocando) -->
+  <div class="splash" id="splash" onclick="cerrarSplash()">
+    <svg class="splash-logo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="30" fill="#C46841"/><circle cx="74" cy="60" r="30" fill="#3B7574"/><path d="M60 33.47A30 30 0 0 1 60 86.53A30 30 0 0 1 60 33.47Z" fill="#8E734B"/></svg>
+    <div class="marca"><b>Amable</b> Mind</div>
+    <div class="splash-sub">Diálogo de voces · Hal y Sidra Stone</div>
+    <div class="sellos" onclick="event.stopPropagation()">
+      <a class="pi-seal" href="https://practicaintegral.club" target="_blank" rel="noopener">by Práctica Integral</a>
+      <a class="gp-seal" href="https://practicaintegral.club/grow-panel/" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 256L110.2 55.4A248 248 0 0 1 401.8 55.4Z" fill="#f59e0b"/><path d="M256 256L401.8 55.4A248 248 0 0 1 491.9 332.6Z" fill="#0f766e"/><path d="M256 256L491.9 332.6A248 248 0 0 1 256.0 504.0Z" fill="#8b5cf6"/><path d="M256 256L256.0 504.0A248 248 0 0 1 20.1 332.6Z" fill="#3b82f6"/><path d="M256 256L20.1 332.6A248 248 0 0 1 110.2 55.4Z" fill="#ef4444"/><path d="M256 256L109.1 53.7" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L402.9 53.7" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L493.8 333.3" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L256.0 506.0" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L18.2 333.3" stroke="#fff" stroke-width="7" fill="none"/><circle cx="256" cy="256" r="130" fill="#fff"/><circle cx="256" cy="256" r="98" fill="#6b7280"/></svg>with Grow Panel</a>
+    </div>
+    <div class="splash-ver" id="splashVer"></div>
+  </div>
+
+  <!-- BARRA FIJA de las pantallas (no en el Inicio): «<» volver a la anterior, logotipo y nombre de la pantalla -->
+  <div class="navbar hidden" id="navbar">
+    <div class="navbar-in">
+      <button class="nav-back" id="navBack" type="button" onclick="volverAtras()" aria-label="Volver a la página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <img class="nav-logo" src="icon-192.png" alt="Amable Mind">
+      <span class="nav-title" id="navTitle"></span>
+    </div>
+  </div>
+
+  <!-- MENÚ ☰ -->
+  <div class="menu-fondo hidden" id="menuFondo" onclick="abrirMenu(false)"></div>
+  <nav class="menu-panel hidden" id="menuPanel" aria-label="Menú">
+    <div class="flex items-center justify-between mb-2">
+      <span class="font-serif text-lg font-semibold text-warmCharcoal">Menú</span>
+      <button type="button" onclick="abrirMenu(false)" class="p-2 rounded-full hover:bg-stone-200/70 text-stone-600" aria-label="Cerrar">✕</button>
+    </div>
+    <button type="button" class="mi" onclick="abrirMenu(false); irAlInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+    <button type="button" class="mi" onclick="abrirMenu(false); requestNewDialogue()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo diálogo</button>
+    <button type="button" class="mi" onclick="abrirMenu(false); toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Historial</button>
+    <button type="button" class="mi" onclick="playTibetanBowl()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0zM9 21h6M12 9V4"/></svg>Escuchar el cuenco</button>
+    <details class="mt-2 px-3 py-2 rounded-xl bg-creamCard border border-stone-200 text-xs text-stone-600 leading-relaxed">
+      <summary class="font-semibold text-warmCharcoal cursor-pointer">Cómo funciona</summary>
+      <p class="mt-2">Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…</p>
+      <p class="mt-2">Con el método de Hal y Sidra Stone escuchas a cada voz por turnos, con preguntas abiertas y sin elegir ganadora. Al final, desde el centro (el «Ego Consciente»), buscas cómo pueden convivir las dos.</p>
+      <p class="mt-2">Todo se guarda solo en este dispositivo.</p>
+    </details>
+    <div class="mt-auto pt-4 text-[11px] text-stone-400" id="menuVer"></div>
+  </nav>
+
+  <!-- Contenedor Móvil -->
+  <div class="w-full max-w-lg min-h-screen flex flex-col bg-sandBg relative shadow-sm">
+
+    <!-- INICIO -->
+    <section id="homeScreen" class="hidden flex-1 flex flex-col">
+      <div class="topbar">
+        <span id="grow-panel-boton"></span>
+        <button class="menu-btn" id="menuBtn" type="button" onclick="abrirMenu(true)" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.2h16M4 12h16M4 17.8h16"/></svg></button>
+      </div>
+      <div class="ver-pill" id="verPill"></div>
+
+      <div class="flex-1 flex flex-col px-5 pb-6">
+        <div class="flex flex-col items-center text-center mt-2">
+          <svg class="w-24 h-24" viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="30" fill="#C46841"/><circle cx="74" cy="60" r="30" fill="#3B7574"/><path d="M60 33.47A30 30 0 0 1 60 86.53A30 30 0 0 1 60 33.47Z" fill="#8E734B"/></svg>
+          <h1 class="marca mt-1"><b>Amable</b> Mind</h1>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-stone-400 mt-0.5">kind mind</p>
+          <p class="text-sm text-stone-600 mt-3 leading-relaxed max-w-xs">Escucha a las dos partes de ti que tiran en direcciones distintas, sin reprimir ninguna.</p>
+        </div>
+
+        <div class="space-y-3 mt-6">
+          <button type="button" class="home-op" onclick="empezarDialogo()">
+            <span class="home-ico bg-terracotta-100 text-terracotta-700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8.5" cy="12" r="5.5"/><circle cx="15.5" cy="12" r="5.5"/></svg></span>
+            <span class="min-w-0">
+              <span class="block font-serif text-base font-semibold text-warmCharcoal" id="homeDialogoTxt">Diálogo de voces</span>
+              <span class="block text-xs text-stone-500 mt-0.5">Nombra dos energías y escucha a cada una por turnos.</span>
+            </span>
+          </button>
+          <button type="button" class="home-op" onclick="manosLibresDesdeInicio()">
+            <span class="home-ico bg-tealVoice-100 text-tealVoice-700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg></span>
+            <span class="min-w-0">
+              <span class="block font-serif text-base font-semibold text-warmCharcoal">Manos libres</span>
+              <span class="block text-xs text-stone-500 mt-0.5">Te pregunta en voz alta y escucha tu respuesta, con el cuenco entre turnos.</span>
+            </span>
+          </button>
+          <button type="button" class="home-op" onclick="toggleHistoryModal(true)">
+            <span class="home-ico bg-egoNeutral-100 text-egoNeutral-700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-serif text-base font-semibold text-warmCharcoal">Historial <span id="historyBadge" class="hidden align-middle bg-egoNeutral-100 text-egoNeutral-700 px-1.5 rounded-full text-[10px] font-sans font-semibold">0</span></span>
+              <span class="block text-xs text-stone-500 mt-0.5">Tus diálogos guardados en este dispositivo.</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="sellos mt-auto pt-8">
+          <a class="pi-seal" href="https://practicaintegral.club" target="_blank" rel="noopener">by Práctica Integral</a>
+          <a class="gp-seal" href="https://practicaintegral.club/grow-panel/" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 256L110.2 55.4A248 248 0 0 1 401.8 55.4Z" fill="#f59e0b"/><path d="M256 256L401.8 55.4A248 248 0 0 1 491.9 332.6Z" fill="#0f766e"/><path d="M256 256L491.9 332.6A248 248 0 0 1 256.0 504.0Z" fill="#8b5cf6"/><path d="M256 256L256.0 504.0A248 248 0 0 1 20.1 332.6Z" fill="#3b82f6"/><path d="M256 256L20.1 332.6A248 248 0 0 1 110.2 55.4Z" fill="#ef4444"/><path d="M256 256L109.1 53.7" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L402.9 53.7" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L493.8 333.3" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L256.0 506.0" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L18.2 333.3" stroke="#fff" stroke-width="7" fill="none"/><circle cx="256" cy="256" r="130" fill="#fff"/><circle cx="256" cy="256" r="98" fill="#6b7280"/></svg>with Grow Panel</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLAS DEL DIÁLOGO -->
+    <div id="appArea" class="hidden flex-1 flex flex-col">
+
+    <!-- PESTAÑAS PRINCIPALES -->
+    <nav class="px-4 pt-3 pb-1">
+      <div class="grid grid-cols-3 gap-1.5 bg-stone-200/60 p-1 rounded-2xl">
+        <button type="button" id="tabBtn1" onclick="goToView(1)" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition text-center">
+          1. Polaridades
+        </button>
+        <button type="button" id="tabBtn2" onclick="goToView(2)" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition text-center">
+          2. Diálogo & Voz
+        </button>
+        <button type="button" id="tabBtn3" onclick="goToView(3)" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition text-center">
+          3. Coexistencia
+        </button>
+      </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="flex-1 flex flex-col px-4 pt-3 pb-24">
+
+      <!-- =============================================================== -->
+      <!-- VISTA 1: CONFIGURACIÓN DE POLARIDADES Y ETIQUETAS STONE          -->
+      <!-- =============================================================== -->
+      <section id="view1" class="fade-view flex-1 flex flex-col space-y-4">
+        <div>
+          <h2 class="font-serif text-xl text-warmCharcoal font-semibold leading-snug">
+            ¿Qué dos energías conviven en ti ahora?
+          </h2>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            Nómbralas sin juzgar ni elegir ganadora. El facilitador solo hará preguntas abiertas a cada lado para sostener ambas a la vez.
+          </p>
+        </div>
+
+        <!-- Chips de ejemplos rápidos clicables -->
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">Ejemplos rápidos</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyQuickExample('Ordenar la casa', 'Crear aplicaciones', 'primario', 'renegado')"
+              class="text-xs text-left px-3 py-2 rounded-xl bg-creamCard border border-stone-200 text-warmCharcoal hover:border-terracotta-500 active:scale-[0.98] transition shadow-2xs">
+              Ordenar la casa ⇄ Crear aplicaciones
+            </button>
+            <button type="button" onclick="applyQuickExample('No ducharme', 'Ducharme ahora', 'renegado', 'primario')"
+              class="text-xs text-left px-3 py-2 rounded-xl bg-creamCard border border-stone-200 text-warmCharcoal hover:border-terracotta-500 active:scale-[0.98] transition shadow-2xs">
+              No ducharme ⇄ Ducharme ahora
+            </button>
+            <button type="button" onclick="applyQuickExample('Descansar', 'Avanzar pendientes', 'renegado', 'primario')"
+              class="text-xs text-left px-3 py-2 rounded-xl bg-creamCard border border-stone-200 text-warmCharcoal hover:border-terracotta-500 active:scale-[0.98] transition shadow-2xs">
+              Descansar ⇄ Avanzar pendientes
+            </button>
+          </div>
+        </div>
+
+        <!-- TARJETA VOZ A (Terracota / Ámbar cálido - Izquierda) -->
+        <div class="bg-terracotta-50/90 border border-terracotta-200 rounded-2xl p-4 space-y-3 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <label for="inputVoiceA" class="flex items-center gap-2 text-sm font-semibold text-terracotta-700">
+              <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500"></span>
+              Voz A (Izquierda)
+            </label>
+            <span class="text-[11px] text-terracotta-600 font-medium">Polaridad 1</span>
+          </div>
+
+          <div class="relative flex items-center">
+            <input id="inputVoiceA" type="text" maxlength="90"
+              placeholder="Ej. Ordenar la casa para las visitas..."
+              oninput="syncInputs()"
+              class="w-full bg-creamCard border border-terracotta-200 rounded-xl pl-3.5 pr-12 py-3 text-base text-warmCharcoal placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 focus:border-terracotta-500 transition" />
+            <button type="button" onclick="toggleFieldMic('inputVoiceA', this)" title="Dictar Voz A"
+              class="absolute right-2 p-2.5 rounded-xl text-stone-500 hover:text-terracotta-700 hover:bg-terracotta-100/70 active:scale-95 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Etiqueta opcional Hal & Sidra Stone Voz A -->
+          <div class="space-y-1">
+            <span class="text-[11px] text-terracotta-700/85 font-medium">Etiqueta opcional (Hal & Sidra Stone):</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" id="tagA_none" onclick="setVoiceTag('A', 'none')" class="px-2.5 py-1.5 rounded-lg text-[11px] border transition">
+                Sin etiqueta
+              </button>
+              <button type="button" id="tagA_primario" onclick="setVoiceTag('A', 'primario')" class="px-2.5 py-1.5 rounded-lg text-[11px] border transition">
+                Yo Primario (Deber/Hábito)
+              </button>
+              <button type="button" id="tagA_renegado" onclick="setVoiceTag('A', 'renegado')" class="px-2.5 py-1.5 rounded-lg text-[11px] border transition">
+                Yo Renegado (Impulso/Deseo)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divisor central -->
+        <div class="flex items-center justify-center -my-1.5">
+          <span class="px-3 py-0.5 rounded-full text-[11px] font-medium bg-egoNeutral-100 border border-egoNeutral-200 text-egoNeutral-700">
+            coexistiendo con
+          </span>
+        </div>
+
+        <!-- TARJETA VOZ B (Índigo / Verde azulado - Derecha) -->
+        <div class="bg-tealVoice-50/90 border border-tealVoice-200 rounded-2xl p-4 space-y-3 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <label for="inputVoiceB" class="flex items-center gap-2 text-sm font-semibold text-tealVoice-700">
+              <span class="w-2.5 h-2.5 rounded-full bg-tealVoice-500"></span>
+              Voz B (Derecha)
+            </label>
+            <span class="text-[11px] text-tealVoice-600 font-medium">Polaridad 2</span>
+          </div>
+
+          <div class="relative flex items-center">
+            <input id="inputVoiceB" type="text" maxlength="90"
+              placeholder="Ej. Crear y mejorar mis aplicaciones..."
+              oninput="syncInputs()"
+              class="w-full bg-creamCard border border-tealVoice-200 rounded-xl pl-3.5 pr-12 py-3 text-base text-warmCharcoal placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-tealVoice-500/30 focus:border-tealVoice-500 transition" />
+            <button type="button" onclick="toggleFieldMic('inputVoiceB', this)" title="Dictar Voz B"
+              class="absolute right-2 p-2.5 rounded-xl text-stone-500 hover:text-tealVoice-700 hover:bg-tealVoice-100/70 active:scale-95 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Etiqueta opcional Hal & Sidra Stone Voz B -->
+          <div class="space-y-1">
+            <span class="text-[11px] text-tealVoice-700/85 font-medium">Etiqueta opcional (Hal & Sidra Stone):</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" id="tagB_none" onclick="setVoiceTag('B', 'none')" class="px-2.5 py-1.5 rounded-lg text-[11px] border transition">
+                Sin etiqueta
+              </button>
+              <button type="button" id="tagB_primario" onclick="setVoiceTag('B', 'primario')" class="px-2.5 py-1.5 rounded-lg text-[11px] border transition">
+                Yo Primario (Deber/Hábito)
+              </button>
+              <button type="button" id="tagB_renegado" onclick="setVoiceTag('B', 'renegado')" class="px-2.5 py-1.5 rounded-lg text-[11px] border transition">
+                Yo Renegado (Impulso/Deseo)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones principales de acción táctiles -->
+        <div class="pt-1 space-y-2.5">
+          <button type="button" onclick="launchHandsFreeDirectly()"
+            class="w-full py-4 px-4 rounded-2xl bg-terracotta-600 text-white text-sm font-bold hover:bg-terracotta-700 active:scale-[0.99] transition shadow-sm flex items-center justify-center gap-2.5">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/>
+            </svg>
+            <span>Modo Audio "Ping-Pong" Manos Libres</span>
+          </button>
+
+          <button type="button" onclick="goToView(2)"
+            class="w-full py-3.5 px-4 rounded-2xl bg-creamCard border border-stone-300 text-warmCharcoal text-sm font-semibold hover:bg-stone-100 active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <span>Abrir Diálogo Lateralizado (Texto + Voz)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+
+      <!-- =============================================================== -->
+      <!-- VISTA 2: FACILITADOR PURO STONE + SHIFT ESPACIAL + HUELLA       -->
+      <!-- =============================================================== -->
+      <section id="view2" class="hidden fade-view flex-1 flex flex-col space-y-3">
+
+        <!-- Acceso destacado a Modo Audio Ping-Pong Manos Libres -->
+        <div class="bg-egoNeutral-50 border border-egoNeutral-200 rounded-2xl p-3 flex items-center justify-between gap-2 shadow-2xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-terracotta-100 text-terracotta-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-warmCharcoal truncate">Audio "Ping-Pong" Manos Libres</p>
+              <p class="text-[11px] text-stone-500 truncate">Úsalo mientras recoges la ropa o caminas</p>
+            </div>
+          </div>
+          <button type="button" onclick="openHandsFreeModal()"
+            class="shrink-0 px-3.5 py-2.5 rounded-xl bg-terracotta-600 text-white text-xs font-bold hover:bg-terracotta-700 active:scale-95 transition">
+            Iniciar Audio
+          </button>
+        </div>
+
+        <!-- Selector espacial: Izquierda (Voz A) · Centro (Ego Consciente) · Derecha (Voz B) -->
+        <div class="bg-creamCard border border-stone-200/90 rounded-2xl p-2.5 space-y-2 shadow-2xs">
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" id="spatialBtnA" onclick="switchSpeaker('A', true)"
+              class="py-2.5 px-2.5 rounded-xl text-xs border transition flex flex-col items-start text-left truncate">
+              <span class="text-[10px] uppercase tracking-wider opacity-80">← Izquierda</span>
+              <span id="spatialNameA" class="truncate w-full font-semibold mt-0.5">Voz A</span>
+            </button>
+
+            <button type="button" id="spatialBtnEGO" onclick="switchSpeaker('EGO', true)"
+              class="py-2.5 px-2 rounded-xl text-xs border transition flex flex-col items-center text-center truncate">
+              <span class="text-[10px] uppercase tracking-wider opacity-80">Centro</span>
+              <span class="truncate w-full font-semibold mt-0.5">Ego Consciente</span>
+            </button>
+
+            <button type="button" id="spatialBtnB" onclick="switchSpeaker('B', true)"
+              class="py-2.5 px-2.5 rounded-xl text-xs border transition flex flex-col items-end text-right truncate">
+              <span class="text-[10px] uppercase tracking-wider opacity-80">Derecha →</span>
+              <span id="spatialNameB" class="truncate w-full font-semibold mt-0.5">Voz B</span>
+            </button>
+          </div>
+
+          <!-- Recordatorio breve de Shift espacial -->
+          <div id="shiftSpatialBar" class="rounded-xl px-3 py-2 text-xs flex items-center justify-between gap-2 transition-colors">
+            <span id="shiftSpatialText" class="leading-snug">
+              Gira ligeramente el cuerpo o cambia de postura antes de hablar desde esta voz.
+            </span>
+            <span id="activeStoneTagBadge" class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full"></span>
+          </div>
+        </div>
+
+        <!-- TARJETA DE FACILITADOR PURO DE HAL Y SIDRA STONE (SIN CONSEJOS) -->
+        <div id="facilitatorBox" class="rounded-2xl p-3.5 border space-y-2.5 transition-colors shadow-2xs">
+          <div class="flex items-center justify-between gap-2">
+            <span id="facilitatorTargetTitle" class="text-[11px] font-bold uppercase tracking-wider">
+              Facilitador Stone
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="speakActiveQuestionLoud()" title="Leer pregunta en voz alta"
+                class="p-1.5 rounded-lg bg-creamCard/90 border border-stone-200 text-stone-600 hover:text-warmCharcoal active:scale-95 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
+                </svg>
+              </button>
+              <button type="button" onclick="nextStoneQuestion()"
+                class="px-3 py-1.5 rounded-lg bg-creamCard border border-stone-300 text-xs font-semibold text-warmCharcoal hover:bg-stone-100 active:scale-95 transition flex items-center gap-1">
+                <span>↻ Otra pregunta</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="activeQuestionText" class="font-serif text-base text-warmCharcoal leading-snug">
+            «¿Qué estás intentando proteger, cuidar o conseguir para mí ahora mismo?»
+          </p>
+        </div>
+
+        <!-- CHAT LATERALIZADO DE TURNOS -->
+        <div id="chatContainer" class="flex-1 bg-creamCard/90 border border-stone-200/90 rounded-2xl p-3.5 overflow-y-auto space-y-3 min-h-[200px] max-h-[37vh]">
+          <!-- Turnos renderizados dinámicamente -->
+        </div>
+
+        <!-- HUELLA CORPORAL + RESPUESTA ESCRITA O DICTADA -->
+        <div class="bg-creamCard border border-stone-200 rounded-2xl p-3 space-y-2.5 shadow-2xs">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 shrink-0 mr-0.5">Huella corporal:</span>
+            <button type="button" onclick="toggleSensationChip('Urgencia')" data-sens="Urgencia" class="sens-chip shrink-0 text-xs px-2.5 py-1 rounded-full border border-stone-200 bg-sandBg/70 text-stone-600 transition">Urgencia</button>
+            <button type="button" onclick="toggleSensationChip('Expansión')" data-sens="Expansión" class="sens-chip shrink-0 text-xs px-2.5 py-1 rounded-full border border-stone-200 bg-sandBg/70 text-stone-600 transition">Expansión</button>
+            <button type="button" onclick="toggleSensationChip('Pesadez')" data-sens="Pesadez" class="sens-chip shrink-0 text-xs px-2.5 py-1 rounded-full border border-stone-200 bg-sandBg/70 text-stone-600 transition">Pesadez</button>
+            <button type="button" onclick="toggleSensationChip('Calma')" data-sens="Calma" class="sens-chip shrink-0 text-xs px-2.5 py-1 rounded-full border border-stone-200 bg-sandBg/70 text-stone-600 transition">Calma</button>
+            <button type="button" onclick="toggleSensationChip('Chispa creativa')" data-sens="Chispa creativa" class="sens-chip shrink-0 text-xs px-2.5 py-1 rounded-full border border-stone-200 bg-sandBg/70 text-stone-600 transition">Chispa creativa</button>
+            <button type="button" onclick="toggleSensationChip('Nudo / Tensión')" data-sens="Nudo / Tensión" class="sens-chip shrink-0 text-xs px-2.5 py-1 rounded-full border border-stone-200 bg-sandBg/70 text-stone-600 transition">Nudo / Tensión</button>
+          </div>
+
+          <div class="flex items-end gap-2">
+            <div class="relative flex-1">
+              <textarea id="turnInput" rows="2"
+                placeholder="Responde en primera persona ('Yo...') desde esta voz..."
+                onkeydown="handleTurnKeydown(event)"
+                class="w-full bg-sandBg/60 border border-stone-200 rounded-xl pl-3 pr-11 py-2.5 text-sm text-warmCharcoal placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-egoNeutral-500/30 focus:border-egoNeutral-500 resize-none leading-snug"></textarea>
+              <button type="button" onclick="toggleFieldMic('turnInput', this)" title="Dictar respuesta"
+                class="absolute right-2 bottom-2 p-2 rounded-lg text-stone-500 hover:text-terracotta-700 active:scale-95 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/>
+                </svg>
+              </button>
+            </div>
+            <button type="button" id="btnSubmitTurn" onclick="submitTurnManual()"
+              class="h-12 px-4 rounded-xl bg-warmCharcoal text-creamCard text-xs font-bold hover:opacity-95 active:scale-95 transition shrink-0">
+              Responder
+            </button>
+          </div>
+        </div>
+
+        <button type="button" onclick="goToView(3)"
+          class="w-full py-3.5 px-4 rounded-2xl bg-egoNeutral-100 border border-egoNeutral-200 text-egoNeutral-700 text-xs font-bold hover:bg-egoNeutral-200/70 active:scale-[0.99] transition flex items-center justify-center gap-2">
+          <span>Ir al Cierre en el Ego Consciente (Coexistencia)</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </section>
+
+
+      <!-- =============================================================== -->
+      <!-- VISTA 3: CIERRE EN EL EGO CONSCIENTE (ESPACIO DE COEXISTENCIA)  -->
+      <!-- =============================================================== -->
+      <section id="view3" class="hidden fade-view flex-1 flex flex-col space-y-4">
+        <div class="text-center pt-1">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-egoNeutral-100 border border-egoNeutral-200 text-egoNeutral-700 text-xs font-semibold">
+            Ego Consciente · Espacio de Coexistencia
+          </span>
+          <h2 class="font-serif text-xl text-warmCharcoal font-semibold mt-2">
+            Sostener Ambas Energías
+          </h2>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            Sin anular ninguna polaridad: observa en paralelo lo que cada parte expresa y comprueba si ambas se sienten escuchadas.
+          </p>
+        </div>
+
+        <!-- RESUMEN EN PARALELO DE VOZ A Y VOZ B + HUELLAS CORPORALES -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Columna Voz A -->
+          <div class="bg-terracotta-50/80 border border-terracotta-200 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-1">
+              <h3 id="parallelTitleA" class="text-xs font-bold text-terracotta-700 truncate">Voz A</h3>
+              <span id="parallelTagA" class="text-[10px] text-terracotta-600 font-medium"></span>
+            </div>
+            <div id="parallelSensationsA" class="flex flex-wrap gap-1"></div>
+            <div id="parallelSummaryA" class="space-y-1.5 text-xs text-warmCharcoal max-h-36 overflow-y-auto"></div>
+          </div>
+
+          <!-- Columna Voz B -->
+          <div class="bg-tealVoice-50/80 border border-tealVoice-200 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-1">
+              <h3 id="parallelTitleB" class="text-xs font-bold text-tealVoice-700 truncate">Voz B</h3>
+              <span id="parallelTagB" class="text-[10px] text-tealVoice-600 font-medium"></span>
+            </div>
+            <div id="parallelSensationsB" class="flex flex-wrap gap-1"></div>
+            <div id="parallelSummaryB" class="space-y-1.5 text-xs text-warmCharcoal max-h-36 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- TERMÓMETRO DE COEXISTENCIA (1 A 10) + BOTÓN RÁPIDO SI ESTÁ BAJA -->
+        <div class="bg-creamCard border border-stone-200/90 rounded-2xl p-4 space-y-4 shadow-2xs">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500">
+            Termómetro de Coexistencia
+          </h3>
+
+          <!-- Slider Voz A -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <label for="rangeVoiceA" class="font-semibold text-terracotta-700">
+                ¿Cuánto se siente escuchada <strong id="rangeLabelA">Voz A</strong>?
+              </label>
+              <span id="rangeBadgeA" class="shrink-0 font-bold text-terracotta-700 bg-terracotta-50 px-2 py-0.5 rounded-md border border-terracotta-200">7 / 10</span>
+            </div>
+            <input id="rangeVoiceA" type="range" min="1" max="10" value="7" oninput="onThermometerChange()" class="w-full h-2 bg-terracotta-100 rounded-lg cursor-pointer" />
+            <div id="lowAlertA" class="hidden pt-1">
+              <button type="button" onclick="askOneMoreQuestionTo('A')"
+                class="w-full py-2 px-3 rounded-xl bg-terracotta-100/80 border border-terracotta-200 text-terracotta-700 text-xs font-semibold hover:bg-terracotta-200/60 transition">
+                + Hacerle una pregunta más a esta voz
+              </button>
+            </div>
+          </div>
+
+          <!-- Slider Voz B -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <label for="rangeVoiceB" class="font-semibold text-tealVoice-700">
+                ¿Cuánto se siente escuchada <strong id="rangeLabelB">Voz B</strong>?
+              </label>
+              <span id="rangeBadgeB" class="shrink-0 font-bold text-tealVoice-700 bg-tealVoice-50 px-2 py-0.5 rounded-md border border-tealVoice-200">7 / 10</span>
+            </div>
+            <input id="rangeVoiceB" type="range" min="1" max="10" value="7" oninput="onThermometerChange()" class="w-full h-2 bg-tealVoice-100 rounded-lg cursor-pointer" />
+            <div id="lowAlertB" class="hidden pt-1">
+              <button type="button" onclick="askOneMoreQuestionTo('B')"
+                class="w-full py-2 px-3 rounded-xl bg-tealVoice-100/80 border border-tealVoice-200 text-tealVoice-700 text-xs font-semibold hover:bg-tealVoice-200/60 transition">
+                + Hacerle una pregunta más a esta voz
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CAMPO FINAL DE SOSTÉN SIMULTÁNEO (CON BOTÓN DE DICTADO) -->
+        <div class="bg-egoNeutral-50/90 border border-egoNeutral-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
+          <label for="inputCoexistenceNote" class="block text-sm font-semibold text-egoNeutral-700 leading-snug">
+            ¿Cómo sostengo y llevo ambas energías conmigo ahora sin reprimir ninguna?
+          </label>
+          <div class="relative">
+            <textarea id="inputCoexistenceNote" rows="3"
+              placeholder="Ej. Cuido la casa para recibir mañana a mis visitas mientras honro y reservo espacio vivo para crear mis aplicaciones..."
+              oninput="syncInputs()"
+              class="w-full bg-creamCard border border-egoNeutral-200 rounded-xl p-3 pr-12 text-sm text-warmCharcoal placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-egoNeutral-500/30 focus:border-egoNeutral-500 resize-none leading-relaxed"></textarea>
+            <button type="button" onclick="toggleFieldMic('inputCoexistenceNote', this)" title="Dictar síntesis de coexistencia"
+              class="absolute right-2.5 bottom-2.5 p-2.5 rounded-xl bg-sandBg border border-stone-200 text-stone-500 hover:text-egoNeutral-700 active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- BOTONES DE GUARDADO E HISTORIAL -->
+        <div class="space-y-2.5 pt-1">
+          <button type="button" id="btnSaveSession" onclick="saveDialogueToHistory()"
+            class="w-full py-3.5 px-4 rounded-2xl bg-tealVoice-600 text-white font-bold text-sm hover:bg-tealVoice-700 active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-xs">
+            <span>Guardar diálogo en Historial</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="copyDialogueText()"
+              class="py-3 px-3 rounded-xl bg-creamCard border border-stone-300 text-warmCharcoal font-semibold text-xs hover:bg-stone-100 active:scale-95 transition">
+              Copiar resumen
+            </button>
+            <button type="button" onclick="requestNewDialogue()"
+              class="py-3 px-3 rounded-xl bg-creamCard border border-stone-300 text-warmCharcoal font-semibold text-xs hover:bg-stone-100 active:scale-95 transition">
+              Nuevo diálogo
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    </div><!-- /appArea -->
+
+    <!-- =================================================================== -->
+    <!-- MODAL PANTALLA COMPLETA: MODO AUDIO "PING-PONG" MANOS LIBRES        -->
+    <!-- =================================================================== -->
+    <div id="handsFreeOverlay" class="hidden fixed inset-0 z-40 bg-sandBg flex flex-col justify-between p-5 max-w-lg mx-auto overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 animate-ping"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Audio "Ping-Pong" Manos Libres</span>
+        </div>
+        <button type="button" onclick="closeHandsFreeModal()"
+          class="px-3.5 py-2 rounded-full bg-creamCard border border-stone-300 text-xs font-semibold text-warmCharcoal">
+          Volver al texto
+        </button>
+      </div>
+
+      <!-- Aviso claro si requiere permiso de micrófono o hay bloqueo -->
+      <div id="micPermissionBanner" class="hidden mt-2 bg-terracotta-50 border border-terracotta-300 rounded-2xl p-3.5 text-xs text-terracotta-700 space-y-2">
+        <p id="micPermissionText" class="font-medium leading-relaxed">
+          Para transcribir tu voz en manos libres, permite el acceso al micrófono cuando lo solicite el navegador. También puedes escribir tu respuesta abajo:
+        </p>
+        <div class="flex gap-2">
+          <input id="hfManualFallbackInput" type="text" placeholder="Respuesta rápida si no hay micrófono..."
+            class="flex-1 bg-creamCard border border-terracotta-200 rounded-xl px-3 py-2 text-sm text-warmCharcoal" />
+          <button type="button" onclick="submitHfFallback()"
+            class="px-3 py-2 rounded-xl bg-terracotta-600 text-white text-xs font-bold">
+            Enviar
+          </button>
+        </div>
+      </div>
+
+      <!-- Núcleo visual amplio -->
+      <div class="flex-1 flex flex-col items-center justify-center text-center space-y-4 my-3">
+        <div id="hfSpeakerPill" class="px-4 py-1.5 rounded-full text-xs font-bold border">
+          Izquierda · Voz A
+        </div>
+
+        <div id="hfOrb" class="w-36 h-36 rounded-full flex flex-col items-center justify-center border-4 transition-all duration-300 shadow-md">
+          <span id="hfOrbEmoji" class="w-9 h-9"></span>
+          <span id="hfOrbStatus" class="text-xs font-bold uppercase tracking-wider mt-2 px-2">Preparado</span>
+        </div>
+
+        <div class="bg-creamCard border border-stone-200 rounded-2xl p-4 w-full shadow-2xs space-y-1.5">
+          <p id="hfPostureHint" class="text-[11px] font-medium text-stone-500">
+            Gira ligeramente el cuerpo o cambia de postura antes de hablar desde esta voz
+          </p>
+          <p id="hfQuestionText" class="font-serif text-base sm:text-lg text-warmCharcoal leading-snug">
+            «¿Qué estás intentando proteger, cuidar o conseguir para mí ahora mismo?»
+          </p>
+        </div>
+
+        <div class="w-full min-h-[68px] bg-creamCard/75 border border-stone-200/90 rounded-2xl px-4 py-3 flex flex-col justify-center">
+          <span class="text-[10px] uppercase tracking-wider font-semibold text-stone-400">Respuesta captada</span>
+          <p id="hfTranscriptLive" class="text-sm text-warmCharcoal mt-1 leading-relaxed italic">
+            Toca «Iniciar Manos Libres» para que el facilitador lea la pregunta...
+          </p>
+        </div>
+      </div>
+
+      <!-- Controles grandes y accesibles para caminar o recoger la ropa -->
+      <div class="space-y-2.5 pt-1">
+        <button type="button" id="hfMainToggleBtn" onclick="toggleHandsFreeStartPause()"
+          class="w-full py-4 px-5 rounded-2xl bg-terracotta-600 text-white text-base font-bold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+          <span>▶ Iniciar Manos Libres</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="skipToNextHandsFreeTurn()"
+            class="py-3.5 px-3 rounded-2xl bg-creamCard border border-stone-300 text-xs font-bold text-warmCharcoal active:scale-95 transition">
+            ⇄ Cambiar de voz / Saltar turno
+          </button>
+          <button type="button" onclick="goHandsFreeToEgoClosing()"
+            class="py-3.5 px-3 rounded-2xl bg-egoNeutral-100 border border-egoNeutral-300 text-xs font-bold text-egoNeutral-700 active:scale-95 transition">
+            ☯ Ir al cierre (Ego Consciente)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL HISTORIAL -->
+    <div id="historyModal" class="hidden fixed inset-0 z-50 bg-warmCharcoal/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-sandBg w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-stone-300 max-h-[85vh] flex flex-col shadow-xl">
+        <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+          <div>
+            <h3 class="font-serif font-semibold text-lg text-warmCharcoal">Historial de Diálogos</h3>
+            <p class="text-xs text-stone-500">Sesiones guardadas en este navegador</p>
+          </div>
+          <button type="button" onclick="toggleHistoryModal(false)" class="p-2 rounded-full hover:bg-stone-200/70 text-stone-600">✕</button>
+        </div>
+        <div id="historyItemsBox" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        <div class="p-4 border-t border-stone-200 flex justify-between items-center bg-creamCard rounded-b-3xl">
+          <button type="button" id="btnClearAllHistory" onclick="askClearHistory()" class="text-xs text-terracotta-700 hover:underline font-medium">
+            Vaciar historial
+          </button>
+          <button type="button" onclick="toggleHistoryModal(false)" class="px-4 py-2 rounded-xl bg-warmCharcoal text-white text-xs font-semibold">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL CONFIRMACIÓN SUAVE -->
+    <div id="confirmDialog" class="hidden fixed inset-0 z-50 bg-warmCharcoal/40 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-creamCard border border-stone-200 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+        <h4 id="confirmHeading" class="font-serif font-semibold text-base text-warmCharcoal">Confirmar</h4>
+        <p id="confirmBody" class="text-xs text-stone-600 leading-relaxed"></p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeConfirmDialog()" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-medium text-stone-600">
+            Cancelar
+          </button>
+          <button type="button" id="confirmAcceptBtn" class="px-4 py-2 rounded-xl bg-warmCharcoal text-white text-xs font-semibold">
+            Aceptar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICACIÓN -->
+    <div id="toastBanner" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-2 transition-all duration-300 max-w-xs w-[90%]">
+      <div id="toastMessage" class="bg-warmCharcoal text-creamCard text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg text-center"></div>
+    </div>
+
+  </div>
+
+  <!-- Auxiliar de portapapeles -->
+  <textarea id="copyBuffer" class="fixed -top-96 -left-96 opacity-0 pointer-events-none" readonly></textarea>
+
+  <script>
+    // =========================================================================
+    // BANCO EXACTO DE PREGUNTAS PURAS DE FACILITADOR DE HAL Y SIDRA STONE
+    // =========================================================================
+    const STONE_QUESTIONS = [
+      "¿Qué estás intentando proteger, cuidar o conseguir para mí ahora mismo?",
+      "¿Qué temes que ocurra si hoy no te escucho?",
+      "¿Qué es lo que sientes que te estás perdiendo o necesitas expresar?",
+      "¿Cuándo apareciste o cómo me ayudas habitualmente en mi vida?",
+      "¿Cómo ves a la otra voz y qué te preocupa de ella?"
+    ];
+
+    const EGO_CONSCIOUS_QUESTIONS = [
+      "Al escuchar a ambas voces desde el centro sin juzgar ni reprimir ninguna, ¿qué reconoces en cada una?",
+      "¿Cómo pueden coexistir hoy estas dos energías en ti dándole su lugar a ambas?",
+      "¿Cómo sostienes y llevas ambas energías contigo ahora sin anular ninguna?"
+    ];
+
+    const TAG_TEXT = {
+      none: '',
+      primario: 'Yo Primario (Deber/Hábito)',
+      renegado: 'Yo Renegado (Impulso/Deseo)'
+    };
+
+    const STORAGE_HISTORY = 'dialogo_voces_hal_sidra_v3_history';
+    const STORAGE_CURRENT = 'dialogo_voces_hal_sidra_v3_draft';
+
+    // =========================================================================
+    // ESTADO DE LA SESIÓN
+    // =========================================================================
+    let session = createEmptySession();
+    let activeTab = 1;
+    let currentSpeaker = 'A'; // 'A' | 'B' | 'EGO'
+    let qIndexA = 0;
+    let qIndexB = 0;
+    let qIndexEgo = 0;
+    let activeSensation = '';
+
+    function createEmptySession() {
+      return {
+        id: 'vd_' + Date.now(),
+        createdAt: new Date().toISOString(),
+        voiceA: '',
+        voiceB: '',
+        tagA: 'none',
+        tagB: 'none',
+        turns: [], // { speaker: 'A'|'B'|'EGO', question, text, sensation, time }
+        scoreA: 7,
+        scoreB: 7,
+        coexistenceNote: '',
+        saved: false
+      };
+    }
+
+    // =========================================================================
+    // WEB AUDIO API: SONIDO REALISTA Y RELAJANTE DE CUENCO TIBETANO
+    // =========================================================================
+    let webAudioCtx = null;
+
+    function initAudioEngine() {
+      if (!webAudioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) webAudioCtx = new AudioContextClass();
+      }
+      if (webAudioCtx && webAudioCtx.state === 'suspended') {
+        webAudioCtx.resume();
+      }
+    }
+
+    function playTibetanBowl() {
+      try {
+        initAudioEngine();
+        if (!webAudioCtx) return;
+
+        const now = webAudioCtx.currentTime;
+        // Parciales inarmónicos propios de un cuenco tibetano cantador con batimiento cálido
+        const harmonics = [
+          { freq: 256, gain: 0.22, duration: 3.1 },
+          { freq: 258.4, gain: 0.12, duration: 3.0 }, // batimiento suave
+          { freq: 712, gain: 0.10, duration: 2.5 },
+          { freq: 1340, gain: 0.045, duration: 1.8 }
+        ];
+
+        harmonics.forEach(h => {
+          const osc = webAudioCtx.createOscillator();
+          const gain = webAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(h.freq, now);
+
+          gain.gain.setValueAtTime(0.0008, now);
+          gain.gain.exponentialRampToValueAtTime(h.gain, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + h.duration);
+
+          osc.connect(gain);
+          gain.connect(webAudioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + h.duration + 0.05);
+        });
+      } catch (err) {
+        // Fallback silencioso
+      }
+    }
+
+    // =========================================================================
+    // CONFIGURACIÓN DE POLARIDADES Y ETIQUETAS STONE
+    // =========================================================================
+    function applyQuickExample(valA, valB, tagA, tagB) {
+      document.getElementById('inputVoiceA').value = valA;
+      document.getElementById('inputVoiceB').value = valB;
+      session.voiceA = valA;
+      session.voiceB = valB;
+      setVoiceTag('A', tagA || 'none');
+      setVoiceTag('B', tagB || 'none');
+      persistDraft();
+      notifyToast('Ejemplo cargado. Puedes empezar directamente.');
+    }
+
+    function setVoiceTag(which, tagVal) {
+      if (which === 'A') session.tagA = tagVal;
+      else session.tagB = tagVal;
+      renderVoiceTagsUI();
+      persistDraft();
+    }
+
+    function renderVoiceTagsUI() {
+      ['none', 'primario', 'renegado'].forEach(t => {
+        const elA = document.getElementById('tagA_' + t);
+        const elB = document.getElementById('tagB_' + t);
+
+        if (session.tagA === t) {
+          elA.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border bg-terracotta-600 text-white border-terracotta-600 transition';
+        } else {
+          elA.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-medium border bg-creamCard text-stone-600 border-terracotta-200 hover:bg-terracotta-100/60 transition';
+        }
+
+        if (session.tagB === t) {
+          elB.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border bg-tealVoice-600 text-white border-tealVoice-600 transition';
+        } else {
+          elB.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-medium border bg-creamCard text-stone-600 border-tealVoice-200 hover:bg-tealVoice-100/60 transition';
+        }
+      });
+    }
+
+    function syncInputs() {
+      session.voiceA = document.getElementById('inputVoiceA').value.trim();
+      session.voiceB = document.getElementById('inputVoiceB').value.trim();
+      session.coexistenceNote = document.getElementById('inputCoexistenceNote').value.trim();
+      session.saved = false;
+      persistDraft();
+    }
+
+    function hydrateUIFromSession() {
+      document.getElementById('inputVoiceA').value = session.voiceA || '';
+      document.getElementById('inputVoiceB').value = session.voiceB || '';
+      document.getElementById('inputCoexistenceNote').value = session.coexistenceNote || '';
+      document.getElementById('rangeVoiceA').value = session.scoreA || 7;
+      document.getElementById('rangeVoiceB').value = session.scoreB || 7;
+      renderVoiceTagsUI();
+      refreshThermometerUI();
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN ENTRE VISTAS
+    // =========================================================================
+    function checkVoicesReady() {
+      syncInputs();
+      if (!session.voiceA || !session.voiceB) {
+        notifyToast('Define la Voz A y la Voz B (o toca un ejemplo rápido).');
+        return false;
+      }
+      return true;
+    }
+
+    function goToView(num) {
+      if (num > 1 && !checkVoicesReady()) num = 1;
+      stopSingleFieldMic();
+      activeTab = num;
+
+      for (let i = 1; i <= 3; i++) {
+        const view = document.getElementById('view' + i);
+        const btn = document.getElementById('tabBtn' + i);
+        if (i === num) {
+          view.classList.remove('hidden');
+          btn.className = 'py-2.5 px-2 rounded-xl text-xs font-bold transition text-center bg-creamCard text-warmCharcoal shadow-2xs';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'py-2.5 px-2 rounded-xl text-xs font-medium transition text-center text-stone-600 hover:text-warmCharcoal';
+        }
+      }
+
+      if (num === 2) renderDialogueScreen();
+      if (num === 3) renderCoexistenceScreen();
+
+      persistDraft();
+      mostrarPantalla(num);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // VISTA 2: SHIFT ESPACIAL, PREGUNTAS DE STONE Y HUELLA CORPORAL
+    // =========================================================================
+    function getQuestionForSpeaker(sp) {
+      if (sp === 'A') return STONE_QUESTIONS[qIndexA % STONE_QUESTIONS.length];
+      if (sp === 'B') return STONE_QUESTIONS[qIndexB % STONE_QUESTIONS.length];
+      return EGO_CONSCIOUS_QUESTIONS[qIndexEgo % EGO_CONSCIOUS_QUESTIONS.length];
+    }
+
+    function renderDialogueScreen() {
+      document.getElementById('spatialNameA').textContent = shorten(session.voiceA, 15);
+      document.getElementById('spatialNameB').textContent = shorten(session.voiceB, 15);
+      switchSpeaker(currentSpeaker, false);
+      renderChatBubbles();
+    }
+
+    function switchSpeaker(sp, playBowl) {
+      const didChange = currentSpeaker !== sp;
+      currentSpeaker = sp;
+      if (didChange && playBowl) playTibetanBowl();
+
+      const btnA = document.getElementById('spatialBtnA');
+      const btnEgo = document.getElementById('spatialBtnEGO');
+      const btnB = document.getElementById('spatialBtnB');
+      const shiftBar = document.getElementById('shiftSpatialBar');
+      const shiftTxt = document.getElementById('shiftSpatialText');
+      const tagBadge = document.getElementById('activeStoneTagBadge');
+      const facBox = document.getElementById('facilitatorBox');
+      const facTitle = document.getElementById('facilitatorTargetTitle');
+      const qEl = document.getElementById('activeQuestionText');
+      const inputEl = document.getElementById('turnInput');
+      const subBtn = document.getElementById('btnSubmitTurn');
+
+      btnA.className = 'py-2.5 px-2.5 rounded-xl text-xs border transition flex flex-col items-start text-left truncate bg-sandBg/60 border-stone-200 text-stone-600';
+      btnEgo.className = 'py-2.5 px-2 rounded-xl text-xs border transition flex flex-col items-center text-center truncate bg-sandBg/60 border-stone-200 text-stone-600';
+      btnB.className = 'py-2.5 px-2.5 rounded-xl text-xs border transition flex flex-col items-end text-right truncate bg-sandBg/60 border-stone-200 text-stone-600';
+
+      if (sp === 'A') {
+        btnA.className = 'py-2.5 px-2.5 rounded-xl text-xs border-2 transition flex flex-col items-start text-left truncate bg-terracotta-50 border-terracotta-500 text-terracotta-700 shadow-2xs';
+        shiftBar.className = 'rounded-xl px-3 py-2 text-xs flex items-center justify-between gap-2 bg-terracotta-50 text-terracotta-700 border border-terracotta-200';
+        shiftTxt.textContent = 'Shift espacial (Izquierda): gira ligeramente el cuerpo o cambia de postura antes de hablar desde «' + session.voiceA + '».';
+        tagBadge.textContent = TAG_TEXT[session.tagA] ? (session.tagA === 'primario' ? 'Yo Primario' : 'Yo Renegado') : 'Voz A';
+        tagBadge.className = 'shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-terracotta-100 text-terracotta-700';
+
+        facBox.className = 'rounded-2xl p-3.5 border space-y-2 transition-colors shadow-2xs bg-terracotta-50/70 border-terracotta-200';
+        facTitle.className = 'text-[11px] font-bold uppercase tracking-wider text-terracotta-700';
+        facTitle.textContent = 'Pregunta para ' + shorten(session.voiceA, 24);
+        inputEl.placeholder = 'Habla en 1ª persona como «' + shorten(session.voiceA, 22) + '»...';
+        subBtn.className = 'h-12 px-4 rounded-xl bg-terracotta-600 text-white text-xs font-bold hover:bg-terracotta-700 active:scale-95 transition shrink-0';
+      } else if (sp === 'B') {
+        btnB.className = 'py-2.5 px-2.5 rounded-xl text-xs border-2 transition flex flex-col items-end text-right truncate bg-tealVoice-50 border-tealVoice-500 text-tealVoice-700 shadow-2xs';
+        shiftBar.className = 'rounded-xl px-3 py-2 text-xs flex items-center justify-between gap-2 bg-tealVoice-50 text-tealVoice-700 border border-tealVoice-200';
+        shiftTxt.textContent = 'Shift espacial (Derecha): gira ligeramente el cuerpo o cambia de postura antes de hablar desde «' + session.voiceB + '».';
+        tagBadge.textContent = TAG_TEXT[session.tagB] ? (session.tagB === 'primario' ? 'Yo Primario' : 'Yo Renegado') : 'Voz B';
+        tagBadge.className = 'shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-tealVoice-100 text-tealVoice-700';
+
+        facBox.className = 'rounded-2xl p-3.5 border space-y-2 transition-colors shadow-2xs bg-tealVoice-50/70 border-tealVoice-200';
+        facTitle.className = 'text-[11px] font-bold uppercase tracking-wider text-tealVoice-700';
+        facTitle.textContent = 'Pregunta para ' + shorten(session.voiceB, 24);
+        inputEl.placeholder = 'Habla en 1ª persona como «' + shorten(session.voiceB, 22) + '»...';
+        subBtn.className = 'h-12 px-4 rounded-xl bg-tealVoice-600 text-white text-xs font-bold hover:bg-tealVoice-700 active:scale-95 transition shrink-0';
+      } else {
+        btnEgo.className = 'py-2.5 px-2 rounded-xl text-xs border-2 transition flex flex-col items-center text-center truncate bg-egoNeutral-50 border-egoNeutral-500 text-egoNeutral-700 shadow-2xs';
+        shiftBar.className = 'rounded-xl px-3 py-2 text-xs flex items-center justify-between gap-2 bg-egoNeutral-50 text-egoNeutral-700 border border-egoNeutral-200';
+        shiftTxt.textContent = 'Centro (Ego Consciente): vuelve a una postura centrada que escucha y sostiene a las dos voces a la vez.';
+        tagBadge.textContent = 'Centro';
+        tagBadge.className = 'shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-egoNeutral-100 text-egoNeutral-700';
+
+        facBox.className = 'rounded-2xl p-3.5 border space-y-2 transition-colors shadow-2xs bg-egoNeutral-50/80 border-egoNeutral-200';
+        facTitle.className = 'text-[11px] font-bold uppercase tracking-wider text-egoNeutral-700';
+        facTitle.textContent = 'Ego Consciente · Centro';
+        inputEl.placeholder = 'Observación desde el centro sin reprimir ninguna voz...';
+        subBtn.className = 'h-12 px-4 rounded-xl bg-egoNeutral-600 text-white text-xs font-bold hover:bg-egoNeutral-700 active:scale-95 transition shrink-0';
+      }
+
+      qEl.textContent = '«' + getQuestionForSpeaker(sp) + '»';
+    }
+
+    function nextStoneQuestion() {
+      if (currentSpeaker === 'A') qIndexA = (qIndexA + 1) % STONE_QUESTIONS.length;
+      else if (currentSpeaker === 'B') qIndexB = (qIndexB + 1) % STONE_QUESTIONS.length;
+      else qIndexEgo = (qIndexEgo + 1) % EGO_CONSCIOUS_QUESTIONS.length;
+
+      document.getElementById('activeQuestionText').textContent = '«' + getQuestionForSpeaker(currentSpeaker) + '»';
+    }
+
+    function speakActiveQuestionLoud() {
+      const q = getQuestionForSpeaker(currentSpeaker);
+      const who = currentSpeaker === 'A' ? session.voiceA : (currentSpeaker === 'B' ? session.voiceB : 'el Ego Consciente');
+      speakInSpanish(`Para ${who}: ${q}`);
+    }
+
+    function toggleSensationChip(name) {
+      activeSensation = (activeSensation === name) ? '' : name;
+      document.querySelectorAll('.sens-chip').forEach(chip => {
+        if (chip.dataset.sens === activeSensation) {
+          chip.className = 'sens-chip shrink-0 text-xs px-2.5 py-1 rounded-full border border-warmCharcoal bg-warmCharcoal text-creamCard font-semibold transition';
+        } else {
+          chip.className = 'sens-chip shrink-0 text-xs px-2.5 py-1 rounded-full border border-stone-200 bg-sandBg/70 text-stone-600 transition';
+        }
+      });
+    }
+
+    function handleTurnKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        submitTurnManual();
+      }
+    }
+
+    function submitTurnManual() {
+      const inp = document.getElementById('turnInput');
+      const text = inp.value.trim();
+      if (!text) {
+        notifyToast('Escribe o dicta lo que expresa esta voz.');
+        return;
+      }
+
+      recordTurn(currentSpeaker, getQuestionForSpeaker(currentSpeaker), text, activeSensation);
+      inp.value = '';
+      toggleSensationChip(''); // desmarcar chip
+
+      if (currentSpeaker === 'A') {
+        qIndexA = (qIndexA + 1) % STONE_QUESTIONS.length;
+        switchSpeaker('B', true);
+      } else if (currentSpeaker === 'B') {
+        qIndexB = (qIndexB + 1) % STONE_QUESTIONS.length;
+        switchSpeaker('A', true);
+      } else {
+        qIndexEgo = (qIndexEgo + 1) % EGO_CONSCIOUS_QUESTIONS.length;
+        switchSpeaker('EGO', false);
+      }
+    }
+
+    function recordTurn(speaker, question, text, sensation) {
+      session.turns.push({
+        speaker,
+        question: question || '',
+        text,
+        sensation: sensation || '',
+        time: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+      });
+      session.saved = false;
+      persistDraft();
+      renderChatBubbles();
+    }
+
+    function removeTurnAt(index) {
+      session.turns.splice(index, 1);
+      persistDraft();
+      renderChatBubbles();
+    }
+
+    function renderChatBubbles() {
+      const container = document.getElementById('chatContainer');
+      if (!session.turns || session.turns.length === 0) {
+        container.innerHTML = `
+          <div class="h-40 flex flex-col items-center justify-center text-center px-5 text-stone-400">
+            <p class="text-xs leading-relaxed">
+              Sin turnos todavía. Responde desde la voz activa o pulsa <strong>«Iniciar Audio»</strong> arriba para hacer el diálogo por voz manos libres.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = session.turns.map((t, i) => {
+        const chipHtml = t.sensation
+          ? `<span class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-white/90 border border-stone-200 text-stone-600">${escapeSafe(t.sensation)}</span>`
+          : '';
+
+        if (t.speaker === 'A') {
+          return `
+            <div class="flex flex-col items-start max-w-[88%]">
+              <div class="flex items-center flex-wrap gap-1.5 mb-1 pl-1">
+                <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+                <span class="text-[11px] font-bold text-terracotta-700">${escapeSafe(session.voiceA)}</span>
+                ${chipHtml}
+              </div>
+              <div class="bg-terracotta-50 border border-terracotta-200 rounded-2xl rounded-tl-xs px-3.5 py-2.5 text-sm text-warmCharcoal leading-relaxed shadow-2xs">
+                ${t.question ? `<p class="text-[11px] text-terracotta-700/80 italic mb-1">«${escapeSafe(t.question)}»</p>` : ''}
+                <p>${escapeSafe(t.text)}</p>
+                <div class="flex justify-end mt-1">
+                  <button type="button" onclick="removeTurnAt(${i})" class="text-[10px] text-stone-400 hover:text-terracotta-700">borrar</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (t.speaker === 'B') {
+          return `
+            <div class="flex flex-col items-end ml-auto max-w-[88%]">
+              <div class="flex items-center flex-wrap justify-end gap-1.5 mb-1 pr-1">
+                ${chipHtml}
+                <span class="text-[11px] font-bold text-tealVoice-700">${escapeSafe(session.voiceB)}</span>
+                <span class="w-2 h-2 rounded-full bg-tealVoice-500"></span>
+              </div>
+              <div class="bg-tealVoice-50 border border-tealVoice-200 rounded-2xl rounded-tr-xs px-3.5 py-2.5 text-sm text-warmCharcoal leading-relaxed shadow-2xs">
+                ${t.question ? `<p class="text-[11px] text-tealVoice-700/80 italic mb-1">«${escapeSafe(t.question)}»</p>` : ''}
+                <p>${escapeSafe(t.text)}</p>
+                <div class="flex justify-end mt-1">
+                  <button type="button" onclick="removeTurnAt(${i})" class="text-[10px] text-stone-400 hover:text-terracotta-700">borrar</button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="flex flex-col items-center mx-auto max-w-[92%] my-1">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-egoNeutral-700">☯ Ego Consciente</span>
+                ${chipHtml}
+              </div>
+              <div class="bg-egoNeutral-50 border border-egoNeutral-200 rounded-2xl px-4 py-2.5 text-xs text-warmCharcoal text-center leading-relaxed shadow-2xs">
+                ${t.question ? `<p class="text-[11px] text-egoNeutral-700/80 italic mb-1">«${escapeSafe(t.question)}»</p>` : ''}
+                <p class="font-medium">${escapeSafe(t.text)}</p>
+                <button type="button" onclick="removeTurnAt(${i})" class="mt-1 text-[10px] text-stone-400 hover:text-terracotta-700">borrar</button>
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // =========================================================================
+    // DICTADO PUNTUAL EN CAMPOS DE TEXTO
+    // =========================================================================
+    const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let singleFieldRec = null;
+    let singleFieldId = null;
+    let singleFieldBtn = null;
+
+    function toggleFieldMic(fieldId, btn) {
+      if (!SpeechRecClass) {
+        notifyToast('Dictado directo no disponible en este navegador. Usa el micrófono del teclado de tu móvil.');
+        const el = document.getElementById(fieldId);
+        if (el) el.focus();
+        return;
+      }
+
+      if (singleFieldId === fieldId && singleFieldRec) {
+        stopSingleFieldMic();
+        return;
+      }
+
+      stopSingleFieldMic();
+
+      try {
+        singleFieldRec = new SpeechRecClass();
+        singleFieldRec.lang = 'es-ES';
+        singleFieldRec.continuous = false;
+        singleFieldRec.interimResults = false;
+
+        singleFieldId = fieldId;
+        singleFieldBtn = btn;
+        btn.classList.add('mic-pulse', 'bg-terracotta-100', 'text-terracotta-700');
+
+        singleFieldRec.onresult = (ev) => {
+          const spoken = ev.results[0][0].transcript;
+          const target = document.getElementById(fieldId);
+          if (target) {
+            const prev = target.value.trim();
+            target.value = prev ? (prev + ' ' + spoken) : spoken;
+            syncInputs();
+          }
+        };
+
+        singleFieldRec.onerror = (ev) => {
+          stopSingleFieldMic();
+          if (ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')) {
+            notifyToast('Permite el acceso al micrófono en tu navegador para dictar.');
+          } else {
+            notifyToast('No se detectó audio. Inténtalo de nuevo.');
+          }
+        };
+
+        singleFieldRec.onend = () => stopSingleFieldMic();
+        singleFieldRec.start();
+        notifyToast('Escuchando...');
+      } catch (e) {
+        stopSingleFieldMic();
+      }
+    }
+
+    function stopSingleFieldMic() {
+      if (singleFieldRec) {
+        try { singleFieldRec.stop(); } catch (e) {}
+        singleFieldRec = null;
+      }
+      if (singleFieldBtn) {
+        singleFieldBtn.classList.remove('mic-pulse', 'bg-terracotta-100', 'text-terracotta-700');
+      }
+      singleFieldId = null;
+      singleFieldBtn = null;
+    }
+
+    // =========================================================================
+    // SÍNTESIS DE VOZ EN ESPAÑOL (es-ES)
+    // =========================================================================
+    function speakInSpanish(text, callback) {
+      if (!('speechSynthesis' in window)) {
+        if (callback) setTimeout(callback, 1000);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'es-ES';
+        u.rate = 0.96;
+        u.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        const spanishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+        if (spanishVoice) u.voice = spanishVoice;
+
+        let called = false;
+        const finish = () => {
+          if (called) return;
+          called = true;
+          if (callback) callback();
+        };
+
+        u.onend = finish;
+        u.onerror = finish;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        if (callback) setTimeout(callback, 1000);
+      }
+    }
+
+    // =========================================================================
+    // MODO AUDIO "PING-PONG" MANOS LIBRES ( PAUSA DE 3s + CUENCO TIBETANO )
+    // =========================================================================
+    let hfOpen = false;
+    let hfRunning = false;
+    let hfStep = 'IDLE'; // 'IDLE' | 'SPEAKING' | 'LISTENING' | 'TRANSITION'
+    let hfSpeaker = 'A'; // 'A' | 'B' | 'EGO'
+    let hfRec = null;
+    let hfCaptured = '';
+    let hfSilenceTimeout = null;
+    let hfBowlTimeout = null;
+
+    function launchHandsFreeDirectly() {
+      if (!checkVoicesReady()) return;
+      initAudioEngine();
+      goToView(2);
+      openHandsFreeModal();
+    }
+
+    function openHandsFreeModal() {
+      if (!checkVoicesReady()) return;
+      initAudioEngine();
+      stopSingleFieldMic();
+
+      hfOpen = true;
+      hfRunning = false;
+      hfStep = 'IDLE';
+      hfSpeaker = currentSpeaker === 'EGO' ? 'A' : currentSpeaker;
+
+      document.getElementById('handsFreeOverlay').classList.remove('hidden');
+      if (!SpeechRecClass) {
+        showMicNotice('Tu navegador no soporta reconocimiento automático de voz continuo. Puedes escuchar las preguntas en audio y escribir abajo:');
+      } else {
+        document.getElementById('micPermissionBanner').classList.add('hidden');
+      }
+      renderHandsFreeOverlay();
+    }
+
+    function closeHandsFreeModal() {
+      haltHandsFreeActivity();
+      hfOpen = false;
+      hfRunning = false;
+      document.getElementById('handsFreeOverlay').classList.add('hidden');
+      renderDialogueScreen();
+    }
+
+    function haltHandsFreeActivity() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      if (hfRec) {
+        try { hfRec.onend = null; hfRec.stop(); } catch (e) {}
+        hfRec = null;
+      }
+      if (hfSilenceTimeout) { clearTimeout(hfSilenceTimeout); hfSilenceTimeout = null; }
+      if (hfBowlTimeout) { clearTimeout(hfBowlTimeout); hfBowlTimeout = null; }
+    }
+
+    function toggleHandsFreeStartPause() {
+      initAudioEngine();
+      if (!hfRunning) {
+        hfRunning = true;
+        startHandsFreeQuestionCycle();
+      } else {
+        hfRunning = false;
+        haltHandsFreeActivity();
+        hfStep = 'IDLE';
+        renderHandsFreeOverlay();
+      }
+    }
+
+    function startHandsFreeQuestionCycle() {
+      if (!hfOpen || !hfRunning) return;
+      haltHandsFreeActivity();
+      hfStep = 'SPEAKING';
+      hfCaptured = '';
+
+      const q = getQuestionForSpeaker(hfSpeaker);
+      let spokenPrompt = '';
+      if (hfSpeaker === 'A') {
+        spokenPrompt = `Cambia ligeramente de postura hacia la voz ${session.voiceA}. ${q}`;
+      } else if (hfSpeaker === 'B') {
+        spokenPrompt = `Gira suavemente tu postura hacia la voz ${session.voiceB}. ${q}`;
+      } else {
+        spokenPrompt = `Vuelve al centro, al Ego Consciente que sostiene ambas energías. ${q}`;
+      }
+
+      renderHandsFreeOverlay();
+
+      speakInSpanish(spokenPrompt, () => {
+        if (!hfOpen || !hfRunning || hfStep !== 'SPEAKING') return;
+        startHandsFreeMicListening();
+      });
+    }
+
+    function startHandsFreeMicListening() {
+      if (!hfOpen || !hfRunning) return;
+      hfStep = 'LISTENING';
+      hfCaptured = '';
+      renderHandsFreeOverlay();
+
+      if (!SpeechRecClass) {
+        showMicNotice('Escucha completada. Escribe tu respuesta aquí para pasar al siguiente turno con el cuenco:');
+        return;
+      }
+
+      try {
+        hfRec = new SpeechRecClass();
+        hfRec.lang = 'es-ES';
+        hfRec.continuous = true;
+        hfRec.interimResults = true;
+
+        hfRec.onresult = (event) => {
+          let finalStr = '';
+          let interimStr = '';
+          for (let i = 0; i < event.results.length; i++) {
+            const t = event.results[i][0].transcript;
+            if (event.results[i].isFinal) finalStr += t + ' ';
+            else interimStr += t;
+          }
+          hfCaptured = (finalStr + interimStr).trim();
+          document.getElementById('hfTranscriptLive').textContent = hfCaptured || 'Escuchando...';
+
+          if (hfSilenceTimeout) clearTimeout(hfSilenceTimeout);
+          if (hfCaptured.length > 3) {
+            hfSilenceTimeout = setTimeout(() => {
+              if (hfRunning && hfStep === 'LISTENING' && hfCaptured.trim().length > 0) {
+                completeTurnAndPlay3sBowl();
+              }
+            }, 3100);
+          }
+        };
+
+        hfRec.onerror = (err) => {
+          if (err && (err.error === 'not-allowed' || err.error === 'service-not-allowed')) {
+            showMicNotice('El navegador necesita permiso de micrófono para transcribir tu voz. Concédelo en la barra del navegador o escribe abajo:');
+          } else if (err && err.error === 'no-speech') {
+            document.getElementById('hfTranscriptLive').textContent =
+              'Habla cuando estés listo, o pulsa «Cambiar de voz / Saltar turno».';
+          }
+        };
+
+        hfRec.onend = () => {
+          if (hfOpen && hfRunning && hfStep === 'LISTENING' && hfCaptured.trim().length > 0) {
+            completeTurnAndPlay3sBowl();
+          }
+        };
+
+        hfRec.start();
+      } catch (e) {
+        showMicNotice('No se pudo iniciar el micrófono. Comprueba los permisos del navegador o responde abajo:');
+      }
+    }
+
+    function showMicNotice(msg) {
+      document.getElementById('micPermissionText').textContent = msg;
+      document.getElementById('micPermissionBanner').classList.remove('hidden');
+    }
+
+    function submitHfFallback() {
+      const box = document.getElementById('hfManualFallbackInput');
+      const val = box.value.trim();
+      if (!val) return;
+      hfCaptured = val;
+      box.value = '';
+      hfRunning = true;
+      completeTurnAndPlay3sBowl();
+    }
+
+    function skipToNextHandsFreeTurn() {
+      initAudioEngine();
+      if (!hfRunning) hfRunning = true;
+      completeTurnAndPlay3sBowl();
+    }
+
+    function completeTurnAndPlay3sBowl() {
+      if (hfSilenceTimeout) { clearTimeout(hfSilenceTimeout); hfSilenceTimeout = null; }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      if (hfRec) {
+        try { hfRec.onend = null; hfRec.stop(); } catch (e) {}
+        hfRec = null;
+      }
+
+      const cleanAnswer = hfCaptured.trim();
+      const askedQ = getQuestionForSpeaker(hfSpeaker);
+
+      if (cleanAnswer) {
+        recordTurn(hfSpeaker, askedQ, cleanAnswer, '');
+      }
+
+      if (hfSpeaker === 'A') qIndexA = (qIndexA + 1) % STONE_QUESTIONS.length;
+      else if (hfSpeaker === 'B') qIndexB = (qIndexB + 1) % STONE_QUESTIONS.length;
+      else qIndexEgo = (qIndexEgo + 1) % EGO_CONSCIOUS_QUESTIONS.length;
+
+      // Si respondió desde el Ego Consciente, llevamos al Espacio de Coexistencia
+      if (hfSpeaker === 'EGO') {
+        if (cleanAnswer && !session.coexistenceNote) {
+          session.coexistenceNote = cleanAnswer;
+          document.getElementById('inputCoexistenceNote').value = cleanAnswer;
+        }
+        playTibetanBowl();
+        closeHandsFreeModal();
+        goToView(3);
+        notifyToast('Cierre integrado en el Ego Consciente.');
+        return;
+      }
+
+      // Pausa de transición de 3 segundos con sonido de cuenco tibetano
+      hfStep = 'TRANSITION';
+      hfSpeaker = (hfSpeaker === 'A') ? 'B' : 'A';
+      currentSpeaker = hfSpeaker;
+      hfCaptured = '';
+
+      playTibetanBowl();
+      renderHandsFreeOverlay();
+
+      hfBowlTimeout = setTimeout(() => {
+        if (!hfOpen || !hfRunning) return;
+        startHandsFreeQuestionCycle();
+      }, 3000);
+    }
+
+    function goHandsFreeToEgoClosing() {
+      initAudioEngine();
+      haltHandsFreeActivity();
+      if (hfCaptured.trim()) {
+        recordTurn(hfSpeaker, getQuestionForSpeaker(hfSpeaker), hfCaptured.trim(), '');
+        hfCaptured = '';
+      }
+      hfSpeaker = 'EGO';
+      currentSpeaker = 'EGO';
+      hfRunning = true;
+      hfStep = 'TRANSITION';
+      playTibetanBowl();
+      renderHandsFreeOverlay();
+
+      hfBowlTimeout = setTimeout(() => {
+        if (hfOpen && hfRunning) startHandsFreeQuestionCycle();
+      }, 2200);
+    }
+
+    function renderHandsFreeOverlay() {
+      const pill = document.getElementById('hfSpeakerPill');
+      const orb = document.getElementById('hfOrb');
+      const emoji = document.getElementById('hfOrbEmoji');
+      const status = document.getElementById('hfOrbStatus');
+      const hint = document.getElementById('hfPostureHint');
+      const qTxt = document.getElementById('hfQuestionText');
+      const live = document.getElementById('hfTranscriptLive');
+      const mainBtn = document.getElementById('hfMainToggleBtn');
+
+      qTxt.textContent = '«' + getQuestionForSpeaker(hfSpeaker) + '»';
+
+      if (hfSpeaker === 'A') {
+        pill.textContent = '← Izquierda · ' + session.voiceA;
+        pill.className = 'px-4 py-1.5 rounded-full text-xs font-bold border bg-terracotta-50 border-terracotta-300 text-terracotta-700';
+        hint.textContent = 'Gira ligeramente el cuerpo hacia la izquierda para encarnar esta voz';
+      } else if (hfSpeaker === 'B') {
+        pill.textContent = 'Derecha → · ' + session.voiceB;
+        pill.className = 'px-4 py-1.5 rounded-full text-xs font-bold border bg-tealVoice-50 border-tealVoice-300 text-tealVoice-700';
+        hint.textContent = 'Gira ligeramente el cuerpo hacia la derecha para encarnar esta voz';
+      } else {
+        pill.textContent = '☯ Centro · Ego Consciente';
+        pill.className = 'px-4 py-1.5 rounded-full text-xs font-bold border bg-egoNeutral-50 border-egoNeutral-300 text-egoNeutral-700';
+        hint.textContent = 'Postura centrada · Sosteniendo ambas energías a la vez';
+      }
+
+      if (!hfRunning || hfStep === 'IDLE') {
+        orb.className = 'w-36 h-36 rounded-full flex flex-col items-center justify-center border-4 bg-creamCard border-stone-300 text-warmCharcoal shadow-sm';
+        emoji.innerHTML = ICONO_ORB.micro;
+        status.textContent = 'En pausa';
+        live.textContent = 'Toca «Iniciar Manos Libres» para comenzar el Ping-Pong por voz.';
+        mainBtn.className = 'w-full py-4 px-5 rounded-2xl bg-terracotta-600 text-white text-base font-bold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2';
+        mainBtn.innerHTML = '<span>▶ Iniciar Manos Libres</span>';
+      } else if (hfStep === 'SPEAKING') {
+        orb.className = 'w-36 h-36 rounded-full flex flex-col items-center justify-center border-4 bg-egoNeutral-50 border-egoNeutral-500 text-egoNeutral-700 orb-speak shadow-md';
+        emoji.innerHTML = ICONO_ORB.altavoz;
+        status.textContent = 'Facilitador';
+        live.textContent = 'Escuchando la pregunta de Hal y Sidra Stone...';
+        mainBtn.className = 'w-full py-4 px-5 rounded-2xl bg-warmCharcoal text-white text-base font-bold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2';
+        mainBtn.innerHTML = '<span>⏸ Pausar Manos Libres</span>';
+      } else if (hfStep === 'LISTENING') {
+        const c = hfSpeaker === 'A'
+          ? 'bg-terracotta-50 border-terracotta-500 text-terracotta-700'
+          : (hfSpeaker === 'B' ? 'bg-tealVoice-50 border-tealVoice-500 text-tealVoice-700' : 'bg-egoNeutral-50 border-egoNeutral-500 text-egoNeutral-700');
+        orb.className = `w-36 h-36 rounded-full flex flex-col items-center justify-center border-4 ${c} orb-listen shadow-md`;
+        emoji.innerHTML = ICONO_ORB.micro;
+        status.textContent = 'Tu turno';
+        if (!hfCaptured) live.textContent = 'Habla libremente. Tras una pausa sonará el cuenco y cambiará de voz.';
+        mainBtn.className = 'w-full py-4 px-5 rounded-2xl bg-warmCharcoal text-white text-base font-bold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2';
+        mainBtn.innerHTML = '<span>⏸ Pausar Manos Libres</span>';
+      } else if (hfStep === 'TRANSITION') {
+        orb.className = 'w-36 h-36 rounded-full flex flex-col items-center justify-center border-4 bg-egoNeutral-100 border-egoNeutral-500 text-egoNeutral-700 orb-bowl shadow-md';
+        emoji.innerHTML = ICONO_ORB.cuenco;
+        status.textContent = 'Cuenco · 3s';
+        live.textContent = 'Suelta la voz anterior... cambiando de postura y de energía.';
+        mainBtn.className = 'w-full py-4 px-5 rounded-2xl bg-stone-500 text-white text-base font-bold shadow-sm transition flex items-center justify-center gap-2';
+        mainBtn.innerHTML = '<span>⏸ Pausar transición</span>';
+      }
+    }
+
+    // =========================================================================
+    // VISTA 3: CIERRE EN EL EGO CONSCIENTE (PARALELO + TERMÓMETRO + HISTORIAL)
+    // =========================================================================
+    function renderCoexistenceScreen() {
+      document.getElementById('parallelTitleA').textContent = session.voiceA;
+      document.getElementById('parallelTitleB').textContent = session.voiceB;
+      document.getElementById('parallelTagA').textContent = session.tagA === 'primario' ? 'Yo Primario' : (session.tagA === 'renegado' ? 'Yo Renegado' : '');
+      document.getElementById('parallelTagB').textContent = session.tagB === 'primario' ? 'Yo Primario' : (session.tagB === 'renegado' ? 'Yo Renegado' : '');
+
+      const turnsA = session.turns.filter(t => t.speaker === 'A');
+      const turnsB = session.turns.filter(t => t.speaker === 'B');
+
+      const sensA = [...new Set(turnsA.map(t => t.sensation).filter(Boolean))];
+      const sensB = [...new Set(turnsB.map(t => t.sensation).filter(Boolean))];
+
+      document.getElementById('parallelSensationsA').innerHTML = sensA.map(s =>
+        `<span class="text-[10px] px-2 py-0.5 rounded-full bg-creamCard border border-terracotta-200 text-terracotta-700 font-medium">${escapeSafe(s)}</span>`
+      ).join('');
+
+      document.getElementById('parallelSensationsB').innerHTML = sensB.map(s =>
+        `<span class="text-[10px] px-2 py-0.5 rounded-full bg-creamCard border border-tealVoice-200 text-tealVoice-700 font-medium">${escapeSafe(s)}</span>`
+      ).join('');
+
+      document.getElementById('parallelSummaryA').innerHTML = turnsA.length
+        ? turnsA.map(t => `<p class="bg-creamCard/80 rounded-xl p-2 border border-terracotta-100 leading-relaxed">«${escapeSafe(t.text)}»</p>`).join('')
+        : `<p class="text-stone-400 italic">Sin intervenciones aún.</p>`;
+
+      document.getElementById('parallelSummaryB').innerHTML = turnsB.length
+        ? turnsB.map(t => `<p class="bg-creamCard/80 rounded-xl p-2 border border-tealVoice-100 leading-relaxed">«${escapeSafe(t.text)}»</p>`).join('')
+        : `<p class="text-stone-400 italic">Sin intervenciones aún.</p>`;
+
+      document.getElementById('rangeLabelA').textContent = session.voiceA;
+      document.getElementById('rangeLabelB').textContent = session.voiceB;
+      refreshThermometerUI();
+      refreshSaveBtnUI();
+    }
+
+    function onThermometerChange() {
+      session.scoreA = parseInt(document.getElementById('rangeVoiceA').value, 10) || 7;
+      session.scoreB = parseInt(document.getElementById('rangeVoiceB').value, 10) || 7;
+      session.saved = false;
+      refreshThermometerUI();
+      refreshSaveBtnUI();
+      persistDraft();
+    }
+
+    function refreshThermometerUI() {
+      const a = session.scoreA || 7;
+      const b = session.scoreB || 7;
+      document.getElementById('rangeBadgeA').textContent = `${a} / 10`;
+      document.getElementById('rangeBadgeB').textContent = `${b} / 10`;
+
+      const alertA = document.getElementById('lowAlertA');
+      const alertB = document.getElementById('lowAlertB');
+
+      if (a <= 5) alertA.classList.remove('hidden');
+      else alertA.classList.add('hidden');
+
+      if (b <= 5) alertB.classList.remove('hidden');
+      else alertB.classList.add('hidden');
+    }
+
+    function askOneMoreQuestionTo(whichVoice) {
+      currentSpeaker = whichVoice;
+      nextStoneQuestion();
+      goToView(2);
+      playTibetanBowl();
+      notifyToast('Turno abierto para escuchar un poco más a esta voz.');
+    }
+
+    function refreshSaveBtnUI() {
+      const btn = document.getElementById('btnSaveSession');
+      if (session.saved) {
+        btn.className = 'w-full py-3.5 px-4 rounded-2xl bg-tealVoice-100 border border-tealVoice-300 text-tealVoice-700 font-bold text-sm flex items-center justify-center gap-2';
+        btn.innerHTML = '<span>✓ Guardado en Historial</span>';
+      } else {
+        btn.className = 'w-full py-3.5 px-4 rounded-2xl bg-tealVoice-600 text-white font-bold text-sm hover:bg-tealVoice-700 active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-xs';
+        btn.innerHTML = '<span>Guardar diálogo en Historial</span>';
+      }
+    }
+
+    // =========================================================================
+    // HISTORIAL EN LOCALSTORAGE Y EXPORTACIÓN
+    // =========================================================================
+    function readHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_HISTORY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeHistory(arr) {
+      try {
+        localStorage.setItem(STORAGE_HISTORY, JSON.stringify(arr));
+      } catch (e) {}
+      updateHistoryCountBadge();
+    }
+
+    function persistDraft() {
+      try {
+        localStorage.setItem(STORAGE_CURRENT, JSON.stringify({ session, activeTab }));
+      } catch (e) {}
+    }
+
+    function saveDialogueToHistory() {
+      if (!checkVoicesReady()) return;
+      syncInputs();
+
+      const list = readHistory();
+      const idx = list.findIndex(x => x.id === session.id);
+      const snapshot = JSON.parse(JSON.stringify(session));
+      snapshot.saved = true;
+
+      if (idx >= 0) list[idx] = snapshot;
+      else list.unshift(snapshot);
+
+      writeHistory(list);
+      session.saved = true;
+      persistDraft();
+      refreshSaveBtnUI();
+      notifyToast('Diálogo guardado en tu historial.');
+    }
+
+    function copyDialogueText() {
+      if (!checkVoicesReady()) return;
+      syncInputs();
+      const lines = [];
+      lines.push(`☯ DIÁLOGO DE VOCES (Hal & Sidra Stone)`);
+      lines.push(`• Voz A: ${session.voiceA} ${TAG_TEXT[session.tagA] ? '[' + TAG_TEXT[session.tagA] + ']' : ''} — Escuchada: ${session.scoreA}/10`);
+      lines.push(`• Voz B: ${session.voiceB} ${TAG_TEXT[session.tagB] ? '[' + TAG_TEXT[session.tagB] + ']' : ''} — Escuchada: ${session.scoreB}/10`);
+      lines.push('');
+      session.turns.forEach(t => {
+        const name = t.speaker === 'A' ? session.voiceA : (t.speaker === 'B' ? session.voiceB : 'Ego Consciente');
+        const sens = t.sensation ? ` (${t.sensation})` : '';
+        lines.push(`${name}${sens}: ${t.text}`);
+      });
+      if (session.coexistenceNote) {
+        lines.push('');
+        lines.push(`Coexistencia (Ego Consciente): ${session.coexistenceNote}`);
+      }
+
+      const full = lines.join('\n');
+      const buf = document.getElementById('copyBuffer');
+      buf.value = full;
+      buf.select();
+      buf.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        notifyToast('Resumen copiado al portapapeles.');
+      } catch (e) {
+        notifyToast('No se pudo copiar automáticamente.');
+      }
+    }
+
+    function updateHistoryCountBadge() {
+      const n = readHistory().length;
+      const b = document.getElementById('historyBadge');
+      if (n > 0) {
+        b.textContent = n;
+        b.classList.remove('hidden');
+      } else {
+        b.classList.add('hidden');
+      }
+    }
+
+    function toggleHistoryModal(show) {
+      const modal = document.getElementById('historyModal');
+      if (show) {
+        renderHistoryList();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function renderHistoryList() {
+      const list = readHistory();
+      const box = document.getElementById('historyItemsBox');
+      const clearBtn = document.getElementById('btnClearAllHistory');
+
+      if (list.length === 0) {
+        clearBtn.classList.add('invisible');
+        box.innerHTML = `<p class="py-10 text-center text-xs text-stone-400">Aún no hay diálogos guardados.</p>`;
+        return;
+      }
+
+      clearBtn.classList.remove('invisible');
+      box.innerHTML = list.map(item => {
+        const d = new Date(item.createdAt).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        return `
+          <div class="bg-creamCard border border-stone-200 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs font-bold text-warmCharcoal">
+                <span class="text-terracotta-700">${escapeSafe(item.voiceA)}</span>
+                <span class="text-stone-400 mx-1">⇄</span>
+                <span class="text-tealVoice-700">${escapeSafe(item.voiceB)}</span>
+              </p>
+              <span class="text-[10px] text-stone-400 shrink-0">${d}</span>
+            </div>
+            <p class="text-[11px] text-stone-500">Coexistencia: ${item.scoreA || 7}/10 · ${item.scoreB || 7}/10 (${(item.turns || []).length} turnos)</p>
+            ${item.coexistenceNote ? `<p class="text-xs text-stone-600 italic">«${escapeSafe(item.coexistenceNote)}»</p>` : ''}
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="button" onclick="deleteHistoryEntry('${item.id}')" class="text-xs text-stone-400 hover:text-terracotta-700 px-2 py-1">Borrar</button>
+              <button type="button" onclick="loadHistoryEntry('${item.id}', 2)" class="text-xs font-semibold text-terracotta-700 bg-terracotta-50 border border-terracotta-200 px-3 py-1 rounded-lg">Retomar</button>
+              <button type="button" onclick="loadHistoryEntry('${item.id}', 3)" class="text-xs font-semibold text-tealVoice-700 bg-tealVoice-50 border border-tealVoice-200 px-3 py-1 rounded-lg">Ver cierre</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadHistoryEntry(id, viewTarget) {
+      const item = readHistory().find(x => x.id === id);
+      if (!item) return;
+      session = JSON.parse(JSON.stringify(item));
+      hydrateUIFromSession();
+      toggleHistoryModal(false);
+      goToView(viewTarget || 3);
+      notifyToast('Sesión recuperada.');
+    }
+
+    function deleteHistoryEntry(id) {
+      writeHistory(readHistory().filter(x => x.id !== id));
+      renderHistoryList();
+    }
+
+    function askClearHistory() {
+      showConfirmDialog('¿Vaciar historial?', 'Se borrarán los diálogos guardados en este dispositivo.', () => {
+        writeHistory([]);
+        renderHistoryList();
+        notifyToast('Historial borrado.');
+      });
+    }
+
+    function requestNewDialogue() {
+      if (!session.voiceA && !session.voiceB && session.turns.length === 0) {
+        goToView(1);
+        return;
+      }
+      if (session.saved) {
+        resetSessionClean();
+        return;
+      }
+      showConfirmDialog('¿Empezar un nuevo diálogo?', 'Se limpiará el diálogo actual no guardado.', () => resetSessionClean());
+    }
+
+    function resetSessionClean() {
+      haltHandsFreeActivity();
+      session = createEmptySession();
+      currentSpeaker = 'A';
+      qIndexA = 0;
+      qIndexB = 0;
+      qIndexEgo = 0;
+      try { localStorage.removeItem(STORAGE_CURRENT); } catch (e) {}
+      hydrateUIFromSession();
+      goToView(1);
+      notifyToast('Listo para un nuevo diálogo.');
+    }
+
+    // =========================================================================
+    // DIÁLOGO DE CONFIRMACIÓN Y TOASTS (SIN alert/confirm NATIVOS)
+    // =========================================================================
+    let confirmAction = null;
+
+    function showConfirmDialog(title, body, onAccept) {
+      document.getElementById('confirmHeading').textContent = title;
+      document.getElementById('confirmBody').textContent = body;
+      confirmAction = onAccept;
+      document.getElementById('confirmDialog').classList.remove('hidden');
+    }
+
+    function closeConfirmDialog() {
+      document.getElementById('confirmDialog').classList.add('hidden');
+      confirmAction = null;
+    }
+
+    document.getElementById('confirmAcceptBtn').addEventListener('click', () => {
+      if (typeof confirmAction === 'function') confirmAction();
+      closeConfirmDialog();
+    });
+
+    let toastTimeout = null;
+    function notifyToast(msg) {
+      const wrap = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      wrap.classList.remove('opacity-0', '-translate-y-2');
+      wrap.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        wrap.classList.remove('opacity-100', 'translate-y-0');
+        wrap.classList.add('opacity-0', '-translate-y-2');
+      }, 2700);
+    }
+
+    function shorten(s, max) {
+      if (!s) return '';
+      return s.length > max ? s.slice(0, max - 1) + '…' : s;
+    }
+
+    function escapeSafe(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+      updateHistoryCountBadge();
+      renderVoiceTagsUI();
+
+      try {
+        const draftRaw = localStorage.getItem(STORAGE_CURRENT);
+        if (draftRaw) {
+          const parsed = JSON.parse(draftRaw);
+          if (parsed && parsed.session && (parsed.session.voiceA || parsed.session.voiceB)) {
+            session = parsed.session;
+            activeTab = parsed.activeTab || 1;
+            hydrateUIFromSession();
+            irAlInicio(true);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      hydrateUIFromSession();
+      irAlInicio(true);
+    });
+
+    // =========================================================================
+    // RASGOS COMUNES DE LA FAMILIA AMABLE
+    // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
+    // =========================================================================
+    const VERSION = 'v1.01'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+
+    const ICONO_ORB = {
+      micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
+      altavoz: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+      cuenco: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 7 0 0 1-18 0zM8 21h8M12 8V4"/></svg>'
+    };
+
+    const NOMBRE_PANTALLA = { 1: 'Polaridades', 2: 'Diálogo y voz', 3: 'Coexistencia' };
+    let pantallaActual = null;   // 'inicio' | 1 | 2 | 3
+    let desdeHistorial = false;  // true mientras se pinta una pantalla por el botón atrás
+
+    // Muestra el Inicio o una pantalla del diálogo, con su barra fija, y lo apunta en el historial del navegador
+    function mostrarPantalla(p) {
+      const esInicio = p === 'inicio';
+      document.getElementById('homeScreen').classList.toggle('hidden', !esInicio);
+      document.getElementById('appArea').classList.toggle('hidden', esInicio);
+      document.getElementById('navbar').classList.toggle('hidden', esInicio);
+      document.body.classList.toggle('has-nav', !esInicio);
+      if (!esInicio) document.getElementById('navTitle').textContent = NOMBRE_PANTALLA[p] || 'Amable Mind';
+      if (esInicio) refrescarInicio();
+      if (!desdeHistorial && pantallaActual !== null && pantallaActual !== p) history.pushState({ p }, '');
+      pantallaActual = p;
+    }
+
+    function irAlInicio(primeraVez) {
+      stopSingleFieldMic();
+      if (primeraVez) { try { history.replaceState({ p: 'inicio' }, ''); } catch (e) {} }
+      mostrarPantalla('inicio');
+      window.scrollTo({ top: 0 });
+    }
+
+    // «<» de la barra: a la pantalla anterior (igual que el botón atrás del móvil)
+    function volverAtras() {
+      if (history.state && history.state.p !== undefined && history.length > 1) history.back();
+      else irAlInicio();
+    }
+
+    window.addEventListener('popstate', (e) => {
+      if (!document.getElementById('handsFreeOverlay').classList.contains('hidden')) closeHandsFreeModal();
+      if (!document.getElementById('historyModal').classList.contains('hidden')) toggleHistoryModal(false);
+      abrirMenu(false);
+      const p = (e.state && e.state.p !== undefined) ? e.state.p : 'inicio';
+      desdeHistorial = true;
+      try { if (p === 'inicio') irAlInicio(); else goToView(p); } finally { desdeHistorial = false; }
+    });
+
+    function refrescarInicio() {
+      const hay = session.voiceA || session.voiceB || (session.turns && session.turns.length);
+      document.getElementById('homeDialogoTxt').textContent = hay ? 'Continuar el diálogo' : 'Diálogo de voces';
+      updateHistoryCountBadge();
+    }
+
+    function empezarDialogo() {
+      initAudioEngine();
+      goToView(session.voiceA && session.voiceB ? (activeTab || 1) : 1);
+    }
+
+    function manosLibresDesdeInicio() {
+      if (!session.voiceA || !session.voiceB) {
+        goToView(1);
+        notifyToast('Primero nombra las dos voces (o toca un ejemplo rápido).');
+        return;
+      }
+      launchHandsFreeDirectly();
+    }
+
+    function abrirMenu(abrir) {
+      document.getElementById('menuFondo').classList.toggle('hidden', !abrir);
+      document.getElementById('menuPanel').classList.toggle('hidden', !abrir);
+      document.getElementById('menuBtn').setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    }
+
+    function cerrarSplash() {
+      const s = document.getElementById('splash');
+      if (!s || s.classList.contains('fuera')) return;
+      s.classList.add('fuera');
+      setTimeout(() => s.remove(), 500);
+    }
+
+    // Versión visible: bienvenida, Inicio y menú
+    ['splashVer', 'verPill', 'menuVer'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = (id === 'menuVer' ? 'Amable Mind ' : '') + VERSION;
+    });
+    setTimeout(cerrarSplash, 1800);
+
+    // ---- Autoactualización (receta de Amable Sleep) ----
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    // No recargar en mitad de algo: manos libres en marcha o dictando
+    function ocupado() {
+      return hfRunning || !!singleFieldRec || !document.getElementById('handsFreeOverlay').classList.contains('hidden');
+    }
+    let ultMira = 0;
+    async function miraVersion() {
+      if (Date.now() - ultMira < 60e3 || location.protocol !== 'https:') return; // como mucho una vez por minuto
+      ultMira = Date.now();
+      try {
+        navigator.serviceWorker?.getRegistration().then(r => r?.update()).catch(() => {});
+        let v = null;
+        try {
+          const r = await fetch('./version.txt?v=' + Date.now(), { cache: 'no-store' });
+          if (r.ok) v = ((await r.text()).trim().match(/^v[\d.]+$/) || [])[0] || null;
+        } catch (e) {}
+        if (!v) {
+          const t = await (await fetch('./?v=' + Date.now(), { cache: 'no-store' })).text();
+          v = (t.match(/const VERSION = '([^']+)'/) || [])[1];
+        }
+        let ya = false; try { ya = sessionStorage.getItem('amablemind-recarga') === v; } catch (e) {}
+        if (v && v !== VERSION && !ya && !ocupado()) {
+          try { sessionStorage.setItem('amablemind-recarga', v); } catch (e) {} // una sola vez por versión
+          notifyToast('Actualizando a la ' + v + '…');
+          setTimeout(() => location.reload(), 900);
+        }
+      } catch (e) {}
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') miraVersion(); });
+    window.addEventListener('load', () => setTimeout(miraVersion, 4000));
+  </script>
+  <script src="https://gcalabro12.github.io/Grow-Panel/grow-panel-boton.js" data-app="amable-mind" data-nombre="Amable Mind" defer></script>
+</body>
+</html>
