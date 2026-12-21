@@ -141,6 +141,9 @@
     .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 0; }
     .menu-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #E2D9C8; background: #FCFBF8; color: #493A23; display: grid; place-items: center; }
     .menu-btn svg { width: 22px; height: 22px; }
+    .inst-pill { display: none; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 99px; border: 1px solid #E2D9C8; background: #FCFBF8; color: #493A23; font-size: 13px; font-weight: 600; }
+    .inst-pill.ver { display: inline-flex; }
+    .inst-pill svg { width: 16px; height: 16px; }
     .ver-pill { font-size: 11px; color: #a8a29e; text-align: right; padding: 2px 16px 0; }
     .home-op { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px; border-radius: 20px; border: 1px solid #E2D9C8; background: #FCFBF8; box-shadow: 0 1px 2px rgba(39,37,34,.05); transition: transform .15s; }
     .home-op:active { transform: scale(.99); }
@@ -189,6 +192,7 @@
     <button type="button" class="mi" onclick="abrirMenu(false); requestNewDialogue()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo diálogo</button>
     <button type="button" class="mi" onclick="abrirMenu(false); toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Historial</button>
     <button type="button" class="mi" onclick="playTibetanBowl()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0zM9 21h6M12 9V4"/></svg>Escuchar el cuenco</button>
+    <button type="button" class="mi" id="menuInstalar" onclick="abrirMenu(false); instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>Instalar en el móvil</button>
     <details class="mt-2 px-3 py-2 rounded-xl bg-creamCard border border-stone-200 text-xs text-stone-600 leading-relaxed">
       <summary class="font-semibold text-warmCharcoal cursor-pointer">Cómo funciona</summary>
       <p class="mt-2">Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…</p>
@@ -205,7 +209,10 @@
     <section id="homeScreen" class="hidden flex-1 flex flex-col">
       <div class="topbar">
         <span id="grow-panel-boton"></span>
-        <button class="menu-btn" id="menuBtn" type="button" onclick="abrirMenu(true)" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.2h16M4 12h16M4 17.8h16"/></svg></button>
+        <div class="flex items-center gap-2">
+          <button class="inst-pill" id="instPill" type="button" onclick="instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar</button>
+          <button class="menu-btn" id="menuBtn" type="button" onclick="abrirMenu(true)" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.2h16M4 12h16M4 17.8h16"/></svg></button>
+        </div>
       </div>
       <div class="ver-pill" id="verPill"></div>
 
@@ -1906,7 +1913,7 @@
     });
 
     let toastTimeout = null;
-    function notifyToast(msg) {
+    function notifyToast(msg, ms = 2700) {
       const wrap = document.getElementById('toastBanner');
       document.getElementById('toastMessage').textContent = msg;
       wrap.classList.remove('opacity-0', '-translate-y-2');
@@ -1915,7 +1922,7 @@
       toastTimeout = setTimeout(() => {
         wrap.classList.remove('opacity-100', 'translate-y-0');
         wrap.classList.add('opacity-0', '-translate-y-2');
-      }, 2700);
+      }, ms);
     }
 
     function shorten(s, max) {
@@ -1963,7 +1970,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.01'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.02'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2049,6 +2056,34 @@
       if (el) el.textContent = (id === 'menuVer' ? 'Amable Mind ' : '') + VERSION;
     });
     setTimeout(cerrarSplash, 1800);
+
+    // ---- Instalar en el móvil (como el resto de apps Amable) ----
+    let instEvt = null;
+    const yaInstalada = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    function pintaInstalar() {
+      document.getElementById('instPill').classList.toggle('ver', !yaInstalada && (!!instEvt || esIOS));
+      document.getElementById('menuInstalar').classList.toggle('hidden', yaInstalada);
+    }
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEvt = e; pintaInstalar(); });
+    addEventListener('appinstalled', () => {
+      instEvt = null;
+      document.getElementById('instPill').classList.remove('ver');
+      notifyToast('Amable Mind instalada. Ya la tienes en tu pantalla de inicio.', 4000);
+    });
+    async function instalarApp() {
+      if (instEvt) {
+        instEvt.prompt();
+        await instEvt.userChoice.catch(() => {});
+        instEvt = null;
+        pintaInstalar();
+      } else if (esIOS) {
+        notifyToast('En iPhone: toca Compartir (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio».', 7000);
+      } else {
+        notifyToast('Abre el menú del navegador (⋮) y toca «Instalar aplicación» o «Añadir a pantalla de inicio».', 7000);
+      }
+    }
+    pintaInstalar();
 
     // ---- Autoactualización (receta de Amable Sleep) ----
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
