@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Amable Mind · Diálogo de voces</title>
-  <meta name="description" content="Amable Mind: diálogo de voces (Hal y Sidra Stone). Escucha a las dos partes de ti sin reprimir ninguna." />
+  <title>Amable Mind · Deja de pelear contigo y con el mundo</title>
+  <meta name="description" content="Deja de pelear contigo y con el mundo. Cuentos y prácticas para ir más allá del bien y del mal, y diálogo de voces." />
   <meta name="theme-color" content="#F6F3EC" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
@@ -156,6 +156,89 @@
     .menu-panel button.mi { width: 100%; text-align: left; padding: 12px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: #272522; display: flex; align-items: center; gap: 10px; }
     .menu-panel button.mi:hover { background: #F1EAD9; }
     .menu-panel button.mi svg { width: 20px; height: 20px; color: #725A38; flex: none; }
+
+    /* ===== Los tres apartados: cuentos, malentendidos y prácticas ===== */
+    .lema { font-family: 'Lora', serif; font-size: 21px; line-height: 28px; color: #493A23; margin-top: 12px; max-width: 280px; text-wrap: balance; }
+    .esc { position: relative; overflow: hidden; width: 100%; height: 100%; background: #493A23; }
+    .esc svg, .esc video { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .esc::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); }
+    .ap-carta { display: block; width: 100%; text-align: left; border-radius: 20px; overflow: hidden; background: #FCFBF8; border: 1px solid #E2D9C8; transition: transform .15s; }
+    .ap-carta:active { transform: scale(.99); }
+    .ap-carta .esc { height: 168px; }
+    .ap-carta-txt { display: block; padding: 14px 16px 16px; }
+    .ap-portada { height: min(78vw, 390px); }
+    .ap-hecho { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; font-weight: 600; color: #2E5E5D; }
+    .ap-hecho svg { width: 14px; height: 14px; }
+    .ap-texto { margin-top: 18px; }
+    .ap-texto p { font-family: 'Lora', serif; font-size: 18px; line-height: 30px; color: #272522; margin-bottom: 14px; border-radius: 8px; transition: background-color .3s, box-shadow .3s; }
+    .ap-leyendo { background: #F9E4D6; box-shadow: 0 0 0 6px #F9E4D6; }
+    .ap-idea { margin-top: 22px; padding: 18px; border-radius: 16px; background: #DCECEB; color: #224747; font-size: 17px; line-height: 27px; }
+    .ap-idea p { border-radius: 8px; }
+    .ap-idea .ap-leyendo { background: #B8D8D6; box-shadow: 0 0 0 6px #B8D8D6; }
+    .ap-aviso { margin-top: 24px; font-size: 16px; line-height: 25px; color: #44403c; }
+    .ap-aviso dt { font-weight: 600; color: #863F22; }
+    .ap-aviso dd { margin: 2px 0 14px; }
+    .ap-pasos { margin-top: 20px; counter-reset: paso; }
+    .ap-pasos li { counter-increment: paso; position: relative; padding-left: 40px; margin-bottom: 16px; font-size: 16px; line-height: 25px; color: #272522; }
+    .ap-pasos li::before { content: counter(paso); position: absolute; left: 0; top: -1px; width: 27px; height: 27px; border-radius: 99px; background: #F1EAD9; color: #493A23; font-weight: 600; font-size: 14px; display: grid; place-items: center; }
+    .ap-campo { margin-top: 18px; }
+    .ap-campo label { display: block; font-size: 14px; font-weight: 600; color: #493A23; margin-bottom: 6px; }
+    .ap-campo textarea { width: 100%; box-sizing: border-box; background: #FCFBF8; border: 1px solid #D6CFC2; border-radius: 14px; padding: 12px 52px 12px 14px; font-size: 16px; line-height: 24px; color: #272522; resize: vertical; }
+    .ap-campo textarea::placeholder { color: #8a837b; }
+    .ap-campo textarea:focus { outline: 2px solid #3B7574; outline-offset: 1px; }
+    .ap-mic { position: absolute; right: 7px; top: 7px; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #725A38; }
+    .ap-mic svg { width: 21px; height: 21px; }
+    .ap-b1, .ap-b2 { min-height: 48px; padding: 10px 18px; border-radius: 14px; font-size: 15px; line-height: 20px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+    .ap-b1 { background: #493A23; color: #fff; }
+    .ap-b2 { background: #FCFBF8; color: #493A23; border: 1px solid #D6CFC2; }
+    .ap-b1.w-full, .ap-b2.w-full { display: flex; }
+    .ap-b2 svg { width: 20px; height: 20px; flex: none; }
+    .ap-pie { display: flex; gap: 10px; margin-top: 28px; }
+    .ap-pie .ap-b1 { flex: 1; }
+    .ap-chip { min-height: 44px; padding: 8px 16px; border-radius: 99px; border: 1px solid #D6CFC2; background: #FCFBF8; font-size: 15px; font-weight: 600; color: #493A23; }
+    .ap-chip.si { background: #3B7574; border-color: #3B7574; color: #fff; }
+    .ap-dia { display: flex; gap: 12px; align-items: flex-start; }
+    .ap-dia .ap-campo { margin-top: 0; }
+    .ap-check { width: 40px; height: 40px; margin-top: 27px; border-radius: 99px; border: 2px solid #B8D8D6; color: transparent; display: grid; place-items: center; flex: none; background: #FCFBF8; }
+    .ap-check svg { width: 22px; height: 22px; }
+    .ap-check.si { background: #3B7574; border-color: #3B7574; color: #fff; }
+    .ap-resp { display: grid; place-items: center; padding: 34px 0 20px; }
+    .ap-resp button { position: relative; width: 190px; height: 190px; display: grid; place-items: center; }
+    .ap-resp svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(.82); transition: transform 1s ease; }
+    .ap-resp .dentro svg { transform: scale(1.12); transition: transform 4s ease-in-out; }
+    .ap-resp .fuera svg { transform: scale(.82); transition: transform 6s ease-in-out; }
+    .ap-resp span { position: relative; font-family: 'Lora', serif; font-size: 21px; font-weight: 600; color: #224747; }
+    .home-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .home-mini button { position: relative; min-height: 92px; padding: 12px 6px; border-radius: 16px; border: 1px solid #E2D9C8; background: #FCFBF8; font-size: 13px; line-height: 17px; font-weight: 600; color: #493A23; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+    .home-mini svg { width: 24px; height: 24px; color: #A95330; }
+    /* Lo único que se mueve en cada imagen */
+    .esc [class^="mv-"] { transform-box: fill-box; }
+    .mv-llama { transform-origin: 50% 100%; animation: mvLlama 1.9s ease-in-out infinite; }
+    @keyframes mvLlama { 0%,100% { transform: scale(1,1) skewX(0); } 22% { transform: scale(.94,1.09) skewX(-3deg); } 47% { transform: scale(1.05,.93) skewX(2.500deg); } 71% { transform: scale(.96,1.05) skewX(3deg); } }
+    .mv-halo { transform-origin: center; animation: mvHalo 2.7s ease-in-out infinite; }
+    @keyframes mvHalo { 0%,100% { opacity: .82; } 30% { opacity: 1; } 55% { opacity: .74; } 78% { opacity: .95; } }
+    .mv-niebla { animation: mvNiebla 17s ease-in-out infinite alternate; }
+    .mv-niebla2 { animation: mvNiebla 23s ease-in-out infinite alternate-reverse; }
+    @keyframes mvNiebla { from { transform: translateX(-34px); } to { transform: translateX(38px); } }
+    .mv-hierba { transform-origin: 50% 100%; animation: mvHierba 5.200s ease-in-out infinite; }
+    @keyframes mvHierba { 0%,100% { transform: skewX(-3deg); } 50% { transform: skewX(6deg); } }
+    .mv-copa { transform-origin: 50% 100%; animation: mvCopa 6.500s ease-in-out infinite; }
+    @keyframes mvCopa { 0%,100% { transform: rotate(-1.200deg); } 50% { transform: rotate(1.500deg) translateX(2px); } }
+    .mv-hoja { animation: mvHoja 9s linear infinite; }
+    @keyframes mvHoja { 0% { transform: translate(0,0) rotate(0); opacity: 0; } 8% { opacity: 1; } 50% { transform: translate(-26px,60px) rotate(150deg); } 92% { opacity: 1; } 100% { transform: translate(-6px,116px) rotate(300deg); opacity: 0; } }
+    .esc .mv-farol { transform-box: view-box; transform-origin: 176px 0; animation: mvFarol 4.600s ease-in-out infinite; }
+    @keyframes mvFarol { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    .mv-agua { animation: mvAgua 6s linear infinite; }
+    @keyframes mvAgua { from { stroke-dashoffset: var(--p, 220); } to { stroke-dashoffset: 0; } }
+    .mv-chispa { animation: mvChispa 5s ease-out infinite; }
+    @keyframes mvChispa { 0% { transform: translate(0,0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(-22px,-120px); opacity: 0; } }
+    .mv-vapor { animation: mvVapor 4.500s ease-in-out infinite; }
+    @keyframes mvVapor { 0% { transform: translateY(16px); opacity: 0; } 45% { opacity: .6; } 100% { transform: translateY(-22px); opacity: 0; } }
+    .mv-globo { animation: mvGlobo 7s ease-in-out infinite; }
+    @keyframes mvGlobo { 0%,100% { transform: translate(0,3px) rotate(-1deg); } 50% { transform: translate(5px,-9px) rotate(1.200deg); } }
+    .mv-onda { transform-origin: center; animation: mvOnda 7s linear infinite; }
+    @keyframes mvOnda { 0% { transform: scale(.24); opacity: 0; } 12% { opacity: .75; } 100% { transform: scale(1.15); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .esc [class^="mv-"] { animation: none; } .ap-resp svg { transition: none !important; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center selection:bg-egoNeutral-200 selection:text-warmCharcoal">
@@ -164,7 +247,7 @@
   <div class="splash" id="splash" onclick="cerrarSplash()">
     <svg class="splash-logo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="30" fill="#C46841"/><circle cx="74" cy="60" r="30" fill="#3B7574"/><path d="M60 33.47A30 30 0 0 1 60 86.53A30 30 0 0 1 60 33.47Z" fill="#8E734B"/></svg>
     <div class="marca"><b>Amable</b> Mind</div>
-    <div class="splash-sub">Diálogo de voces · Hal y Sidra Stone</div>
+    <div class="splash-sub">Deja de pelear contigo y con el mundo</div>
     <div class="sellos" onclick="event.stopPropagation()">
       <a class="pi-seal" href="https://practicaintegral.club" target="_blank" rel="noopener">by Práctica Integral</a>
       <a class="gp-seal" href="https://practicaintegral.club/grow-panel/" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 256L110.2 55.4A248 248 0 0 1 401.8 55.4Z" fill="#f59e0b"/><path d="M256 256L401.8 55.4A248 248 0 0 1 491.9 332.6Z" fill="#0f766e"/><path d="M256 256L491.9 332.6A248 248 0 0 1 256.0 504.0Z" fill="#8b5cf6"/><path d="M256 256L256.0 504.0A248 248 0 0 1 20.1 332.6Z" fill="#3b82f6"/><path d="M256 256L20.1 332.6A248 248 0 0 1 110.2 55.4Z" fill="#ef4444"/><path d="M256 256L109.1 53.7" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L402.9 53.7" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L493.8 333.3" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L256.0 506.0" stroke="#fff" stroke-width="7" fill="none"/><path d="M256 256L18.2 333.3" stroke="#fff" stroke-width="7" fill="none"/><circle cx="256" cy="256" r="130" fill="#fff"/><circle cx="256" cy="256" r="98" fill="#6b7280"/></svg>with Grow Panel</a>
@@ -189,13 +272,17 @@
       <button type="button" onclick="abrirMenu(false)" class="p-2 rounded-full hover:bg-stone-200/70 text-stone-600" aria-label="Cerrar">✕</button>
     </div>
     <button type="button" class="mi" onclick="abrirMenu(false); irAlInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+    <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s1')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Qué es: cuentos</button>
+    <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.500 20h19zM12 10v4.500M12 17.500v.1"/></svg>Qué no es</button>
+    <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s3')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 8.500A8.500 8.500 0 1 0 20.500 12"/></svg>Prácticas</button>
     <button type="button" class="mi" onclick="abrirMenu(false); requestNewDialogue()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo diálogo</button>
     <button type="button" class="mi" onclick="abrirMenu(false); toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Historial</button>
     <button type="button" class="mi" onclick="playTibetanBowl()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0zM9 21h6M12 9V4"/></svg>Escuchar el cuenco</button>
     <button type="button" class="mi" id="menuInstalar" onclick="abrirMenu(false); instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>Instalar en el móvil</button>
     <details class="mt-2 px-3 py-2 rounded-xl bg-creamCard border border-stone-200 text-xs text-stone-600 leading-relaxed">
       <summary class="font-semibold text-warmCharcoal cursor-pointer">Cómo funciona</summary>
-      <p class="mt-2">Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…</p>
+      <p class="mt-2">Primero, los cuentos: qué es ir más allá del bien y del mal. Después, tres malentendidos frecuentes. Y luego, ocho prácticas para llevarlo a tu vida.</p>
+      <p class="mt-2">Una de ellas es el diálogo de voces. Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…</p>
       <p class="mt-2">Con el método de Hal y Sidra Stone escuchas a cada voz por turnos, con preguntas abiertas y sin elegir ganadora. Al final, desde el centro (el «Ego Consciente»), buscas cómo pueden convivir las dos.</p>
       <p class="mt-2">Todo se guarda solo en este dispositivo.</p>
     </details>
@@ -221,31 +308,15 @@
           <svg class="w-24 h-24" viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="30" fill="#C46841"/><circle cx="74" cy="60" r="30" fill="#3B7574"/><path d="M60 33.47A30 30 0 0 1 60 86.53A30 30 0 0 1 60 33.47Z" fill="#8E734B"/></svg>
           <h1 class="marca mt-1"><b>Amable</b> Mind</h1>
           <p class="text-[11px] uppercase tracking-[0.2em] text-stone-400 mt-0.5">kind mind</p>
-          <p class="text-sm text-stone-600 mt-3 leading-relaxed max-w-xs">Escucha a las dos partes de ti que tiran en direcciones distintas, sin reprimir ninguna.</p>
+          <p class="lema">Deja de pelear contigo y con el mundo</p>
         </div>
 
-        <div class="space-y-3 mt-6">
-          <button type="button" class="home-op" onclick="empezarDialogo()">
-            <span class="home-ico bg-terracotta-100 text-terracotta-700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8.5" cy="12" r="5.5"/><circle cx="15.5" cy="12" r="5.5"/></svg></span>
-            <span class="min-w-0">
-              <span class="block font-serif text-base font-semibold text-warmCharcoal" id="homeDialogoTxt">Diálogo de voces</span>
-              <span class="block text-xs text-stone-500 mt-0.5">Nombra dos energías y escucha a cada una por turnos.</span>
-            </span>
-          </button>
-          <button type="button" class="home-op" onclick="manosLibresDesdeInicio()">
-            <span class="home-ico bg-tealVoice-100 text-tealVoice-700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg></span>
-            <span class="min-w-0">
-              <span class="block font-serif text-base font-semibold text-warmCharcoal">Manos libres</span>
-              <span class="block text-xs text-stone-500 mt-0.5">Te pregunta en voz alta y escucha tu respuesta, con el cuenco entre turnos.</span>
-            </span>
-          </button>
-          <button type="button" class="home-op" onclick="toggleHistoryModal(true)">
-            <span class="home-ico bg-egoNeutral-100 text-egoNeutral-700"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></span>
-            <span class="min-w-0 flex-1">
-              <span class="block font-serif text-base font-semibold text-warmCharcoal">Historial <span id="historyBadge" class="hidden align-middle bg-egoNeutral-100 text-egoNeutral-700 px-1.5 rounded-full text-[10px] font-sans font-semibold">0</span></span>
-              <span class="block text-xs text-stone-500 mt-0.5">Tus diálogos guardados en este dispositivo.</span>
-            </span>
-          </button>
+        <div class="space-y-5 mt-7" id="homeApartados"></div>
+
+        <div class="home-mini mt-6">
+          <button type="button" onclick="empezarDialogo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8.5" cy="12" r="5.5"/><circle cx="15.5" cy="12" r="5.5"/></svg><span id="homeDialogoTxt">Diálogo de voces</span></button>
+          <button type="button" onclick="manosLibresDesdeInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg><span>Manos libres</span></button>
+          <button type="button" onclick="toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>Historial <span id="historyBadge" class="hidden bg-egoNeutral-100 text-egoNeutral-700 px-1.5 rounded-full text-[11px]"></span></span></button>
         </div>
 
         <div class="sellos mt-auto pt-8">
@@ -254,6 +325,9 @@
         </div>
       </div>
     </section>
+
+    <!-- LOS TRES APARTADOS (lista y detalle) -->
+    <section id="apartadoArea" class="hidden flex-1"></section>
 
     <!-- PANTALLAS DEL DIÁLOGO -->
     <div id="appArea" class="hidden flex-1 flex flex-col">
@@ -1970,7 +2044,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.02'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.03'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -1979,19 +2053,22 @@
     };
 
     const NOMBRE_PANTALLA = { 1: 'Polaridades', 2: 'Diálogo y voz', 3: 'Coexistencia' };
-    let pantallaActual = null;   // 'inicio' | 1 | 2 | 3
+    let pantallaActual = null;   // 'inicio' | 1 | 2 | 3 | 's1' | 's1-0'…
     let desdeHistorial = false;  // true mientras se pinta una pantalla por el botón atrás
 
     // Muestra el Inicio o una pantalla del diálogo, con su barra fija, y lo apunta en el historial del navegador
-    function mostrarPantalla(p) {
-      const esInicio = p === 'inicio';
+    function mostrarPantalla(p, sustituye) {
+      const esInicio = p === 'inicio', esAp = esApartado(p);
+      pararLectura();
+      pararRespirar();
       document.getElementById('homeScreen').classList.toggle('hidden', !esInicio);
-      document.getElementById('appArea').classList.toggle('hidden', esInicio);
+      document.getElementById('appArea').classList.toggle('hidden', esInicio || esAp);
+      document.getElementById('apartadoArea').classList.toggle('hidden', !esAp);
       document.getElementById('navbar').classList.toggle('hidden', esInicio);
       document.body.classList.toggle('has-nav', !esInicio);
-      if (!esInicio) document.getElementById('navTitle').textContent = NOMBRE_PANTALLA[p] || 'Amable Mind';
+      if (!esInicio) document.getElementById('navTitle').textContent = esAp ? tituloApartado(p) : (NOMBRE_PANTALLA[p] || 'Amable Mind');
       if (esInicio) refrescarInicio();
-      if (!desdeHistorial && pantallaActual !== null && pantallaActual !== p) history.pushState({ p }, '');
+      if (!desdeHistorial && pantallaActual !== null && pantallaActual !== p) history[sustituye ? 'replaceState' : 'pushState']({ p }, '');
       pantallaActual = p;
     }
 
@@ -2014,7 +2091,7 @@
       abrirMenu(false);
       const p = (e.state && e.state.p !== undefined) ? e.state.p : 'inicio';
       desdeHistorial = true;
-      try { if (p === 'inicio') irAlInicio(); else goToView(p); } finally { desdeHistorial = false; }
+      try { if (p === 'inicio') irAlInicio(); else if (esApartado(p)) abrirApartado(p); else goToView(p); } finally { desdeHistorial = false; }
     });
 
     function refrescarInicio() {
@@ -2057,6 +2134,655 @@
     });
     setTimeout(cerrarSplash, 1800);
 
+    // =========================================================================
+    // LOS TRES APARTADOS: textos propios de Amable Mind
+    // Para poner un vídeo real en vez del dibujo: añade  video: 'archivo.mp4'  al cuento.
+    // =========================================================================
+    const LEMA = 'Deja de pelear contigo y con el mundo';
+
+    const APARTADOS = {
+      s1: {
+        nav: 'Qué es', escena: 'valle',
+        titulo: 'Qué es ir más allá del bien y del mal',
+        corto: '6 cuentos para verlo antes de entenderlo.',
+        intro: 'Seis cuentos cortos. Léelos o escúchalos, de uno en uno y sin prisa. Cada uno termina con una pregunta para ti.',
+        unidad: 'Cuento',
+        items: [
+          { id: 'pintor', escena: 'vela', titulo: 'El pintor que no quería sombras', gancho: 'Lo claro se ve gracias a lo oscuro.',
+            texto: [
+              'Un pintor recibió un encargo: el cuadro más luminoso del mundo. Quitó de la paleta el negro, los grises y todos los tonos oscuros. Pintó una habitación blanca, una mesa blanca y, encima, una vela encendida.',
+              'Cuando terminó, llamó a su nieta para enseñárselo.',
+              '—¿Qué ves?',
+              '—Nada, abuelo. Está todo blanco.',
+              'El pintor se enfadó. Había una vela, una mesa, una ventana. ¿Cómo que nada? Esperó a la noche y encendió una vela de verdad para comparar. La llama dibujó el borde de la mesa, la curva de la jarra, la cara de la niña. Y todo lo que dibujaba, lo dibujaba con sombras.',
+              'Cogió el pincel más fino y puso un solo trazo oscuro detrás de la vela pintada. La vela se encendió.',
+              '—Ahora sí —dijo la niña.'
+            ],
+            idea: 'Con lo bueno y lo malo pasa igual que con la luz y la sombra: en cuanto decides qué es «lo bueno», acabas de crear también lo contrario. Los dos llegan juntos.',
+            pregunta: '¿Qué parte de ti has intentado borrar del cuadro?',
+            origen: 'Cuento propio, inspirado en el capítulo 2 del Tao Te Ching, de Lao Tsu.' },
+
+          { id: 'valle', escena: 'valle', titulo: 'El pueblo que rellenó su valle', gancho: 'Nadie quería vivir abajo.',
+            texto: [
+              'En un pueblo de montaña todos querían vivir arriba. Arriba daba el sol, se veía lejos y el aire era limpio. Abajo había humedad, y por la tarde se echaba la niebla. Así que una primavera decidieron quitar el valle.',
+              'Trabajaron durante años. Picaban piedra en lo alto y la echaban abajo, carro a carro. El fondo iba subiendo y los picos iban bajando.',
+              'El día que acabaron hubo fiesta. Alguien quiso subir al punto más alto para el brindis y no lo encontró: todo era llano. Tampoco encontraron el río, que antes corría por el fondo, ni los huertos que regaba.',
+              'Una anciana que nunca había cogido el pico se sentó en el suelo.',
+              '—Queríais una montaña sin valle —dijo—. Eso se llama llanura.',
+              'Cuentan que en ese pueblo, cuando alguien tiene un mal día, ya nadie le dice «anímate». Le preguntan: «¿Qué crece ahí abajo?».'
+            ],
+            idea: 'Un día bajo forma parte del relieve de tu vida. Cansa más pelearse con el valle que cruzarlo.',
+            pregunta: '¿En qué valle estás ahora? ¿Qué crece en él?',
+            origen: 'Cuento propio.' },
+
+          { id: 'caballo', escena: 'campo', titulo: '¿Buena suerte? ¿Mala suerte?', gancho: 'El campesino que no tenía prisa por opinar.',
+            texto: [
+              'A un viejo campesino se le escapó el caballo. Era el único que tenía.',
+              '—¡Qué mala suerte! —dijeron los vecinos.',
+              '—Puede ser —contestó él.',
+              'A los pocos días el caballo volvió, y con él venían tres caballos salvajes.',
+              '—¡Qué buena suerte!',
+              '—Puede ser.',
+              'El hijo quiso montar uno de los salvajes, cayó y se rompió una pierna.',
+              '—¡Qué mala suerte!',
+              '—Puede ser.',
+              'La semana siguiente pasó el ejército y se llevó a la guerra a todos los jóvenes sanos. Al hijo lo dejaron en casa, con la pierna entablillada.',
+              '—¡Qué buena suerte! —gritaron los vecinos.',
+              'El viejo siguió cepillando al caballo.',
+              '—Puede ser.'
+            ],
+            idea: 'Ponemos la etiqueta cuando la historia va por la mitad. Puedes curar la pierna y cuidar del caballo sin dar todavía el veredicto.',
+            pregunta: '¿Qué «mala suerte» de hace años ves hoy de otra manera?',
+            origen: 'Cuento tradicional chino, contado a nuestra manera.' },
+
+          { id: 'sombra', escena: 'arbol', titulo: 'El hombre que huía de su sombra', gancho: 'Cuanto más corría, más cerca la tenía.',
+            texto: [
+              'A un hombre le molestaban dos cosas: su sombra y el ruido de sus pasos. Decidió dejarlas atrás y echó a andar deprisa.',
+              'La sombra fue tras él. Los pasos sonaban más.',
+              '«Voy demasiado lento», pensó. Y corrió. Cruzó el mercado, el puente y los arrozales. Cuanto más corría, más fuerte golpeaban sus pies, y la sombra no se separaba ni un palmo.',
+              'Zhuangzi, que contó esta historia hace más de dos mil años, la termina mal: el hombre corrió hasta caer muerto. Y añade que le habría bastado con sentarse debajo de un árbol. Allí su sombra se habría perdido en otra más grande. Y quieto, no habría oído sus pasos.',
+              'Nosotros preferimos imaginar que llega al árbol. Se sienta. Respira. Mira al suelo, buscando a su enemiga, y encuentra hierba.'
+            ],
+            idea: 'Lo que no te gusta de ti corre tan rápido como tú. Cuando te paras y lo miras, deja de perseguirte.',
+            pregunta: '¿De qué llevas tiempo corriendo?',
+            origen: 'A partir de un relato del Zhuangzi, clásico taoísta (capítulo 31).' },
+
+          { id: 'sotano', escena: 'sotano', titulo: 'La inquilina del sótano', gancho: 'Alguien llevaba años dando golpes abajo.',
+            texto: [
+              'Clara tenía la casa más ordenada de la calle. Era amable con todos y nunca levantaba la voz. En el sótano, bajo llave, vivía su rabia.',
+              'Al principio se oían golpecitos. Clara subía la radio. Luego los golpes llegaron de noche, y puso una cerradura nueva. Un día, por una taza mal fregada, le gritó a su hijo con una voz que no conocía.',
+              '«Se ha escapado», pensó, asustada. Y compró un candado más grande.',
+              'Aquella noche no pudo dormir. Cogió una lámpara, bajó y abrió la puerta. Esperaba un monstruo. Había una niña sentada en un escalón, con los puños apretados.',
+              '—Llevo años avisándote —dijo la niña—. Dices que sí a todo. Estás agotada.',
+              'Clara se sentó a su lado. Hablaron hasta que se hizo de día.',
+              'La niña vive ahora en el piso de arriba. A veces da un golpe en la mesa. Clara la escucha, y algunas tardes dice que no.'
+            ],
+            idea: 'Lo que encierras no se va: aprende a salir a deshora. Carl Jung lo llamó «la sombra». Si bajas a escucharla, suele traer un recado.',
+            pregunta: '¿A quién tienes en el sótano? ¿Qué intenta decirte?',
+            origen: 'Cuento propio, inspirado en la idea de la sombra, de Carl Gustav Jung.' },
+
+          { id: 'rio', escena: 'rio', titulo: 'La roca y el río', gancho: 'Una tenía razón. El otro tenía agua.',
+            texto: [
+              'Una roca presumía de no haberse movido nunca.',
+              '—Yo sé lo que está bien —le decía al río—: firme y recta, como yo. Tú te tuerces con cualquier cosa.',
+              'El río no contestaba. La rodeaba por la izquierda y, en primavera, cuando bajaba crecido, también por la derecha. Más abajo llenaba cántaros, movía un molino y regaba por igual los rosales y los cardos.',
+              'Un verano de sequía el río se quedó en un hilo. La roca, con el sol encima, echó de menos el fresco.',
+              '—¿No estás enfadado conmigo? —le preguntó—. Llevo siglos en medio.',
+              '—Gracias a ti hay aquí una poza —dijo el río—. Los niños vienen a bañarse.',
+              'La roca miró hacia abajo. Era verdad: había una poza. Y ella, de tanto roce, tenía los bordes redondos.'
+            ],
+            idea: 'El agua hace bien sin proponérselo y sin dar lecciones; por eso Lao Tsu la ponía de ejemplo. La bondad que sale sola cansa menos y llega más lejos.',
+            pregunta: '¿Con quién llevas tiempo siendo roca? ¿Por dónde pasaría el agua?',
+            origen: 'Cuento propio, inspirado en el capítulo 8 del Tao Te Ching, de Lao Tsu.' }
+        ]
+      },
+
+      s2: {
+        nav: 'Qué no es', escena: 'globo', 
+        titulo: 'Qué no es ir más allá del bien y del mal',
+        corto: '3 sitios donde es fácil caerse.',
+        intro: 'Esta idea se entiende mal con facilidad. Aquí tienes los tres tropiezos más comunes, cómo notar que has caído y cómo volver.',
+        unidad: 'Malentendido',
+        items: [
+          { id: 'aplaudir', escena: 'fuego', titulo: 'No es darlo todo por bueno', gancho: 'Aceptar y aplaudir son cosas distintas.',
+            texto: [
+              'Una guardabosques vio humo en la ladera. No perdió ni un minuto en insultar al fuego ni en repetir que aquello no podía estar pasando. Tampoco dijo: «El fuego también es naturaleza, que siga». Dijo: «Hay fuego». Y llamó a la brigada.',
+              'Cavaron cortafuegos toda la noche. De madrugada, un compañero le preguntó si no odiaba el fuego, después de tantos años.',
+              '—Si lo odiara, miraría menos el viento —contestó ella.'
+            ],
+            idea: 'Aceptar es ver lo que hay. Después viene qué haces con ello, y a veces toca frenar, denunciar, irse o decir basta. Si alguien te hace daño, protegerte va primero.',
+            senal: 'dices «todo es perfecto como es» delante de algo que está haciendo daño a alguien.',
+            volver: 'pregúntate qué necesita esta situación, además de que la comprendas.',
+            origen: 'Cuento propio.' },
+
+          { id: 'todovale', escena: 'botica', titulo: 'No es «todo vale»', gancho: 'La maestra que pesaba dos veces.',
+            texto: [
+              'Un aprendiz de botica oyó decir a su maestra que ninguna planta es buena ni mala. Le pareció una idea muy cómoda. Esa misma tarde dejó de pesar las hierbas: si ninguna era mala, daba igual la cantidad.',
+              'La maestra le quitó el frasco de las manos.',
+              '—La dedalera ayuda a un corazón cansado. Con un poco más, lo para. Por eso no digo que sea buena ni mala. Y por eso la peso dos veces.'
+            ],
+            idea: 'Que algo dependa del momento y de la dosis pide más atención. Ayudar y hacer daño siguen siendo cosas distintas, y las consecuencias llegan igual.',
+            senal: 'usas «lo bueno y lo malo son solo ideas» para no mirar lo que ha causado algo que hiciste.',
+            volver: 'mira a quién ha afectado y pregúntale cómo está.',
+            origen: 'Cuento propio.' },
+
+          { id: 'huida', escena: 'globo', titulo: 'No es una huida', gancho: 'Desde arriba, las goteras no se ven.',
+            texto: [
+              'Un hombre aprendió a subir en globo. Desde arriba los problemas se veían pequeños, y le gustó tanto que cada vez bajaba menos.',
+              '—¡Desde aquí todo es uno! —gritaba, muy contento.',
+              'Abajo, su tejado tenía una gotera. Su hermana lo llamaba y él saludaba con la mano.',
+              'Una noche de tormenta tuvo que bajar. Encontró el comedor con dos dedos de agua y a su hermana con un cubo. Ella no le dijo nada: le dio otro cubo.',
+              'Siguió volando los domingos. Los lunes arreglaba el tejado.'
+            ],
+            idea: 'Meditar, leer o hablar de la unidad ayuda mientras te devuelva a tu vida. Si te sirve para no sentir la pena, no pedir perdón o no ir al médico, es una huida con buenas palabras.',
+            senal: 'hablas mucho de paz y llevas semanas esquivando una conversación.',
+            volver: 'elige una cosa concreta y pequeña, y hazla hoy.',
+            origen: 'Cuento propio.' }
+        ]
+      },
+
+      s3: {
+        nav: 'Prácticas', escena: 'estanque', 
+        titulo: 'Prácticas para trascender polaridades',
+        corto: '8 ejercicios, de un minuto a siete días.',
+        intro: 'Van de lo más sencillo a lo más hondo. Empieza por algo que te moleste poco. Lo que escribas se queda en este dispositivo.',
+        unidad: 'Práctica',
+        items: [
+          { id: 'etiquetas', icono: 'listas', titulo: 'El inventario de etiquetas', tiempo: '10 min', cuando: 'Para empezar',
+            para: 'Ver qué llamas bueno y qué llamas malo sin darte cuenta.',
+            pasos: [
+              'Llena la primera lista con lo que das por bueno: en ti, en tu gente, en el mundo. Deprisa y sin corregirte.',
+              'Haz lo mismo con lo que das por malo.',
+              'Coge una palabra de cada lista y busca una vez en que funcionó al revés. Una sinceridad que hirió. Una pereza que era cansancio.',
+              'Mira qué te molesta más de los demás. ¿Te suena de algo?'
+            ],
+            campos: [['bueno', 'Lo que llamo bueno', 'Puntualidad, esfuerzo, la generosidad…'], ['malo', 'Lo que llamo malo', 'Quejarse, llegar tarde, enfadarse…'], ['reves', 'Cuándo funcionó al revés', 'Aquella vez que…']] },
+
+          { id: 'virtud', icono: 'luna', titulo: 'La sombra de una virtud', tiempo: '5 min', cuando: 'Cuando estás orgulloso de algo',
+            para: 'Quitarle rigidez a lo que haces bien.',
+            pasos: [
+              'Elige algo tuyo que te guste: que ayudas, que eres sincero, que trabajas mucho.',
+              'Pregúntate a quién le pesa, cuándo se pasa de la raya y qué te cuesta a ti.',
+              'Busca la medida: ¿cómo sería esa misma virtud con un poco menos de fuerza?'
+            ],
+            campos: [['virtud', 'Mi virtud', 'Siempre ayudo a todo el mundo'], ['sombra', 'Su sombra', 'No pido ayuda, y luego me enfado'], ['medida', 'Con un poco menos de fuerza', 'Ayudar cuando me lo piden']] },
+
+          { id: 'tropiezo', icono: 'sol', titulo: 'La luz de un tropiezo', tiempo: '5 min', cuando: 'Después de un fallo',
+            para: 'Encontrar qué te dejó algo que salió mal.',
+            pasos: [
+              'Elige un tropiezo pequeño, que ya no duela mucho.',
+              'Cuéntalo en una frase, sin insultarte.',
+              'Busca una sola cosa que sepas, tengas o hagas hoy gracias a aquello.',
+              'Si no aparece nada, déjalo. No todo dolor tiene que servir para algo.'
+            ],
+            campos: [['tropiezo', 'Qué pasó', 'Perdí aquel trabajo'], ['luz', 'Qué me dejó', 'Aprendí a…']] },
+
+          { id: 'es', icono: 'circulo', titulo: '«Es»', tiempo: '1 min', cuando: 'Cuando salta el juicio',
+            para: 'Abrir un hueco entre lo que pasa y lo que haces.',
+            pasos: [
+              'Párate en cuanto notes el «qué mal» o el «qué horror».',
+              'Cuenta lo que ha pasado como lo grabaría una cámara: «Un coche ha cambiado de carril delante de mí».',
+              'Haz tres respiraciones con el círculo. Al soltar el aire, di por dentro: «es».',
+              'Ahora decide qué haces.'
+            ],
+            respirar: true },
+
+          { id: 'voces', icono: 'voces', titulo: 'El diálogo de las dos voces', tiempo: '15 min', cuando: 'Cuando tiras en dos direcciones',
+            para: 'Escuchar a las dos partes sin elegir ganadora.',
+            pasos: [
+              'Nombra las dos voces: el deber y el deseo, la que ordena y la que crea, la que quiere irse y la que quiere quedarse.',
+              'Deja hablar a cada una por turnos. La app te hace las preguntas.',
+              'Al final, desde el centro, mira cómo pueden convivir.'
+            ],
+            dialogo: true, nota: 'Basado en el Diálogo de Voces, de Hal y Sidra Stone.' },
+
+          { id: 'emocion', icono: 'gota', titulo: '¿Qué me trae esta emoción?', tiempo: '5 min', cuando: 'Cuando algo te remueve',
+            para: 'Leer el recado en vez de pelearte con el mensajero.',
+            pasos: [
+              'Localízala en el cuerpo: garganta, pecho, barriga, mandíbula.',
+              'Quédate con ella un minuto, sin arreglarla.',
+              'Toca su nombre y contesta a su pregunta.'
+            ],
+            emociones: { Rabia: '¿Qué límite se ha cruzado?', Tristeza: '¿Qué has perdido, o qué echas de menos?', Miedo: '¿Qué quieres proteger?', Envidia: '¿Qué deseas tú que ves en otra persona?', Culpa: '¿Hay algo que reparar, o es una norma que ya no te sirve?' },
+            campos: [['recado', 'Lo que me trae', 'Escribe o dicta lo que salga…']] },
+
+          { id: 'testigo', icono: 'ojo', titulo: 'El testigo amable', tiempo: '5 min', cuando: 'Cuando te hablas mal',
+            para: 'Mirarte como mirarías a alguien a quien quieres.',
+            pasos: [
+              'Cuenta lo que te pasa en tercera persona, con tu nombre: «Marta está nerviosa por la reunión de mañana».',
+              'Sigue un par de minutos: qué siente, qué piensa, qué hace con las manos.',
+              'Termina con una frase que le dirías a Marta si fuera tu amiga.'
+            ],
+            campos: [['relato', 'En tercera persona', 'Hoy está…'], ['frase', 'Lo que le dirías', 'Normal que estés cansada…']] },
+
+          { id: 'siete', icono: 'semana', titulo: 'Siete días buscando la luz', tiempo: '7 días', cuando: 'Para comprobarlo en tu vida',
+            para: 'Probar la idea durante una semana y ver qué cambia.',
+            pasos: [
+              'Una vez al día, pilla un juicio al vuelo: sobre alguien, sobre ti o sobre el día.',
+              'Busca una cosa más que también sea verdad. «Llegó tarde» y también «vino corriendo».',
+              'Apúntala en su día. Con una línea basta.'
+            ],
+            semana: true }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // IMÁGENES TIPO CINEMAGRAPH: todo quieto menos una cosa (llama, niebla, agua…)
+    // Cada dibujo recibe un sufijo «u» para que sus degradados no choquen entre sí.
+    // =========================================================================
+    let escenaN = 0;
+    const azar = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }; // siempre el mismo «azar»
+    const varias = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+
+    const ESCENAS = {
+      vela: u => `
+        <defs>
+          <radialGradient id="a${u}" cx=".62" cy=".45" r=".8"><stop offset="0" stop-color="#B97A3D"/><stop offset=".45" stop-color="#5A3719"/><stop offset="1" stop-color="#1B110A"/></radialGradient>
+          <radialGradient id="b${u}"><stop offset="0" stop-color="#FFE2A0" stop-opacity=".85"/><stop offset=".4" stop-color="#FFB95A" stop-opacity=".3"/><stop offset="1" stop-color="#FFB95A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A877"/><stop offset=".45" stop-color="#FFF3D8"/><stop offset="1" stop-color="#B48C5A"/></linearGradient>
+          <linearGradient id="d${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5930"/><stop offset="1" stop-color="#2A190D"/></linearGradient>
+          <linearGradient id="e${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D79A62"/><stop offset=".5" stop-color="#8C5530"/><stop offset="1" stop-color="#2F1A0E"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/>
+        <path d="M318 214C312 170 352 158 354 120C366 96 392 104 400 118V214Z" fill="#120A05" opacity=".35"/>
+        <path d="M62 60L40 236M138 60L160 236M100 40V60" stroke="#2A190D" stroke-width="7" stroke-linecap="round"/>
+        <rect x="42" y="58" width="116" height="136" rx="2" fill="#E9DCC2"/><rect x="42" y="58" width="116" height="136" fill="#7A4E26" opacity=".18"/>
+        <path d="M66 172H136M92 172V128H108V172" stroke="#CDBB99" stroke-width="2.5" fill="none"/><path d="M100 98C108 110 108 120 100 124C92 120 92 110 100 98Z" fill="#F7E9C8"/>
+        <path d="M114 100C124 126 116 150 122 170" stroke="#2A190D" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
+        <rect x="36" y="194" width="128" height="8" rx="2" fill="#3B2415"/>
+        <path d="M0 214H400V300H0Z" fill="url(#d${u})"/><path d="M0 214H400" stroke="#C98B4E" stroke-width="1.5" opacity=".6"/>
+        <ellipse cx="256" cy="232" rx="82" ry="12" fill="#FFC673" opacity=".22"/>
+        <ellipse cx="334" cy="234" rx="42" ry="8" fill="#120A05" opacity=".5"/>
+        <path d="M296 230C286 200 300 186 304 170C300 160 300 154 302 150H328C330 154 330 160 326 170C330 186 344 200 334 230Z" fill="url(#e${u})"/><path d="M332 180C352 176 352 208 334 210" stroke="#3A2212" stroke-width="5" fill="none"/>
+        <ellipse cx="250" cy="230" rx="30" ry="7" fill="#4A2D16"/><ellipse cx="250" cy="227" rx="26" ry="5" fill="#8A5930"/>
+        <path d="M238 146H262V227H238Z" fill="url(#c${u})"/><ellipse cx="250" cy="146" rx="12" ry="3.4" fill="#FFF6DF"/><path d="M259 146C262 160 257 166 261 176" stroke="#FFF3D8" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M250 146V137" stroke="#2A190D" stroke-width="2"/>
+        <circle class="mv-halo" cx="250" cy="122" r="120" fill="url(#b${u})"/>
+        <g class="mv-llama"><path d="M250 92C263 112 264 128 250 140C236 128 237 112 250 92Z" fill="#FF9F3A"/><path d="M250 106C257 118 258 130 250 138C242 130 243 118 250 106Z" fill="#FFF0B8"/></g>`,
+
+      valle: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E7C93"/><stop offset=".45" stop-color="#E3B38C"/><stop offset=".75" stop-color="#F6DDB8"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7F8E"/><stop offset="1" stop-color="#C9AFA3"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C5C66"/><stop offset="1" stop-color="#8A9390"/></linearGradient>
+          <linearGradient id="d${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C4440"/><stop offset="1" stop-color="#172521"/></linearGradient>
+          <radialGradient id="e${u}"><stop offset="0" stop-color="#FFF6E6" stop-opacity=".85"/><stop offset=".6" stop-color="#FFF1DC" stop-opacity=".4"/><stop offset="1" stop-color="#FFF1DC" stop-opacity="0"/></radialGradient>
+          <radialGradient id="f${u}"><stop offset="0" stop-color="#FFF7E0"/><stop offset=".25" stop-color="#FFE7B4" stop-opacity=".75"/><stop offset="1" stop-color="#FFD79A" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><circle cx="206" cy="112" r="70" fill="url(#f${u})"/>
+        <path d="M0 170L50 112L84 140L132 74L176 136L206 156L250 118L300 62L346 122L372 104L400 134V300H0Z" fill="url(#b${u})"/>
+        <path d="M132 74L112 101L126 97L134 108L146 94ZM300 62L280 87L294 84L304 98L318 86Z" fill="#FBEFE0" opacity=".9"/>
+        <path d="M0 150L40 118L96 176L140 206L196 228L250 204L306 146L356 96L400 140V300H0Z" fill="url(#c${u})"/>
+        <path d="M356 96L332 119L348 117L358 131L374 113Z" fill="#F4E6D6" opacity=".7"/>
+        <g class="mv-niebla"><ellipse cx="120" cy="214" rx="170" ry="26" fill="url(#e${u})"/><ellipse cx="300" cy="228" rx="190" ry="24" fill="url(#e${u})"/></g>
+        <g class="mv-niebla2"><ellipse cx="210" cy="196" rx="150" ry="18" fill="url(#e${u})"/><ellipse cx="60" cy="238" rx="150" ry="22" fill="url(#e${u})"/></g>
+        <path d="M0 226C50 214 96 244 150 262C220 282 280 250 330 232C360 222 384 220 400 222V300H0Z" fill="url(#d${u})"/>
+        <g fill="#1A2623"><path d="M42 232V214L56 204L70 214V232ZM74 240V224L86 215L98 224V240ZM318 238V222L332 212L346 222V238Z"/></g>
+        <g fill="#FFD27D"><rect x="52" y="217" width="6" height="7"/><rect x="83" y="227" width="5" height="6"/><rect x="329" y="224" width="6" height="7"/></g>
+        ${varias(16, i => { const x = 108 + i * 13.5 + azar(i) * 6, y = 266 + Math.sin(i / 4) * 9, h = 16 + azar(i + 30) * 12; return `<path d="M${x} ${y - h}L${x + 6} ${y}H${x - 6}Z" fill="#12201C"/>`; })}`,
+
+      campo: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86AEB4"/><stop offset=".6" stop-color="#F1DDB4"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9AE5B"/><stop offset="1" stop-color="#9A6A2A"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B6239"/><stop offset="1" stop-color="#4A301A"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><circle cx="318" cy="84" r="24" fill="#FFF3D0"/>
+        <path d="M0 160C70 128 130 150 200 140C270 128 330 146 400 130V200H0Z" fill="#8FA187"/><path d="M0 176C90 152 170 178 250 162C310 150 360 164 400 158V220H0Z" fill="#6F8662"/>
+        <path d="M34 168V146L56 130L78 146V168Z" fill="#7A4A2A"/><path d="M28 148L56 126L84 148" stroke="#4A2C18" stroke-width="5" fill="none"/>
+        <path d="M0 186C120 172 260 194 400 176V300H0Z" fill="url(#b${u})"/>
+        <path d="M196 184C206 200 176 222 190 244C200 262 170 280 160 300H262C250 276 262 262 246 240C234 222 226 204 212 184Z" fill="#E9CF9A"/>
+        <g fill="none" stroke="#9C7A46" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M200 214a4 4 0 1 1 7 0M212 236a5 5 0 1 1 8 0M196 262a6 6 0 1 1 10 0M222 280a6 6 0 1 1 10 0"/></g>
+        <g stroke="url(#c${u})" stroke-width="6" stroke-linecap="round"><path d="M10 200H140M10 220H140M270 200H400M270 220H400"/></g>
+        <g fill="url(#c${u})"><rect x="20" y="184" width="10" height="56" rx="2"/><rect x="80" y="184" width="10" height="56" rx="2"/><rect x="138" y="174" width="13" height="72" rx="2"/><rect x="262" y="174" width="13" height="72" rx="2"/><rect x="330" y="184" width="10" height="56" rx="2"/></g>
+        <path d="M151 188L186 172V232L151 238ZM151 204L186 191M151 222L186 214M151 238L186 172" stroke="#5B3C20" stroke-width="5" fill="none" stroke-linejoin="round"/>
+        <path d="M250 176C252 162 262 158 269 158C276 158 286 162 288 176Z" fill="#CFA75E"/><ellipse cx="269" cy="177" rx="28" ry="5" fill="#B98C42"/>
+        ${[0, 1, 2, 3].map(g => `<g class="mv-hierba" style="animation-delay:-${g * 1.3}s">${varias(30, i => { const n = i * 4 + g, x = (n * 3.45) % 412 - 4; if (x > 158 && x < 258) return ''; const h = 34 + azar(n) * 40, k = (azar(n + 9) - .3) * 16; return `<path d="M${x.toFixed(1)} 304Q${(x + k * .3).toFixed(1)} ${(300 - h * .6).toFixed(1)} ${(x + k).toFixed(1)} ${(302 - h).toFixed(1)}" stroke="${['#E5BE6C', '#B98638', '#F0D28C', '#8D6325'][(n * 7) % 4]}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`; })}</g>`).join('')}`,
+
+      arbol: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB0AE"/><stop offset=".7" stop-color="#F3E6C2"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93A65C"/><stop offset="1" stop-color="#4B5F34"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5636"/><stop offset="1" stop-color="#382415"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><circle cx="70" cy="76" r="26" fill="#FFF6DA"/>
+        <path d="M0 196C80 170 150 190 230 178C300 168 350 184 400 176V300H0Z" fill="#A9B98A"/>
+        <path d="M0 250C90 206 190 214 262 222C320 228 366 226 400 218V300H0Z" fill="url(#b${u})"/>
+        <ellipse cx="248" cy="250" rx="120" ry="17" fill="#2C3A20" opacity=".5"/>
+        <path d="M232 252C244 220 238 190 234 160C232 146 212 134 200 122L212 118C224 130 238 134 244 142C248 124 246 112 252 96H264C260 116 264 128 262 142C272 130 288 126 298 114L308 120C294 136 274 144 270 164C264 192 268 222 286 252C268 246 250 246 232 252Z" fill="url(#c${u})"/>
+        <g class="mv-copa" style="animation-delay:-2s" fill="#5C7A46"><circle cx="186" cy="110" r="36"/><circle cx="318" cy="108" r="38"/><circle cx="250" cy="62" r="46"/></g>
+        <g class="mv-copa" fill="#77964F"><circle cx="212" cy="82" r="38"/><circle cx="290" cy="80" r="40"/><circle cx="250" cy="106" r="32"/><circle cx="168" cy="122" r="22"/><circle cx="340" cy="124" r="22"/></g>
+        <g class="mv-copa" style="animation-delay:-3.4s" fill="#A3B968"><circle cx="204" cy="68" r="20"/><circle cx="264" cy="46" r="24"/><circle cx="306" cy="72" r="18"/><circle cx="232" cy="96" r="13"/></g>
+        <g fill="#33261C"><circle cx="212" cy="218" r="7.5"/><path d="M203 250C200 236 204 227 212 227C221 227 224 238 223 246L238 244C242 244 242 251 238 251L206 254Z"/></g>
+        <path d="M200 215Q212 203 224 215Z" fill="#D9B878"/>
+        <g fill="#C99A3C"><path class="mv-hoja" d="M160 140q7-5 10 2q-6 5-10-2z"/><path class="mv-hoja" style="animation-delay:-3s" d="M300 146q7-5 10 2q-6 5-10-2z"/><path class="mv-hoja" style="animation-delay:-6s" d="M262 128q7-5 10 2q-6 5-10-2z"/></g>`,
+
+      sotano: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4448"/><stop offset="1" stop-color="#12171A"/></linearGradient>
+          <radialGradient id="b${u}"><stop offset="0" stop-color="#FFD995" stop-opacity=".8"/><stop offset=".5" stop-color="#E9A050" stop-opacity=".25"/><stop offset="1" stop-color="#E9A050" stop-opacity="0"/></radialGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5636"/><stop offset="1" stop-color="#5A3521"/></linearGradient>
+          <linearGradient id="d${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B6A62"/><stop offset="1" stop-color="#2A2E2F"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/>
+        <g stroke="#0D1113" stroke-width="1.5" opacity=".55">${varias(9, i => `<path d="M0 ${22 + i * 28}H400"/>`)}${varias(40, i => { const f = Math.floor(i / 5), x = (i % 5) * 86 + (f % 2) * 43; return `<path d="M${x} ${22 + f * 28}V${50 + f * 28}"/>`; })}</g>
+        <rect x="248" y="96" width="98" height="150" rx="3" fill="#15100C"/><rect x="256" y="104" width="82" height="142" fill="url(#c${u})"/>
+        <g stroke="#3B2114" stroke-width="2"><path d="M276 104V246M297 104V246M318 104V246"/></g><path d="M256 128H338M256 218H338" stroke="#2E2A28" stroke-width="7"/>
+        <rect x="318" y="166" width="14" height="18" rx="3" fill="#D6B25E"/><path d="M321 166v-6a4 4 0 0 1 8 0v6" stroke="#D6B25E" stroke-width="2.5" fill="none"/><circle cx="325" cy="174" r="2" fill="#3B2114"/>
+        <path d="M0 246H400V300H0Z" fill="#1A1C1C"/><path d="M256 246H338L356 268H240Z" fill="#FFCB78" opacity=".5"/><path d="M256 245H338" stroke="#FFE3AE" stroke-width="3"/>
+        ${varias(6, i => `<path d="M0 ${128 + i * 24}H${70 + i * 26}V${152 + i * 24}H0Z" fill="url(#d${u})"/><path d="M0 ${128 + i * 24}H${70 + i * 26}" stroke="#9A978B" stroke-width="2"/>`)}
+        <g class="mv-farol"><path d="M176 -4V84" stroke="#0D1113" stroke-width="3"/><circle cx="176" cy="108" r="125" fill="url(#b${u})"/><path d="M164 88H188L192 98H160Z" fill="#2B2521"/><rect x="164" y="98" width="24" height="28" rx="3" fill="#FFE7B2"/><path d="M164 98V126M188 98V126M176 98V126M162 127H190" stroke="#2B2521" stroke-width="2.6"/></g>`,
+
+      rio: u => {
+        const cauce = 'M150 96C190 112 120 130 150 152C184 178 92 200 70 236C58 258 40 282 30 300H372C366 270 330 240 300 214C268 188 262 166 236 148C214 132 232 112 214 96Z';
+        return `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C6C1"/><stop offset="1" stop-color="#F5E9CC"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9D2"/><stop offset=".5" stop-color="#4F8E8C"/><stop offset="1" stop-color="#1F4F50"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA468"/><stop offset="1" stop-color="#3F5631"/></linearGradient>
+          <linearGradient id="d${u}" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#CDBFA8"/><stop offset=".5" stop-color="#83786A"/><stop offset="1" stop-color="#3D3831"/></linearGradient>
+          <clipPath id="e${u}"><path d="${cauce}"/></clipPath>
+        </defs>
+        <rect width="400" height="110" fill="url(#a${u})"/><path d="M0 98L60 60L112 88L176 44L236 86L290 56L352 92L400 70V120H0Z" fill="#8AA39A"/>
+        <rect y="94" width="400" height="206" fill="url(#c${u})"/><path d="${cauce}" fill="url(#b${u})"/>
+        <g clip-path="url(#e${u})" fill="none" stroke-linecap="round">${varias(15, i => { const t = i / 14, x0 = 156 + t * 54, x1 = 128 + t * 116, x2 = 20 + t * 346, r1 = Math.round(18 + azar(i + 8) * 30), r2 = Math.round(30 + azar(i + 2) * 32); return `<path class="mv-agua" style="--p:${(r1 + r2) * 3};animation-duration:${(5 + azar(i) * 4).toFixed(1)}s" d="M${x0.toFixed(0)} 92C${(x0 - 14).toFixed(0)} 130 ${x1.toFixed(0)} 140 ${x1.toFixed(0)} 160C${x1.toFixed(0)} 200 ${x2.toFixed(0)} 240 ${x2.toFixed(0)} 306" stroke="#EAF7F3" stroke-opacity="${(.28 + azar(i + 5) * .4).toFixed(2)}" stroke-width="${(1.4 + azar(i + 3) * 2.4).toFixed(1)}" stroke-dasharray="${r1} ${r2}"/>`; })}</g>
+        <ellipse cx="196" cy="246" rx="66" ry="12" fill="#123536" opacity=".55"/>
+        <path d="M136 244C134 214 156 188 190 186C228 184 254 210 256 242C240 254 156 256 136 244Z" fill="url(#d${u})"/><path d="M158 212C168 200 182 196 198 196" stroke="#EDE3D0" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>
+        <path d="M132 245C160 260 232 260 260 243" stroke="#F2FBF8" stroke-width="3.5" fill="none" opacity=".8" stroke-linecap="round"/>
+        <g stroke="#2F4526" stroke-width="3" stroke-linecap="round" fill="none">${varias(11, i => { const x = i < 6 ? 4 + i * 8 : 356 + (i - 6) * 9; return `<path d="M${x} 300Q${x + 1} ${262 - azar(i) * 14} ${x + (azar(i + 4) - .5) * 16} ${236 - azar(i) * 26}"/>`; })}</g>
+        <g fill="#C46841"><circle cx="336" cy="188" r="4.5"/><circle cx="350" cy="196" r="4"/><circle cx="326" cy="200" r="3.6"/></g><g fill="#B9A0C8"><circle cx="78" cy="178" r="4"/><circle cx="66" cy="188" r="4.4"/><circle cx="88" cy="190" r="3.4"/></g>`;
+      },
+
+      fuego: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141B2B"/><stop offset=".6" stop-color="#4A2A33"/><stop offset="1" stop-color="#8E3F22"/></linearGradient>
+          <radialGradient id="b${u}"><stop offset="0" stop-color="#FFB04A" stop-opacity=".95"/><stop offset=".4" stop-color="#F0672A" stop-opacity=".5"/><stop offset="1" stop-color="#F0672A" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><g fill="#E9E2D2">${varias(26, i => `<circle cx="${(azar(i) * 400).toFixed(0)}" cy="${(azar(i + 50) * 96).toFixed(0)}" r="${(.5 + azar(i + 7)).toFixed(1)}" opacity=".7"/>`)}</g>
+        <ellipse class="mv-halo" cx="280" cy="176" rx="170" ry="84" fill="url(#b${u})"/>
+        ${varias(11, i => { const x = 196 + i * 18, y = 186 - Math.sin(i / 3.2) * 14, h = 20 + azar(i) * 28; return `<path class="mv-llama" style="animation-delay:-${(azar(i + 3) * 2).toFixed(2)}s" d="M${x} ${y - h}C${x + 11} ${y - h * .4} ${x + 9} ${y} ${x} ${y + 6}C${x - 10} ${y} ${x - 9} ${y - h * .4} ${x} ${y - h}Z" fill="${i % 2 ? '#FFC45A' : '#FF8A34'}"/>`; })}
+        <path d="M0 206C70 190 120 214 190 192C250 172 330 170 400 196V300H0Z" fill="#1D1518"/>
+        ${varias(17, i => { const x = 176 + i * 14.4, y = 200 - Math.sin(i / 5) * 12, h = 22 + azar(i + 11) * 18; return `<path d="M${x} ${y - h}L${x + 7} ${y}H${x - 7}Z" fill="#120C0F"/>`; })}
+        ${varias(9, i => `<circle class="mv-chispa" style="animation-delay:-${(i * .55).toFixed(2)}s" cx="${200 + i * 20}" cy="170" r="${(1.3 + azar(i)).toFixed(1)}" fill="#FFD27D"/>`)}
+        <path d="M0 246C80 222 180 250 260 238C320 230 370 236 400 230V300H0Z" fill="#0D090B"/>
+        <g stroke="#0D090B" stroke-width="5" fill="none"><path d="M66 246L78 150M118 246L106 150M70 214L112 182M114 214L72 182"/></g>
+        <path d="M66 112H118V150H66Z" fill="#0D090B"/><path d="M58 114L92 90L126 114Z" fill="#0D090B"/><rect x="74" y="122" width="36" height="16" fill="#FFD489"/><path d="M92 122V138" stroke="#0D090B" stroke-width="3"/><path d="M96 138V130a3.6 3.6 0 1 1 7 0V138Z" fill="#0D090B"/><path d="M60 151H124" stroke="#0D090B" stroke-width="5"/>`,
+
+      botica: u => {
+        const tarro = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c}"/><rect x="${x + 3}" y="${y + 3}" width="4" height="${h - 8}" rx="2" fill="#fff" opacity=".28"/><rect x="${x + 3}" y="${y - 7}" width="${w - 6}" height="9" rx="2" fill="#5B3A22"/><rect x="${x + 5}" y="${y + h * .4}" width="${w - 10}" height="${h * .32}" rx="1.5" fill="#F3E7CC"/>`;
+        return `
+        <defs>
+          <radialGradient id="a${u}" cx=".5" cy=".5" r=".8"><stop offset="0" stop-color="#54786F"/><stop offset="1" stop-color="#172724"/></radialGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A06A3C"/><stop offset="1" stop-color="#4A2C17"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6EBD6"/><stop offset="1" stop-color="#B9A483"/></linearGradient>
+          <filter id="d${u}" x="-60%" y="-30%" width="220%" height="160%"><feGaussianBlur stdDeviation="3.4"/></filter>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/>
+        <rect y="86" width="400" height="9" fill="#7A4E2C"/><rect y="95" width="400" height="5" fill="#0F1B18" opacity=".5"/>
+        ${tarro(16, 40, 34, 46, '#A95330')}${tarro(60, 30, 30, 56, '#7E9A72')}${tarro(100, 46, 38, 40, '#C99A4A')}${tarro(152, 34, 28, 52, '#3B7574')}${tarro(192, 44, 40, 42, '#8C5F7A')}${tarro(246, 28, 30, 58, '#B5723C')}${tarro(288, 42, 36, 44, '#5E8A84')}${tarro(338, 34, 32, 52, '#9C8A4C')}
+        <g stroke="#5E7A48" stroke-width="3" fill="none" stroke-linecap="round"><path d="M44 100V140M36 100L30 136M52 100L60 134"/></g><g fill="#9A6FA0"><circle cx="44" cy="144" r="6"/><circle cx="29" cy="140" r="5"/><circle cx="61" cy="138" r="5"/><circle cx="38" cy="134" r="4"/><circle cx="52" cy="132" r="4"/></g>
+        <path d="M0 232H400V300H0Z" fill="url(#b${u})"/><path d="M0 232H400" stroke="#D09A62" stroke-width="2"/>
+        <g stroke="#D9B45C" fill="none" stroke-linecap="round"><path d="M132 238V140" stroke-width="6"/><path d="M78 152L186 146" stroke-width="5"/><path d="M78 152L58 200M78 152L98 200M186 146L166 190M186 146L206 190" stroke-width="1.8"/></g>
+        <path d="M52 200H104C100 216 56 216 52 200Z" fill="#D9B45C"/><path d="M160 190H212C208 206 164 206 160 190Z" fill="#D9B45C"/><circle cx="132" cy="138" r="7" fill="#E9CB80"/><path d="M104 242C106 230 158 230 160 242Z" fill="#B98F3C"/>
+        <path d="M62 199C66 188 90 188 94 199Z" fill="#7E9A5E"/><rect x="176" y="176" width="20" height="14" rx="2" fill="#6E675C"/>
+        <ellipse cx="300" cy="250" rx="54" ry="8" fill="#2A180C" opacity=".6"/>
+        <g class="mv-vapor" filter="url(#d${u})" stroke="#FFF9EE" stroke-width="8" fill="none" stroke-linecap="round"><path d="M284 192C272 172 298 158 286 134"/></g>
+        <g class="mv-vapor" style="animation-delay:-2s" filter="url(#d${u})" stroke="#FFF9EE" stroke-width="9" fill="none" stroke-linecap="round"><path d="M306 190C296 168 322 150 308 122"/></g>
+        <path d="M262 200H334C334 232 322 248 298 248C274 248 262 232 262 200Z" fill="url(#c${u})"/><path d="M332 208C356 204 354 236 326 234" stroke="#C9B592" stroke-width="7" fill="none"/><ellipse cx="298" cy="200" rx="36" ry="7" fill="#8A6A33"/><ellipse cx="298" cy="200" rx="36" ry="7" fill="none" stroke="#FFF7E6" stroke-width="2.4"/>`;
+      },
+
+      globo: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5F97A8"/><stop offset=".7" stop-color="#F2DDB9"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E08A5C"/><stop offset=".5" stop-color="#C46841"/><stop offset="1" stop-color="#7E3A20"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#D9D6CC"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><circle cx="326" cy="62" r="22" fill="#FFF6DC"/>
+        <g fill="#FFFBF0" opacity=".85"><path d="M20 98C22 84 44 82 50 92C60 80 84 88 82 102C94 102 94 114 84 114H26C10 114 8 100 20 98Z"/><path d="M296 144C298 132 316 130 322 140C332 128 354 136 352 150C364 150 364 160 354 160H302C286 160 284 146 296 144Z"/></g>
+        <path d="M0 240C80 214 160 236 230 226C300 216 350 226 400 214V300H0Z" fill="#8CA072"/><path d="M0 262C100 240 210 266 400 244V300H0Z" fill="#5E7A4C"/>
+        <g><path d="M276 264V228L306 206L336 228V264Z" fill="#EFE3CB"/><path d="M268 232L306 202L344 232" stroke="#8C4A2C" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M296 215L306 207L312 212L304 220Z" fill="#241812"/><rect x="286" y="238" width="12" height="13" fill="#4F7C86"/><rect x="312" y="238" width="14" height="26" fill="#7A4E2C"/></g>
+        <path d="M272 196C262 196 260 182 272 180C272 168 292 164 298 174C306 162 330 168 330 182C342 184 340 196 330 196Z" fill="#7C8B93"/><g stroke="#5D7884" stroke-width="2.4" stroke-linecap="round"><path d="M284 200L280 210M300 200L297 208M318 200L314 212M330 200L327 208"/></g>
+        <g fill="#33261C"><circle cx="256" cy="244" r="5"/><path d="M249 268L251 251H261L263 268Z"/><path d="M259 252L268 240" stroke="#33261C" stroke-width="3" stroke-linecap="round"/></g>
+        <g class="mv-globo"><path d="M150 26C196 26 218 60 210 92C202 122 172 138 166 154H134C128 138 98 122 90 92C82 60 104 26 150 26Z" fill="url(#b${u})"/>
+        <path d="M150 26C126 44 122 112 144 154H156C178 112 174 44 150 26Z" fill="#F3DDB6"/><path d="M122 33C96 58 104 118 135 154M178 33C204 58 196 118 165 154" stroke="#F3DDB6" stroke-width="5" fill="none" opacity=".85"/>
+        <path d="M136 154L140 176M164 154L160 176M150 154V176" stroke="#5B3A22" stroke-width="1.8"/><path d="M137 176H163L160 196H140Z" fill="#8C5F34"/><path d="M137 176H163" stroke="#5B3A22" stroke-width="4"/><circle cx="150" cy="167" r="4.6" fill="#33261C"/><path d="M154 173L164 162" stroke="#33261C" stroke-width="3" stroke-linecap="round"/></g>
+        <g class="mv-niebla" fill="url(#c${u})" opacity=".92"><path d="M-10 222C-8 204 20 200 30 212C42 194 76 202 76 220C94 218 98 236 84 238H0C-18 238 -22 226 -10 222Z"/></g>`,
+
+      estanque: u => `
+        <defs>
+          <radialGradient id="a${u}" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#5C9A97"/><stop offset=".6" stop-color="#2A5E5E"/><stop offset="1" stop-color="#123536"/></radialGradient>
+          <radialGradient id="b${u}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#EBA47F"/><stop offset=".5" stop-color="#C46841"/><stop offset="1" stop-color="#6E3219"/></radialGradient>
+          <radialGradient id="c${u}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".5" stop-color="#E2D3B5"/><stop offset="1" stop-color="#8E7C5C"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><path d="M0 40C120 60 260 6 400 44V0H0Z" fill="#E9F3EC" opacity=".1"/>
+        <g fill="none" stroke="#E6F4EF" stroke-width="2.2">${[[142, 166, 0], [258, 142, 1.7]].map(([x, y, r]) => varias(4, i => `<ellipse class="mv-onda" style="animation-delay:-${(i * 1.75 + r).toFixed(2)}s" cx="${x}" cy="${y}" rx="150" ry="72"/>`)).join('')}</g>
+        <ellipse cx="146" cy="178" rx="42" ry="17" fill="#0D2829" opacity=".55"/><ellipse cx="142" cy="164" rx="38" ry="25" fill="url(#b${u})"/>
+        <ellipse cx="262" cy="154" rx="42" ry="17" fill="#0D2829" opacity=".55"/><ellipse cx="258" cy="140" rx="38" ry="25" fill="url(#c${u})"/>
+        <g transform="translate(330 240) rotate(-18)"><path d="M0 0A34 20 0 1 1 -8 -17L0 0Z" transform="scale(1.2)" fill="#7C9A5C"/><path d="M0 0L-36 6M0 0L-14 20M0 0L-34 -10" stroke="#54713C" stroke-width="1.6"/></g>
+        <g transform="translate(64 66) rotate(24)"><path d="M0 0A30 18 0 1 1 -8 -15L0 0Z" fill="#6C8C52"/></g>
+        <g transform="translate(316 230)"><path d="M0 0C-16 -4 -18 -18 -10 -22C-6 -16 -2 -8 0 0C2 -8 6 -16 10 -22C18 -18 16 -4 0 0C-4 -12 -4 -22 0 -30C4 -22 4 -12 0 0Z" fill="#F6DCD6"/><circle r="3" cy="-3" fill="#E5B24E"/></g>`
+    };
+
+    // Dibujo (o vídeo, si el cuento lo trae) dentro de su marco
+    function pintaEscena(nombre, video) {
+      if (video) return `<div class="esc"><video src="${video}" autoplay muted loop playsinline></video></div>`;
+      return `<div class="esc" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${ESCENAS[nombre]('_e' + (++escenaN))}</svg></div>`;
+    }
+
+    // =========================================================================
+    // PANTALLAS DE LOS APARTADOS: 's1' (lista) y 's1-0' (cuento, malentendido o práctica)
+    // =========================================================================
+    const STORAGE_NOTAS = 'amablemind_notas_v1'; // { 'id.campo': texto, hechos: { id: true } }
+    let notas = {};
+    try { notas = JSON.parse(localStorage.getItem(STORAGE_NOTAS)) || {}; } catch (e) {}
+    if (!notas.hechos) notas.hechos = {};
+    function guardaNotas() { try { localStorage.setItem(STORAGE_NOTAS, JSON.stringify(notas)); } catch (e) {} }
+
+    const linea = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const ICONOS = {
+      listas: linea('<path d="M4 5h6v14H4zM14 5h6v14h-6zM6 9h2M6 12h2M16 9h2M16 12h2"/>'),
+      luna: linea('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.500 10.500z"/>'),
+      sol: linea('<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M4.200 4.200l1.500 1.500M18.300 18.300l1.500 1.500M2.500 12h2M19.500 12h2M4.200 19.800l1.500-1.500M18.300 5.700l1.500-1.500"/>'),
+      circulo: linea('<path d="M19.500 8.500A8.500 8.500 0 1 0 20.500 12"/>'),
+      voces: linea('<circle cx="8.500" cy="12" r="5.500"/><circle cx="15.500" cy="12" r="5.500"/>'),
+      gota: linea('<path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/>'),
+      ojo: linea('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>'),
+      semana: linea('<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4M8.500 15l2.500 2.500 4.500-4.500"/>'),
+      altavoz: linea('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8.500 8.500 0 0 1 0 11"/>'),
+      parar: linea('<rect x="6.500" y="6.500" width="11" height="11" rx="2"/>'),
+      micro: linea('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>'),
+      hecho: linea('<path d="M5 12.500l4.500 4.500L19 7.500"/>')
+    };
+
+    const esApartado = (p) => typeof p === 'string' && /^s[123](-\d+)?$/.test(p);
+    const partes = (p) => { const [s, n] = p.split('-'); return { s, sec: APARTADOS[s], n: n === undefined ? null : +n }; };
+
+    function tituloApartado(p) {
+      const { sec, n } = partes(p);
+      return n === null ? sec.nav : `${sec.unidad} ${n + 1} de ${sec.items.length}`;
+    }
+
+    function abrirApartado(p, sustituye) {
+      const { sec, n } = partes(p);
+      if (!sec || (n !== null && !sec.items[n])) return irAlInicio();
+      stopSingleFieldMic();
+      document.getElementById('apartadoArea').innerHTML = n === null ? htmlLista(p, sec) : htmlDetalle(p, sec, n);
+      mostrarPantalla(p, sustituye);
+      rellenaNotas();
+      window.scrollTo({ top: 0 });
+    }
+
+    const marcaHecho = (id, txt) => notas.hechos[id] ? `<span class="ap-hecho">${ICONOS.hecho}${txt}</span>` : '';
+
+    function htmlLista(p, sec) {
+      const tarjeta = p === 's3'
+        ? (it, i) => `<button type="button" class="home-op" onclick="abrirApartado('${p}-${i}')">
+            <span class="home-ico bg-tealVoice-100 text-tealVoice-700">${ICONOS[it.icono]}</span>
+            <span class="min-w-0 flex-1"><span class="block font-serif text-base font-semibold text-warmCharcoal">${it.titulo}</span>
+            <span class="block text-[13px] text-stone-500 mt-0.5">${it.cuando} · ${it.tiempo}</span>${marcaHecho(it.id, 'Hecha')}</span></button>`
+        : (it, i) => `<button type="button" class="ap-carta" onclick="abrirApartado('${p}-${i}')">${pintaEscena(it.escena, it.video)}
+            <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${it.titulo}</span>
+            <span class="block text-[13px] text-stone-500 mt-1">${it.gancho}</span>${marcaHecho(it.id, 'Leído')}</span></button>`;
+      return `<div class="fade-view px-5 pt-5 pb-10">
+        <h2 class="font-serif text-2xl font-semibold leading-tight text-warmCharcoal">${sec.titulo}</h2>
+        <p class="text-[15px] text-stone-600 mt-2 leading-relaxed">${sec.intro}</p>
+        <div class="${p === 's3' ? 'space-y-3' : 'space-y-5'} mt-5">${sec.items.map(tarjeta).join('')}</div>
+        ${p === 's3' ? '<p class="text-[13px] text-stone-500 mt-6 leading-relaxed">Estas prácticas no sustituyen a un profesional. Si algo te desborda, para y pide ayuda.</p>' : ''}
+      </div>`;
+    }
+
+    function htmlCampo(id, [clave, nombre, ejemplo]) {
+      const cid = `nota_${id}_${clave}`;
+      return `<div class="ap-campo"><label for="${cid}">${nombre}</label>
+        <div class="relative"><textarea id="${cid}" data-nota="${id}.${clave}" rows="3" placeholder="${ejemplo}" oninput="apuntaNota(this)"></textarea>
+        <button type="button" class="ap-mic" onclick="toggleFieldMic('${cid}', this)" aria-label="Dictar: ${nombre}">${ICONOS.micro}</button></div></div>`;
+    }
+
+    function htmlPie(p, sec, n) {
+      const s = p.split('-')[0], sig = sec.items[n + 1];
+      return `<div class="ap-pie">${n > 0 ? `<button type="button" class="ap-b2" onclick="abrirApartado('${s}-${n - 1}', true)">Anterior</button>` : ''}
+        ${sig ? `<button type="button" class="ap-b1" onclick="abrirApartado('${s}-${n + 1}', true)">Siguiente: ${sig.titulo}</button>`
+              : `<button type="button" class="ap-b1" onclick="volverAtras()">Volver a la lista</button>`}</div>`;
+    }
+
+    function htmlDetalle(p, sec, n) {
+      const it = sec.items[n];
+      const s = p.split('-')[0];
+      if (s === 's3') return htmlPractica(p, sec, n, it);
+      return `<article class="fade-view pb-10">
+        <div class="ap-portada">${pintaEscena(it.escena, it.video)}</div>
+        <div class="px-5 pt-5">
+          <h2 class="font-serif text-[26px] font-semibold leading-tight text-warmCharcoal">${it.titulo}</h2>
+          <button type="button" class="ap-b2 mt-3" id="btnLeer" onclick="leerCuento('${p}')">${ICONOS.altavoz}<span>Escuchar</span></button>
+          <div class="ap-texto" id="apTexto">${it.texto.map(t => `<p>${t}</p>`).join('')}</div>
+          <div class="ap-idea" id="apIdea"><p>${it.idea}</p></div>
+          ${it.senal ? `<dl class="ap-aviso"><dt>Te has caído aquí si…</dt><dd>${it.senal}</dd><dt>Para volver</dt><dd>${it.volver}</dd></dl>` : ''}
+          ${it.pregunta ? `<h3 class="font-serif text-xl font-semibold leading-snug text-warmCharcoal mt-8">${it.pregunta}</h3>${htmlCampo(it.id, ['pregunta', 'Tu respuesta', 'Escribe o dicta. Se queda en este dispositivo.'])}` : ''}
+          <p class="text-[12px] text-stone-500 mt-6">${it.origen}</p>
+          ${htmlPie(p, sec, n)}
+        </div></article>`;
+    }
+
+    function htmlPractica(p, sec, n, it) {
+      const semana = it.semana ? `<div class="space-y-3 mt-6">${varias(7, d => `<div class="ap-dia"><button type="button" class="ap-check" id="dia${d + 1}" onclick="marcaDia(${d + 1})" aria-label="Marcar el día ${d + 1}">${ICONOS.hecho}</button><div class="flex-1">${htmlCampo('siete', ['d' + (d + 1), 'Día ' + (d + 1), 'También es verdad que…'])}</div></div>`)}</div>` : '';
+      const emoc = it.emociones ? `<div class="flex flex-wrap gap-2 mt-6">${Object.keys(it.emociones).map(e => `<button type="button" class="ap-chip" onclick="tocaEmocion('${e}', this)">${e}</button>`).join('')}</div><p class="font-serif text-xl font-semibold leading-snug mt-4 min-h-[56px] text-tealVoice-700" id="apEmocion" aria-live="polite">Toca la que más se parezca.</p>` : '';
+      const respirar = it.respirar ? `<div class="ap-resp"><button type="button" id="btnResp" onclick="respirarEs()"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M168 58A80 80 0 1 0 180 104" fill="none" stroke="#3B7574" stroke-width="13" stroke-linecap="round"/><path d="M160 50A80 80 0 0 0 92 21" fill="none" stroke="#3B7574" stroke-width="5" stroke-linecap="round" stroke-dasharray="16 7 9 8" opacity=".5"/></svg><span id="apResp" aria-live="polite">Empezar</span></button></div>` : '';
+      const dialogo = it.dialogo ? `<div class="space-y-3 mt-6"><button type="button" class="ap-b1 w-full" onclick="empezarDialogo()">Empezar el diálogo</button><button type="button" class="ap-b2 w-full" onclick="manosLibresDesdeInicio()">Hacerlo en manos libres</button></div>` : '';
+      return `<article class="fade-view px-5 pt-6 pb-10">
+        <div class="flex items-start gap-4"><span class="home-ico bg-tealVoice-100 text-tealVoice-700">${ICONOS[it.icono]}</span>
+        <div class="min-w-0"><h2 class="font-serif text-[26px] font-semibold leading-tight text-warmCharcoal">${it.titulo}</h2><p class="text-[13px] text-stone-500 mt-1">${it.cuando} · ${it.tiempo}</p></div></div>
+        <p class="text-[17px] text-stone-700 mt-4 leading-relaxed">${it.para}</p>
+        <ol class="ap-pasos">${it.pasos.map(t => `<li>${t}</li>`).join('')}</ol>
+        ${respirar}${emoc}${dialogo}${(it.campos || []).map(c => htmlCampo(it.id, c)).join('')}${semana}
+        ${it.nota ? `<p class="text-[12px] text-stone-500 mt-6">${it.nota}</p>` : ''}
+        ${it.semana || it.dialogo ? '' : `<button type="button" class="ap-b2 w-full mt-6" id="btnHecho" onclick="marcaPractica('${it.id}')"></button>`}
+        ${htmlPie(p, sec, n)}</article>`;
+    }
+
+    // ---- Lo que escribe la persona (solo en este dispositivo) ----
+    function apuntaNota(el) {
+      const k = el.dataset.nota;
+      if (el.value.trim()) notas[k] = el.value; else delete notas[k];
+      guardaNotas();
+    }
+    function rellenaNotas() {
+      document.querySelectorAll('#apartadoArea [data-nota]').forEach(el => { el.value = notas[el.dataset.nota] || ''; });
+      for (let d = 1; d <= 7; d++) document.getElementById('dia' + d)?.classList.toggle('si', !!notas.hechos['dia' + d]);
+      pintaHecho();
+    }
+    function pintaHecho() {
+      const b = document.getElementById('btnHecho'); if (!b) return;
+      const { sec, n } = partes(pantallaActual);
+      const si = !!notas.hechos[sec.items[n].id];
+      b.innerHTML = si ? ICONOS.hecho + '<span>Hecha</span>' : '<span>Marcar como hecha</span>';
+    }
+    function marcaPractica(id) {
+      if (notas.hechos[id]) delete notas.hechos[id]; else notas.hechos[id] = true;
+      guardaNotas(); pintaHecho();
+    }
+    function marcaDia(d) {
+      if (notas.hechos['dia' + d]) delete notas.hechos['dia' + d]; else notas.hechos['dia' + d] = true;
+      let todos = true; for (let i = 1; i <= 7; i++) if (!notas.hechos['dia' + i]) todos = false;
+      if (todos) { notas.hechos.siete = true; playTibetanBowl(); notifyToast('Siete días. ¿Qué ha cambiado?', 4000); } else delete notas.hechos.siete;
+      guardaNotas();
+      document.getElementById('dia' + d).classList.toggle('si', !!notas.hechos['dia' + d]);
+    }
+    function tocaEmocion(e, btn) {
+      document.querySelectorAll('.ap-chip').forEach(b => b.classList.toggle('si', b === btn));
+      document.getElementById('apEmocion').textContent = APARTADOS.s3.items.find(i => i.emociones).emociones[e];
+    }
+
+    // ---- Tres respiraciones con el círculo: 4 s dentro, 6 s fuera ----
+    let respTimers = [];
+    function pararRespirar() {
+      respTimers.forEach(clearTimeout); respTimers = [];
+      const b = document.getElementById('btnResp');
+      if (b) { b.classList.remove('dentro', 'fuera'); document.getElementById('apResp').textContent = 'Empezar'; }
+    }
+    function respirarEs() {
+      if (respTimers.length) return pararRespirar();
+      const b = document.getElementById('btnResp'), t = document.getElementById('apResp');
+      playTibetanBowl();
+      for (let i = 0; i < 3; i++) {
+        respTimers.push(setTimeout(() => { b.classList.remove('fuera'); b.classList.add('dentro'); t.textContent = 'Coge aire'; }, i * 10000));
+        respTimers.push(setTimeout(() => { b.classList.remove('dentro'); b.classList.add('fuera'); t.textContent = 'Es'; }, i * 10000 + 4000));
+      }
+      respTimers.push(setTimeout(() => { playTibetanBowl(); pararRespirar(); t.textContent = 'Otra vez'; }, 30000));
+    }
+
+    // ---- Escuchar el cuento, párrafo a párrafo ----
+    let leyendo = 0; // número de la lectura en marcha (0 = ninguna)
+    let lecturaN = 0;
+    function pararLectura() {
+      if (!leyendo) return;
+      leyendo = 0;
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      document.querySelectorAll('.ap-leyendo').forEach(x => x.classList.remove('ap-leyendo'));
+      const b = document.getElementById('btnLeer'); if (b) b.innerHTML = ICONOS.altavoz + '<span>Escuchar</span>';
+    }
+    function leerCuento(p) {
+      if (leyendo) return pararLectura();
+      if (!('speechSynthesis' in window)) { notifyToast('Este navegador no puede leer en voz alta.'); return; }
+      const { sec, n } = partes(p), it = sec.items[n];
+      const mia = leyendo = ++lecturaN;
+      document.getElementById('btnLeer').innerHTML = ICONOS.parar + '<span>Parar</span>';
+      const trozos = [...document.querySelectorAll('#apTexto p, #apIdea p')];
+      const sigue = (i) => {
+        if (leyendo !== mia) return;
+        trozos.forEach((x, k) => x.classList.toggle('ap-leyendo', k === i));
+        if (i >= trozos.length) { pararLectura(); marcaLeido(it.id); return; }
+        const r = trozos[i].getBoundingClientRect();
+        if (r.top < 70 || r.bottom > innerHeight - 20) trozos[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
+        const u = new SpeechSynthesisUtterance(trozos[i].textContent.replace(/—/g, ' ').trim());
+        const voz = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+        u.lang = 'es-ES'; u.rate = 0.94; if (voz) u.voice = voz;
+        const falla = () => { if (leyendo === mia) { pararLectura(); notifyToast('La voz no suena en este navegador. Prueba otra vez o en otro.', 4000); } };
+        const t0 = performance.now(); let empezo = false;
+        u.onstart = () => { empezo = true; };
+        u.onend = () => { if (!empezo && performance.now() - t0 < 150) falla(); else setTimeout(() => sigue(i + 1), 350); };
+        u.onerror = falla;
+        speechSynthesis.speak(u);
+      };
+      try { speechSynthesis.cancel(); } catch (e) {}
+      sigue(0);
+    }
+    function marcaLeido(id) { if (!notas.hechos[id]) { notas.hechos[id] = true; guardaNotas(); } }
+    // Leído también si llega al final de la página
+    addEventListener('scroll', () => {
+      if (!esApartado(pantallaActual) || !/^s[12]-/.test(pantallaActual)) return;
+      const idea = document.getElementById('apIdea');
+      if (idea && idea.getBoundingClientRect().bottom < innerHeight) { const { sec, n } = partes(pantallaActual); marcaLeido(sec.items[n].id); }
+    }, { passive: true });
+
+    // Portadas de los tres apartados en el Inicio
+    document.getElementById('homeApartados').innerHTML = ['s1', 's2', 's3'].map(s => {
+      const a = APARTADOS[s];
+      return `<button type="button" class="ap-carta" onclick="abrirApartado('${s}')">${pintaEscena(a.escena)}
+        <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${a.titulo}</span>
+        <span class="block text-[13px] text-stone-500 mt-1">${a.corto}</span></span></button>`;
+    }).join('');
+
     // ---- Instalar en el móvil (como el resto de apps Amable) ----
     let instEvt = null;
     const yaInstalada = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -2091,7 +2817,7 @@
     }
     // No recargar en mitad de algo: manos libres en marcha o dictando
     function ocupado() {
-      return hfRunning || !!singleFieldRec || !document.getElementById('handsFreeOverlay').classList.contains('hidden');
+      return hfRunning || !!singleFieldRec || !!leyendo || respTimers.length > 0 || document.activeElement?.tagName === 'TEXTAREA' || !document.getElementById('handsFreeOverlay').classList.contains('hidden');
     }
     let ultMira = 0;
     async function miraVersion() {

@@ -1,9 +1,13 @@
 # Amable Mind
 
-Diálogo de voces (método de Hal y Sidra Stone): nombras dos energías que conviven en ti, escuchas a cada una por turnos con preguntas abiertas y cierras desde el centro (Ego Consciente).
+**Deja de pelear contigo y con el mundo.**
+
+1. **Qué es ir más allá del bien y del mal:** seis cuentos con imagen en movimiento, para leer o escuchar.
+2. **Qué no es:** tres malentendidos frecuentes, cómo notarlos y cómo volver.
+3. **Prácticas para trascender polaridades:** ocho ejercicios. Uno de ellos es el diálogo de voces (método de Hal y Sidra Stone): nombras dos energías que conviven en ti, escuchas a cada una por turnos con preguntas abiertas y cierras desde el centro (Ego Consciente).
 
 App web de la familia **Amable** · by Práctica Integral with Grow Panel.
 
 Abrir: https://gcalabro12.github.io/Amable-Mind/
 
-Los datos (diálogos e historial) se guardan solo en el navegador del usuario (localStorage).
+Los datos (notas, diálogos e historial) se guardan solo en el navegador del usuario (localStorage).
