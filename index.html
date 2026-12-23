@@ -158,13 +158,23 @@
     .menu-panel button.mi svg { width: 20px; height: 20px; color: #725A38; flex: none; }
 
     /* ===== Los tres apartados: cuentos, malentendidos y prácticas ===== */
-    .lema { font-family: 'Lora', serif; font-size: 21px; line-height: 28px; color: #493A23; margin-top: 12px; max-width: 280px; text-wrap: balance; }
+    /* Lema y sellos: siempre en una sola línea, también en móviles estrechos */
+    .lema { font-family: 'Lora', serif; font-size: clamp(14px, 4.700vw, 21px); line-height: 1.4; color: #493A23; margin-top: 4px; white-space: nowrap; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .sellos { flex-wrap: nowrap; gap: clamp(5px, 1.800vw, 8px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .sellos .pi-seal, .sellos .gp-seal { font-size: clamp(9.500px, 2.900vw, 12px); letter-spacing: .1px; gap: 6px; padding: 6px clamp(7px, 2.600vw, 12px); }
+    /* Cabecera del Inicio: el nombre, arriba del todo; ☰ e Instalar a los lados */
+    .home-cab { position: relative; padding-top: 12px; }
+    .home-cab .menu-btn { position: absolute; right: 14px; top: 10px; }
+    .home-cab .inst-pill { position: absolute; left: 14px; top: 13px; }
+    .home-logo { width: 74px; height: 50px; }
+    .home-ver { font-size: 13px; line-height: 18px; font-weight: 600; color: #78716c; }
+    .splash-ver { font-size: 13px; font-weight: 600; color: #78716c; }
     .esc { position: relative; overflow: hidden; width: 100%; height: 100%; background: #493A23; }
     .esc svg, .esc video { width: 100%; height: 100%; display: block; object-fit: cover; }
     .esc::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); }
     .ap-carta { display: block; width: 100%; text-align: left; border-radius: 20px; overflow: hidden; background: #FCFBF8; border: 1px solid #E2D9C8; transition: transform .15s; }
     .ap-carta:active { transform: scale(.99); }
-    .ap-carta .esc { height: 168px; }
+    .ap-carta .esc { height: auto; aspect-ratio: 2 / 1; }
     .ap-carta-txt { display: block; padding: 14px 16px 16px; }
     .ap-portada { height: min(78vw, 390px); }
     .ap-hecho { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; font-weight: 600; color: #2E5E5D; }
@@ -220,6 +230,12 @@
     .mv-niebla { animation: mvNiebla 17s ease-in-out infinite alternate; }
     .mv-niebla2 { animation: mvNiebla 23s ease-in-out infinite alternate-reverse; }
     @keyframes mvNiebla { from { transform: translateX(-34px); } to { transform: translateX(38px); } }
+    .mv-vuelo { animation: mvVuelo 34s linear infinite; animation-delay: -13s; }
+    @keyframes mvVuelo { from { transform: translate(-200px, 26px); } 50% { transform: translate(50px, -6px); } to { transform: translate(310px, 12px); } }
+    .mv-vuelo2 { animation: mvVuelo2 46s linear infinite; animation-delay: -21s; }
+    @keyframes mvVuelo2 { from { transform: translate(170px, -10px); } to { transform: translate(-290px, 14px); } }
+    .mv-ala { transform-origin: 50% 80%; animation: mvAla 4.200s ease-in-out infinite; }
+    @keyframes mvAla { 0%, 46%, 100% { transform: scaleY(1); } 54%, 70%, 86% { transform: scaleY(-.55); } 62%, 78%, 94% { transform: scaleY(1.250); } }
     .mv-hierba { transform-origin: 50% 100%; animation: mvHierba 5.200s ease-in-out infinite; }
     @keyframes mvHierba { 0%,100% { transform: skewX(-3deg); } 50% { transform: skewX(6deg); } }
     .mv-copa { transform-origin: 50% 100%; animation: mvCopa 6.500s ease-in-out infinite; }
@@ -281,7 +297,7 @@
     <button type="button" class="mi" id="menuInstalar" onclick="abrirMenu(false); instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>Instalar en el móvil</button>
     <details class="mt-2 px-3 py-2 rounded-xl bg-creamCard border border-stone-200 text-xs text-stone-600 leading-relaxed">
       <summary class="font-semibold text-warmCharcoal cursor-pointer">Cómo funciona</summary>
-      <p class="mt-2">Primero, los cuentos: qué es ir más allá del bien y del mal. Después, tres malentendidos frecuentes. Y luego, ocho prácticas para llevarlo a tu vida.</p>
+      <p class="mt-2">Primero, los cuentos: qué es ir más allá del bien y del mal. Después, tres desvíos en el camino. Y luego, ocho prácticas para llevarlo a tu vida.</p>
       <p class="mt-2">Una de ellas es el diálogo de voces. Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…</p>
       <p class="mt-2">Con el método de Hal y Sidra Stone escuchas a cada voz por turnos, con preguntas abiertas y sin elegir ganadora. Al final, desde el centro (el «Ego Consciente»), buscas cómo pueden convivir las dos.</p>
       <p class="mt-2">Todo se guarda solo en este dispositivo.</p>
@@ -294,30 +310,17 @@
 
     <!-- INICIO -->
     <section id="homeScreen" class="hidden flex-1 flex flex-col">
-      <div class="topbar">
-        <span id="grow-panel-boton"></span>
-        <div class="flex items-center gap-2">
-          <button class="inst-pill" id="instPill" type="button" onclick="instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar</button>
-          <button class="menu-btn" id="menuBtn" type="button" onclick="abrirMenu(true)" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.2h16M4 12h16M4 17.8h16"/></svg></button>
-        </div>
+      <div class="home-cab flex flex-col items-center text-center">
+        <button class="inst-pill" id="instPill" type="button" onclick="instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar</button>
+        <button class="menu-btn" id="menuBtn" type="button" onclick="abrirMenu(true)" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.2h16M4 12h16M4 17.8h16"/></svg></button>
+        <svg class="home-logo" viewBox="14 28 92 64" aria-hidden="true"><circle cx="46" cy="60" r="30" fill="#C46841"/><circle cx="74" cy="60" r="30" fill="#3B7574"/><path d="M60 33.47A30 30 0 0 1 60 86.53A30 30 0 0 1 60 33.47Z" fill="#8E734B"/></svg>
+        <h1 class="marca"><b>Amable</b> Mind</h1>
+        <div class="home-ver" id="verPill"></div>
+        <p class="lema">Deja de pelear contigo y con el mundo</p>
       </div>
-      <div class="ver-pill" id="verPill"></div>
 
       <div class="flex-1 flex flex-col px-5 pb-6">
-        <div class="flex flex-col items-center text-center mt-2">
-          <svg class="w-24 h-24" viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="30" fill="#C46841"/><circle cx="74" cy="60" r="30" fill="#3B7574"/><path d="M60 33.47A30 30 0 0 1 60 86.53A30 30 0 0 1 60 33.47Z" fill="#8E734B"/></svg>
-          <h1 class="marca mt-1"><b>Amable</b> Mind</h1>
-          <p class="text-[11px] uppercase tracking-[0.2em] text-stone-400 mt-0.5">kind mind</p>
-          <p class="lema">Deja de pelear contigo y con el mundo</p>
-        </div>
-
-        <div class="space-y-5 mt-7" id="homeApartados"></div>
-
-        <div class="home-mini mt-6">
-          <button type="button" onclick="empezarDialogo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8.5" cy="12" r="5.5"/><circle cx="15.5" cy="12" r="5.5"/></svg><span id="homeDialogoTxt">Diálogo de voces</span></button>
-          <button type="button" onclick="manosLibresDesdeInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg><span>Manos libres</span></button>
-          <button type="button" onclick="toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>Historial <span id="historyBadge" class="hidden bg-egoNeutral-100 text-egoNeutral-700 px-1.5 rounded-full text-[11px]"></span></span></button>
-        </div>
+        <div class="space-y-5 mt-5" id="homeApartados"></div>
 
         <div class="sellos mt-auto pt-8">
           <a class="pi-seal" href="https://practicaintegral.club" target="_blank" rel="noopener">by Práctica Integral</a>
@@ -1861,7 +1864,7 @@
 
     function updateHistoryCountBadge() {
       const n = readHistory().length;
-      const b = document.getElementById('historyBadge');
+      const b = document.getElementById('historyBadge'); if (!b) return;
       if (n > 0) {
         b.textContent = n;
         b.classList.remove('hidden');
@@ -2044,7 +2047,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.03'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.04'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2067,7 +2070,6 @@
       document.getElementById('navbar').classList.toggle('hidden', esInicio);
       document.body.classList.toggle('has-nav', !esInicio);
       if (!esInicio) document.getElementById('navTitle').textContent = esAp ? tituloApartado(p) : (NOMBRE_PANTALLA[p] || 'Amable Mind');
-      if (esInicio) refrescarInicio();
       if (!desdeHistorial && pantallaActual !== null && pantallaActual !== p) history[sustituye ? 'replaceState' : 'pushState']({ p }, '');
       pantallaActual = p;
     }
@@ -2094,9 +2096,11 @@
       try { if (p === 'inicio') irAlInicio(); else if (esApartado(p)) abrirApartado(p); else goToView(p); } finally { desdeHistorial = false; }
     });
 
-    function refrescarInicio() {
+    // Botones del diálogo: están en Prácticas
+    function refrescarDialogo() {
       const hay = session.voiceA || session.voiceB || (session.turns && session.turns.length);
-      document.getElementById('homeDialogoTxt').textContent = hay ? 'Continuar el diálogo' : 'Diálogo de voces';
+      const txt = document.getElementById('homeDialogoTxt');
+      if (txt) txt.textContent = hay ? 'Continuar el diálogo' : 'Diálogo de voces';
       updateHistoryCountBadge();
     }
 
@@ -2240,9 +2244,9 @@
       s2: {
         nav: 'Qué no es', escena: 'globo', 
         titulo: 'Qué no es ir más allá del bien y del mal',
-        corto: '3 sitios donde es fácil caerse.',
-        intro: 'Esta idea se entiende mal con facilidad. Aquí tienes los tres tropiezos más comunes, cómo notar que has caído y cómo volver.',
-        unidad: 'Malentendido',
+        corto: '3 desvíos en el camino de trascender.',
+        intro: 'Esta idea se entiende mal con facilidad. Aquí tienes los tres desvíos más comunes, cómo notar que te has desviado y cómo volver.',
+        unidad: 'Desvío',
         items: [
           { id: 'aplaudir', escena: 'fuego', titulo: 'No es darlo todo por bueno', gancho: 'Aceptar y aplaudir son cosas distintas.',
             texto: [
@@ -2375,6 +2379,12 @@
     const azar = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }; // siempre el mismo «azar»
     const varias = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 
+
+    // Gaviota: planea y de vez en cuando bate las alas
+    const gaviota = (x, y, s, d) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="mv-ala" style="animation-delay:-${d}s"><path d="M0 1C-4 -6 -10 -9 -19 -5C-12 -5 -6 -2 0 4C6 -2 12 -5 19 -5C10 -9 4 -6 0 1Z" fill="#FFFDF8"/><path d="M-19 -5C-16 -6.6 -14 -7.2 -12 -7.2L-13 -5C-15 -5.2 -17 -5.200 -19 -5ZM19 -5C16 -6.600 14 -7.200 12 -7.200L13 -5C15 -5.200 17 -5.200 19 -5Z" fill="#3F464C"/></g><ellipse cy="2" rx="2.600" ry="3.400" fill="#FFFDF8"/></g>`;
+    // Casa: la pared baja más que el suelo; la ladera se dibuja encima y la deja bien asentada
+    const casa = (x, y, w, h) => `<path d="M${x} ${y}V${y - h}H${x + w}V${y}Z" fill="#D8C3A0"/><path d="M${x + w * .62} ${y}V${y - h}H${x + w}V${y}Z" fill="#A98F6C"/><path d="M${x - 4} ${y - h + 1}L${x + w / 2} ${y - h - w * .46}L${x + w + 4} ${y - h + 1}Z" fill="#7C3D25"/><rect x="${x + w * .18}" y="${y - h + 4}" width="${w * .24}" height="7" fill="#FFD27D"/>`;
+
     const ESCENAS = {
       vela: u => `
         <defs>
@@ -2417,10 +2427,11 @@
         <path d="M356 96L332 119L348 117L358 131L374 113Z" fill="#F4E6D6" opacity=".7"/>
         <g class="mv-niebla"><ellipse cx="120" cy="214" rx="170" ry="26" fill="url(#e${u})"/><ellipse cx="300" cy="228" rx="190" ry="24" fill="url(#e${u})"/></g>
         <g class="mv-niebla2"><ellipse cx="210" cy="196" rx="150" ry="18" fill="url(#e${u})"/><ellipse cx="60" cy="238" rx="150" ry="22" fill="url(#e${u})"/></g>
-        <path d="M0 226C50 214 96 244 150 262C220 282 280 250 330 232C360 222 384 220 400 222V300H0Z" fill="url(#d${u})"/>
-        <g fill="#1A2623"><path d="M42 232V214L56 204L70 214V232ZM74 240V224L86 215L98 224V240ZM318 238V222L332 212L346 222V238Z"/></g>
-        <g fill="#FFD27D"><rect x="52" y="217" width="6" height="7"/><rect x="83" y="227" width="5" height="6"/><rect x="329" y="224" width="6" height="7"/></g>
-        ${varias(16, i => { const x = 108 + i * 13.5 + azar(i) * 6, y = 266 + Math.sin(i / 4) * 9, h = 16 + azar(i + 30) * 12; return `<path d="M${x} ${y - h}L${x + 6} ${y}H${x - 6}Z" fill="#12201C"/>`; })}`,
+        ${casa(34, 212, 30, 28)}${casa(86, 222, 26, 25)}${casa(318, 216, 31, 28)}
+        <path d="M0 200C24 197 50 198 70 199C80 200 82 208 90 209L116 210C138 214 160 248 206 252C250 254 276 224 296 209C304 203 312 202 320 202L354 201C372 199 386 198 400 198V300H0Z" fill="url(#d${u})"/>
+        ${varias(20, i => { const x = 122 + i * 9 + azar(i) * 4, y = 262 - Math.pow((x - 208) / 88, 2) * 30, h = 12 + azar(i + 30) * 8; return `<path d="M${x} ${y - h}L${x + 5} ${y}H${x - 5}Z" fill="#12201C"/>`; })}
+        <g class="mv-vuelo">${gaviota(150, 92, .95, 0)}${gaviota(112, 112, .7, 1.1)}</g>
+        <g class="mv-vuelo2">${gaviota(262, 126, .6, 2)}</g>`,
 
       campo: u => `
         <defs>
@@ -2541,9 +2552,10 @@
         <rect width="400" height="300" fill="url(#a${u})"/><circle cx="326" cy="62" r="22" fill="#FFF6DC"/>
         <g fill="#FFFBF0" opacity=".85"><path d="M20 98C22 84 44 82 50 92C60 80 84 88 82 102C94 102 94 114 84 114H26C10 114 8 100 20 98Z"/><path d="M296 144C298 132 316 130 322 140C332 128 354 136 352 150C364 150 364 160 354 160H302C286 160 284 146 296 144Z"/></g>
         <path d="M0 240C80 214 160 236 230 226C300 216 350 226 400 214V300H0Z" fill="#8CA072"/><path d="M0 262C100 240 210 266 400 244V300H0Z" fill="#5E7A4C"/>
-        <g><path d="M276 264V228L306 206L336 228V264Z" fill="#EFE3CB"/><path d="M268 232L306 202L344 232" stroke="#8C4A2C" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M296 215L306 207L312 212L304 220Z" fill="#241812"/><rect x="286" y="238" width="12" height="13" fill="#4F7C86"/><rect x="312" y="238" width="14" height="26" fill="#7A4E2C"/></g>
+        <g transform="translate(0 -20)"><g><path d="M276 264V228L306 206L336 228V264Z" fill="#EFE3CB"/><path d="M268 232L306 202L344 232" stroke="#8C4A2C" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M296 215L306 207L312 212L304 220Z" fill="#241812"/><rect x="286" y="238" width="12" height="13" fill="#4F7C86"/><rect x="312" y="238" width="14" height="26" fill="#7A4E2C"/></g>
         <path d="M272 196C262 196 260 182 272 180C272 168 292 164 298 174C306 162 330 168 330 182C342 184 340 196 330 196Z" fill="#7C8B93"/><g stroke="#5D7884" stroke-width="2.4" stroke-linecap="round"><path d="M284 200L280 210M300 200L297 208M318 200L314 212M330 200L327 208"/></g>
         <g fill="#33261C"><circle cx="256" cy="244" r="5"/><path d="M249 268L251 251H261L263 268Z"/><path d="M259 252L268 240" stroke="#33261C" stroke-width="3" stroke-linecap="round"/></g>
+        </g>
         <g class="mv-globo"><path d="M150 26C196 26 218 60 210 92C202 122 172 138 166 154H134C128 138 98 122 90 92C82 60 104 26 150 26Z" fill="url(#b${u})"/>
         <path d="M150 26C126 44 122 112 144 154H156C178 112 174 44 150 26Z" fill="#F3DDB6"/><path d="M122 33C96 58 104 118 135 154M178 33C204 58 196 118 165 154" stroke="#F3DDB6" stroke-width="5" fill="none" opacity=".85"/>
         <path d="M136 154L140 176M164 154L160 176M150 154V176" stroke="#5B3A22" stroke-width="1.8"/><path d="M137 176H163L160 196H140Z" fill="#8C5F34"/><path d="M137 176H163" stroke="#5B3A22" stroke-width="4"/><circle cx="150" cy="167" r="4.6" fill="#33261C"/><path d="M154 173L164 162" stroke="#33261C" stroke-width="3" stroke-linecap="round"/></g>
@@ -2571,7 +2583,7 @@
     }
 
     // =========================================================================
-    // PANTALLAS DE LOS APARTADOS: 's1' (lista) y 's1-0' (cuento, malentendido o práctica)
+    // PANTALLAS DE LOS APARTADOS: 's1' (lista) y 's1-0' (cuento, desvío o práctica)
     // =========================================================================
     const STORAGE_NOTAS = 'amablemind_notas_v1'; // { 'id.campo': texto, hechos: { id: true } }
     let notas = {};
@@ -2610,9 +2622,15 @@
       document.getElementById('apartadoArea').innerHTML = n === null ? htmlLista(p, sec) : htmlDetalle(p, sec, n);
       mostrarPantalla(p, sustituye);
       rellenaNotas();
+      refrescarDialogo();
       window.scrollTo({ top: 0 });
     }
 
+    const MINI_DIALOGO = `<div class="home-mini mt-5">
+          <button type="button" onclick="empezarDialogo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8.5" cy="12" r="5.5"/><circle cx="15.5" cy="12" r="5.5"/></svg><span id="homeDialogoTxt">Diálogo de voces</span></button>
+          <button type="button" onclick="manosLibresDesdeInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg><span>Manos libres</span></button>
+          <button type="button" onclick="toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>Historial <span id="historyBadge" class="hidden bg-egoNeutral-100 text-egoNeutral-700 px-1.5 rounded-full text-[11px]"></span></span></button>
+        </div>`;
     const marcaHecho = (id, txt) => notas.hechos[id] ? `<span class="ap-hecho">${ICONOS.hecho}${txt}</span>` : '';
 
     function htmlLista(p, sec) {
@@ -2627,6 +2645,7 @@
       return `<div class="fade-view px-5 pt-5 pb-10">
         <h2 class="font-serif text-2xl font-semibold leading-tight text-warmCharcoal">${sec.titulo}</h2>
         <p class="text-[15px] text-stone-600 mt-2 leading-relaxed">${sec.intro}</p>
+        ${p === 's3' ? MINI_DIALOGO : ''}
         <div class="${p === 's3' ? 'space-y-3' : 'space-y-5'} mt-5">${sec.items.map(tarjeta).join('')}</div>
         ${p === 's3' ? '<p class="text-[13px] text-stone-500 mt-6 leading-relaxed">Estas prácticas no sustituyen a un profesional. Si algo te desborda, para y pide ayuda.</p>' : ''}
       </div>`;
@@ -2657,7 +2676,7 @@
           <button type="button" class="ap-b2 mt-3" id="btnLeer" onclick="leerCuento('${p}')">${ICONOS.altavoz}<span>Escuchar</span></button>
           <div class="ap-texto" id="apTexto">${it.texto.map(t => `<p>${t}</p>`).join('')}</div>
           <div class="ap-idea" id="apIdea"><p>${it.idea}</p></div>
-          ${it.senal ? `<dl class="ap-aviso"><dt>Te has caído aquí si…</dt><dd>${it.senal}</dd><dt>Para volver</dt><dd>${it.volver}</dd></dl>` : ''}
+          ${it.senal ? `<dl class="ap-aviso"><dt>Te has desviado si…</dt><dd>${it.senal}</dd><dt>Para volver</dt><dd>${it.volver}</dd></dl>` : ''}
           ${it.pregunta ? `<h3 class="font-serif text-xl font-semibold leading-snug text-warmCharcoal mt-8">${it.pregunta}</h3>${htmlCampo(it.id, ['pregunta', 'Tu respuesta', 'Escribe o dicta. Se queda en este dispositivo.'])}` : ''}
           <p class="text-[12px] text-stone-500 mt-6">${it.origen}</p>
           ${htmlPie(p, sec, n)}
