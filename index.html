@@ -7,6 +7,126 @@
   <meta name="description" content="Deja de pelear contigo y con el mundo. Cuentos y prácticas para ir más allá del bien y del mal, y diálogo de voces." />
   <meta name="theme-color" content="#F6F3EC" />
   <script>
+    // =========================================================================
+    // IDIOMA: español (como está escrita la app) o inglés. Se elige al final del menú.
+    // En inglés, cada texto que llega a la pantalla se busca aquí por su frase en español. Va en <head>, antes de pintar nada.
+    // =========================================================================
+    let IDIOMA = 'es'; try { if (localStorage.getItem('amablemind_idioma') === 'en') IDIOMA = 'en'; } catch (e) {}
+    const LOCALE = IDIOMA === 'en' ? 'en-US' : 'es-ES'; // dictado, voz del móvil y fechas
+    const EN = {
+      // Inicio, menú y barras
+      'Amable Mind · Deja de pelear contigo y con el mundo': 'Amable Mind · Stop fighting yourself and the world',
+      'Deja de pelear contigo y con el mundo': 'Stop fighting yourself and the world',
+      'Música': 'Music', 'Menú': 'Menu', 'Inicio': 'Home', 'Qué es: cuentos y enseñanzas': 'What it is: stories and teachings', 'Qué no es': 'What it isn’t', 'Prácticas': 'Practices',
+      'El relato completo': 'The full story', 'Tu cuenta': 'Your account', 'Nuevo diálogo': 'New dialogue', 'Historial': 'History', 'Escuchar el cuenco': 'Hear the singing bowl', 'Instalar en el móvil': 'Install on your phone', 'Instalar': 'Install',
+      'Cómo funciona': 'How it works',
+      'Primero, qué es ir más allá del bien y del mal: seis cuentos y seis enseñanzas, para leer o escuchar. Después, tres desvíos en el camino. Y luego, ocho prácticas para llevarlo a tu vida.': 'First, what going beyond good and evil means: six stories and six teachings, to read or listen to. Then, three wrong turns on the path. And after that, eight practices to bring it into your life.',
+      'Una de ellas es el diálogo de voces. Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…': 'One of them is Voice Dialogue. Inside you live voices that pull in different directions: duty and desire, order and creation…',
+      'Con el método de Hal y Sidra Stone escuchas a cada voz por turnos, con preguntas abiertas y sin elegir ganadora. Al final, desde el centro (el «Ego Consciente»), buscas cómo pueden convivir las dos.': 'With Hal and Sidra Stone’s method you listen to each voice in turn, with open questions and without choosing a winner. At the end, from the center (the “Aware Ego”), you look for how the two can live together.',
+      'Lo que escribes se guarda en este dispositivo. Si entras en tu cuenta, puedes elegir que se guarde también allí.': 'What you write is saved on this device. If you sign in to your account, you can choose to save it there too.',
+      'Tema': 'Theme', 'Automático': 'Automatic', 'Claro': 'Light', 'Oscuro': 'Dark', 'Actualizar versión': 'Update version', 'Volver a la página anterior': 'Back to the previous page', 'Cerrar': 'Close', 'Tu cuenta: entrar o inscribirse': 'Your account: sign in or sign up',
+      'Escuchar': 'Listen', 'Pausa': 'Pause', 'Seguir': 'Resume',
+      // Listas, cuentos y prácticas
+      '6 cuentos': '6 stories', '6 enseñanzas': '6 teachings', 'Cuentos o enseñanzas': 'Stories or teachings', 'Hecha': 'Done', 'Leído': 'Read', 'Marcar como hecha': 'Mark as done',
+      'Estas prácticas no sustituyen a un profesional. Si algo te desborda, para y pide ayuda.': 'These practices do not replace a professional. If something overwhelms you, stop and ask for help.',
+      'Anterior': 'Previous', 'Seguir con las 6 enseñanzas': 'Go on to the 6 teachings', 'Volver a la lista': 'Back to the list',
+      'Sin irte al otro lado.': 'Without going to the other extreme.', 'Te has desviado si…': 'You have taken a wrong turn if…', 'Para volver': 'To come back', 'Tu respuesta': 'Your answer', 'Escribe o dicta. Solo lo ves tú.': 'Write or dictate. Only you can see it.',
+      'También es verdad que…': 'It is also true that…', 'Toca la que más se parezca.': 'Tap the one that is closest.', 'Empezar': 'Start', 'Coge aire': 'Breathe in', 'Es': 'It is', 'Otra vez': 'Again',
+      'Empezar el diálogo': 'Start the dialogue', 'Hacerlo en manos libres': 'Do it hands-free', 'Siete días. ¿Qué ha cambiado?': 'Seven days. What has changed?',
+      'La voz no suena en este navegador. Prueba otra vez o en otro.': 'The voice doesn’t play in this browser. Try again or use another one.', 'Ahora no se puede escuchar. Prueba con conexión a internet.': 'You can’t listen right now. Try with an internet connection.',
+      'Se ha cortado la conexión. Toca Seguir cuando vuelva.': 'The connection was lost. Tap Resume when it comes back.', 'La música no carga. Prueba con conexión a internet.': 'The music won’t load. Try with an internet connection.',
+      // Diálogo de voces
+      'Continuar el diálogo': 'Continue the dialogue', 'Diálogo de voces': 'Voice Dialogue', 'Manos libres': 'Hands-free', 'Polaridades': 'Opposites', 'Diálogo y voz': 'Dialogue and voice', 'Coexistencia': 'Coexistence',
+      '1. Polaridades': '1. Opposites', '2. Diálogo & Voz': '2. Dialogue & Voice', '3. Coexistencia': '3. Coexistence',
+      '¿Qué dos energías conviven en ti ahora?': 'Which two energies live in you right now?', 'Nómbralas sin juzgar ni elegir ganadora. El facilitador solo hará preguntas abiertas a cada lado para sostener ambas a la vez.': 'Name them without judging or choosing a winner. The facilitator will only ask each side open questions, to hold both at once.',
+      'Ejemplos rápidos': 'Quick examples', 'Ordenar la casa ⇄ Crear aplicaciones': 'Tidy the house ⇄ Create apps', 'No ducharme ⇄ Ducharme ahora': 'Skip the shower ⇄ Shower now', 'Descansar ⇄ Avanzar pendientes': 'Rest ⇄ Get things done',
+      'Ordenar la casa': 'Tidy the house', 'Crear aplicaciones': 'Create apps', 'No ducharme': 'Skip the shower', 'Ducharme ahora': 'Shower now', 'Descansar': 'Rest', 'Avanzar pendientes': 'Get things done',
+      'Voz A (Izquierda)': 'Voice A (Left)', 'Voz B (Derecha)': 'Voice B (Right)', 'Polaridad 1': 'Opposite 1', 'Polaridad 2': 'Opposite 2', 'Etiqueta opcional (Hal & Sidra Stone):': 'Optional label (Hal & Sidra Stone):',
+      'Sin etiqueta': 'No label', 'Yo Primario (Deber/Hábito)': 'Primary Self (Duty/Habit)', 'Yo Renegado (Impulso/Deseo)': 'Disowned Self (Impulse/Desire)', 'Yo Primario': 'Primary Self', 'Yo Renegado': 'Disowned Self', 'coexistiendo con': 'coexisting with',
+      'Modo Audio "Ping-Pong" Manos Libres': 'Hands-Free “Ping-Pong” Audio Mode', 'Audio "Ping-Pong" Manos Libres': 'Hands-Free “Ping-Pong” Audio', 'Abrir Diálogo Lateralizado (Texto + Voz)': 'Open Side-by-Side Dialogue (Text + Voice)', 'Úsalo mientras recoges la ropa o caminas': 'Use it while you fold the laundry or walk', 'Iniciar Audio': 'Start Audio',
+      '← Izquierda': '← Left', 'Derecha →': 'Right →', 'Voz A': 'Voice A', 'Voz B': 'Voice B', 'Centro': 'Center', 'Ego Consciente': 'Aware Ego', 'el Ego Consciente': 'the Aware Ego', 'Izquierda · Voz A': 'Left · Voice A',
+      'Gira ligeramente el cuerpo o cambia de postura antes de hablar desde esta voz': 'Turn your body slightly or change your posture before speaking from this voice',
+      'Facilitador Stone': 'Stone Facilitator', '↻ Otra pregunta': '↻ Another question', 'Huella corporal:': 'Felt in the body:', 'Urgencia': 'Urgency', 'Expansión': 'Expansion', 'Pesadez': 'Heaviness', 'Calma': 'Calm', 'Chispa creativa': 'Creative spark', 'Nudo / Tensión': 'Knot / Tension', 'Responder': 'Answer',
+      'Ir al Cierre en el Ego Consciente (Coexistencia)': 'Go to the Closing in the Aware Ego (Coexistence)', 'Ego Consciente · Espacio de Coexistencia': 'Aware Ego · Space of Coexistence', 'Sostener Ambas Energías': 'Holding Both Energies',
+      'Sin anular ninguna polaridad: observa en paralelo lo que cada parte expresa y comprueba si ambas se sienten escuchadas.': 'Without canceling either side: look at what each part expresses next to the other, and check whether both feel heard.',
+      'Termómetro de Coexistencia': 'Coexistence Thermometer', '¿Cuánto se siente escuchada': 'How well heard is', '+ Hacerle una pregunta más a esta voz': '+ Ask this voice one more question',
+      '¿Cómo sostengo y llevo ambas energías conmigo ahora sin reprimir ninguna?': 'How do I hold and carry both energies with me now without repressing either one?',
+      'Guardar diálogo en Historial': 'Save dialogue to History', 'Copiar resumen': 'Copy summary', 'Volver al texto': 'Back to text',
+      'Para transcribir tu voz en manos libres, permite el acceso al micrófono cuando lo solicite el navegador. También puedes escribir tu respuesta abajo:': 'To transcribe your voice hands-free, allow access to the microphone when the browser asks. You can also write your answer below:',
+      'Enviar': 'Send', 'Preparado': 'Ready', 'Respuesta captada': 'Captured answer', 'Toca «Iniciar Manos Libres» para que el facilitador lea la pregunta...': 'Tap “Start Hands-Free” for the facilitator to read the question...',
+      '▶ Iniciar Manos Libres': '▶ Start Hands-Free', '⇄ Cambiar de voz / Saltar turno': '⇄ Switch voice / Skip turn', '☯ Ir al cierre (Ego Consciente)': '☯ Go to the closing (Aware Ego)',
+      'Historial de Diálogos': 'Dialogue History', 'Sesiones guardadas en este navegador': 'Sessions saved in this browser', 'Vaciar historial': 'Clear history', 'Confirmar': 'Confirm', 'Cancelar': 'Cancel', 'Aceptar': 'OK',
+      'Ej. Ordenar la casa para las visitas...': 'E.g. Tidy the house for visitors...', 'Ej. Crear y mejorar mis aplicaciones...': 'E.g. Create and improve my apps...', 'Dictar Voz A': 'Dictate Voice A', 'Dictar Voz B': 'Dictate Voice B', 'Leer pregunta en voz alta': 'Read the question aloud',
+      "Responde en primera persona ('Yo...') desde esta voz...": 'Answer in the first person (“I...”) from this voice...', 'Dictar respuesta': 'Dictate answer', 'Dictar síntesis de coexistencia': 'Dictate the coexistence summary', 'Respuesta rápida si no hay micrófono...': 'Quick answer if there is no microphone...',
+      'Ej. Cuido la casa para recibir mañana a mis visitas mientras honro y reservo espacio vivo para crear mis aplicaciones...': 'E.g. I look after the house for tomorrow’s visitors while I honor and set aside living space to create my apps...',
+      '¿Qué estás intentando proteger, cuidar o conseguir para mí ahora mismo?': 'What are you trying to protect, take care of, or get for me right now?', '¿Qué temes que ocurra si hoy no te escucho?': 'What are you afraid will happen if I don’t listen to you today?',
+      '¿Qué es lo que sientes que te estás perdiendo o necesitas expresar?': 'What do you feel you are missing out on, or need to express?', '¿Cuándo apareciste o cómo me ayudas habitualmente en mi vida?': 'When did you first appear, or how do you usually help me in my life?', '¿Cómo ves a la otra voz y qué te preocupa de ella?': 'How do you see the other voice, and what worries you about it?',
+      'Al escuchar a ambas voces desde el centro sin juzgar ni reprimir ninguna, ¿qué reconoces en cada una?': 'As you listen to both voices from the center, without judging or repressing either one, what do you recognize in each?', '¿Cómo pueden coexistir hoy estas dos energías en ti dándole su lugar a ambas?': 'How can these two energies coexist in you today, giving each one its place?', '¿Cómo sostienes y llevas ambas energías contigo ahora sin anular ninguna?': 'How do you hold and carry both energies with you now without canceling either one?',
+      'Ejemplo cargado. Puedes empezar directamente.': 'Example loaded. You can start right away.', 'Define la Voz A y la Voz B (o toca un ejemplo rápido).': 'Define Voice A and Voice B (or tap a quick example).', 'Primero nombra las dos voces (o toca un ejemplo rápido).': 'First name the two voices (or tap a quick example).',
+      'Centro (Ego Consciente): vuelve a una postura centrada que escucha y sostiene a las dos voces a la vez.': 'Center (Aware Ego): return to a centered posture that listens to and holds both voices at once.', 'Ego Consciente · Centro': 'Aware Ego · Center', 'Observación desde el centro sin reprimir ninguna voz...': 'What you observe from the center, without repressing either voice...',
+      'Escribe o dicta lo que expresa esta voz.': 'Write or dictate what this voice expresses.', 'Sin turnos todavía. Responde desde la voz activa o pulsa': 'No turns yet. Answer from the active voice or press', '«Iniciar Audio»': '“Start Audio”', 'arriba para hacer el diálogo por voz manos libres.': 'above to do the dialogue by voice, hands-free.', '☯ Ego Consciente': '☯ Aware Ego', 'borrar': 'delete',
+      'Dictado directo no disponible en este navegador. Usa el micrófono del teclado de tu móvil.': 'Direct dictation isn’t available in this browser. Use the microphone on your phone’s keyboard.', 'Permite el acceso al micrófono en tu navegador para dictar.': 'Allow access to the microphone in your browser to dictate.', 'No se detectó audio. Inténtalo de nuevo.': 'No sound was detected. Try again.', 'Escuchando...': 'Listening...',
+      'Tu navegador no soporta reconocimiento automático de voz continuo. Puedes escuchar las preguntas en audio y escribir abajo:': 'Your browser doesn’t support continuous speech recognition. You can listen to the questions and write below:', 'Escucha completada. Escribe tu respuesta aquí para pasar al siguiente turno con el cuenco:': 'The question has been read. Write your answer here to move on to the next turn with the bowl:',
+      'El navegador necesita permiso de micrófono para transcribir tu voz. Concédelo en la barra del navegador o escribe abajo:': 'The browser needs microphone permission to transcribe your voice. Grant it in the browser bar or write below:', 'Habla cuando estés listo, o pulsa «Cambiar de voz / Saltar turno».': 'Speak when you are ready, or press “Switch voice / Skip turn.”', 'No se pudo iniciar el micrófono. Comprueba los permisos del navegador o responde abajo:': 'The microphone could not start. Check the browser permissions or answer below:',
+      'Cierre integrado en el Ego Consciente.': 'Closing gathered into the Aware Ego.', 'Gira ligeramente el cuerpo hacia la izquierda para encarnar esta voz': 'Turn your body slightly to the left to embody this voice', 'Gira ligeramente el cuerpo hacia la derecha para encarnar esta voz': 'Turn your body slightly to the right to embody this voice', '☯ Centro · Ego Consciente': '☯ Center · Aware Ego', 'Postura centrada · Sosteniendo ambas energías a la vez': 'Centered posture · Holding both energies at once',
+      'En pausa': 'Paused', 'Toca «Iniciar Manos Libres» para comenzar el Ping-Pong por voz.': 'Tap “Start Hands-Free” to begin the voice Ping-Pong.', 'Facilitador': 'Facilitator', 'Escuchando la pregunta de Hal y Sidra Stone...': 'Listening to the question by Hal and Sidra Stone...', '⏸ Pausar Manos Libres': '⏸ Pause Hands-Free', 'Tu turno': 'Your turn', 'Habla libremente. Tras una pausa sonará el cuenco y cambiará de voz.': 'Speak freely. After a pause the bowl will sound and the voice will change.', 'Cuenco · 3s': 'Bowl · 3s', 'Suelta la voz anterior... cambiando de postura y de energía.': 'Let go of the previous voice... changing posture and energy.', '⏸ Pausar transición': '⏸ Pause transition',
+      'Sin intervenciones aún.': 'Nothing said yet.', 'Turno abierto para escuchar un poco más a esta voz.': 'It’s this voice’s turn again, to listen to it a little more.', '✓ Guardado en Historial': '✓ Saved to History', 'Diálogo guardado en tu historial.': 'Dialogue saved to your history.', '☯ DIÁLOGO DE VOCES (Hal & Sidra Stone)': '☯ VOICE DIALOGUE (Hal & Sidra Stone)', 'Resumen copiado al portapapeles.': 'Summary copied to the clipboard.', 'No se pudo copiar automáticamente.': 'It could not be copied automatically.',
+      'Aún no hay diálogos guardados.': 'No saved dialogues yet.', 'Borrar': 'Delete', 'Retomar': 'Resume', 'Ver cierre': 'See closing', 'Sesión recuperada.': 'Session restored.', '¿Vaciar historial?': 'Clear history?', 'Se borrarán todos los diálogos guardados.': 'All saved dialogues will be deleted.', 'Historial borrado.': 'History cleared.', '¿Empezar un nuevo diálogo?': 'Start a new dialogue?', 'Se limpiará el diálogo actual no guardado.': 'The current unsaved dialogue will be cleared.', 'Listo para un nuevo diálogo.': 'Ready for a new dialogue.',
+      // Instalar y actualizar
+      'Amable Mind instalada. Ya la tienes en tu pantalla de inicio.': 'Amable Mind is installed. You’ll find it on your home screen.', 'En iPhone: toca Compartir (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio».': 'On iPhone: tap Share (the square with the arrow) and then “Add to Home Screen.”', 'Abre el menú del navegador (⋮) y toca «Instalar aplicación» o «Añadir a pantalla de inicio».': 'Open the browser menu (⋮) and tap “Install app” or “Add to Home screen.”',
+      'Buscando…': 'Checking…', 'No hay conexión. Prueba otra vez.': 'No connection. Try again.',
+      // Cuenta
+      'Has entrado en tu cuenta.': 'You are signed in.', 'Copia al día.': 'Your copy is up to date.', 'No se ha podido guardar la copia. Se volverá a intentar. Tus notas siguen en este dispositivo.': 'The copy could not be saved. We’ll try again. Your notes are still on this device.', 'Las notas de este dispositivo son de otra cuenta. Entra con esa cuenta para guardarlas.': 'The notes on this device belong to another account. Sign in with that account to save them.', 'Guardando…': 'Saving…',
+      '¿Borrar la copia?': 'Delete the copy?', 'Se borrará lo guardado en tu cuenta. Lo de este dispositivo no se toca.': 'What is saved in your account will be deleted. What is on this device won’t be touched.', 'Copia borrada.': 'Copy deleted.', 'No se ha podido borrar la copia. Prueba otra vez.': 'The copy could not be deleted. Try again.',
+      'Correo o PIN incorrectos.': 'Wrong email or PIN.', 'Ese correo ya tiene cuenta. Entra con tu PIN o con Google.': 'That email already has an account. Sign in with your PIN or with Google.', 'Ese correo no es válido.': 'That email isn’t valid.', 'Escribe tu correo.': 'Enter your email.', 'Demasiados intentos. Espera unos minutos.': 'Too many attempts. Wait a few minutes.', 'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes y prueba otra vez.': 'The browser blocked the Google window. Allow pop-ups and try again.', 'No se ha podido entrar. Prueba otra vez.': 'Couldn’t sign in. Try again.', 'Conectando… Prueba en un momento.': 'Connecting… Try in a moment.',
+      'Escribe tu nombre.': 'Enter your name.', 'Escribe la contraseña que pusiste desde el correo.': 'Enter the password you set from the email.', 'El PIN son 4 números.': 'The PIN is 4 digits.', 'Sesión cerrada. Tus notas siguen en este dispositivo.': 'Signed out. Your notes are still on this device.',
+      'Continuar con Google (Gmail)': 'Continue with Google (Gmail)', 'Tu correo': 'Your email', 'Guardar mis notas en mi cuenta': 'Save my notes to my account', 'Así las tienes también en otros dispositivos. Si no lo marcas, se quedan solo en este.': 'That way you also have them on other devices. If you leave this off, they stay only on this one.', 'Cerrar sesión': 'Sign out', 'Se cierra también en Amable Life y Amable Flow en este navegador.': 'This also signs you out of Amable Life and Amable Flow in this browser.', 'Borrar la copia de mi cuenta': 'Delete the copy in my account',
+      'Inscribirme': 'Sign up', 'Elige un PIN de 4 números. Te servirá también en Amable Life y Amable Flow.': 'Choose a 4-digit PIN. It will also work in Amable Life and Amable Flow.', 'Tu nombre': 'Your name', 'PIN nuevo (4 números)': 'New PIN (4 digits)', 'Crear cuenta': 'Create account', 'Ya tengo cuenta': 'I already have an account', 'Entrar': 'Sign in', 'Con el mismo correo y PIN que usas en Amable Life o Amable Flow.': 'With the same email and PIN you use in Amable Life or Amable Flow.', 'PIN (4 números)': 'PIN (4 digits)', 'He olvidado el PIN': 'I forgot my PIN', 'No tengo cuenta: inscribirme': 'I don’t have an account: sign up',
+      'Recuperar el PIN': 'Recover your PIN', 'Te enviamos un correo para poner una contraseña nueva.': 'We’ll send you an email to set a new password.', 'Enviar correo': 'Send email', 'Volver': 'Back', 'Pon tu PIN nuevo': 'Set your new PIN', 'Abre el correo (mira también en spam) y escribe allí una contraseña. Después vuelve aquí y elige tu PIN.': 'Open the email (check spam too) and set a password there. Then come back here and choose your PIN.', 'La contraseña que has puesto': 'The password you set', 'Guardar PIN y entrar': 'Save PIN and sign in',
+      'Ya has entrado en otra app Amable con esta cuenta:': 'You are already signed in to another Amable app with this account:', 'Usar esta cuenta': 'Use this account', 'Para usar otra, cierra antes la sesión en la otra app.': 'To use a different one, first sign out in the other app.', 'Inscríbete o entra. La misma cuenta vale para Amable Life y Amable Flow.': 'Sign up or sign in. The same account works for Amable Life and Amable Flow.', 'Inscribirme con mi correo': 'Sign up with my email', 'Ya tengo cuenta: entrar con correo y PIN': 'I have an account: sign in with email and PIN', 'Otras formas de entrar': 'Other ways to sign in'
+    };
+    // Frases con una parte que cambia. Lo capturado se traduce también, si está en la lista.
+    const EN_CON = [
+      [/^«([\s\S]*)»$/, '“$1”'],
+      [/^Shift espacial \(Izquierda\): .* desde «(.*)»\.$/, 'Spatial shift (Left): turn your body slightly or change your posture before speaking from “$1.”'], [/^Shift espacial \(Derecha\): .* desde «(.*)»\.$/, 'Spatial shift (Right): turn your body slightly or change your posture before speaking from “$1.”'],
+      [/^Pregunta para (.*)$/, 'Question for $1'], [/^Habla en 1ª persona como «(.*)»\.\.\.$/, 'Speak in the first person as “$1”...'], [/^Para (.*?): (¿.*|Al escuchar.*)$/, 'For $1: $2'],
+      [/^Cambia ligeramente de postura hacia la voz (.*?)\. (¿.*)$/, 'Shift your posture slightly toward the voice $1. $2'], [/^Gira suavemente tu postura hacia la voz (.*?)\. (¿.*)$/, 'Gently turn your posture toward the voice $1. $2'], [/^Vuelve al centro, al Ego Consciente que sostiene ambas energías\. (.*)$/, 'Come back to the center, to the Aware Ego that holds both energies. $1'],
+      [/^← Izquierda · (.*)$/, '← Left · $1'], [/^Derecha → · (.*)$/, 'Right → · $1'], [/^Coexistencia: (\d+\/10 · \d+\/10) \((\d+) turnos\)$/, 'Coexistence: $1 ($2 turns)'],
+      [/^• Voz ([AB]): (.*?) \[(.*)\] — Escuchada: (.*)$/, '• Voice $1: $2 [$3] — Heard: $4'], [/^• Voz ([AB]): (.*?) +— Escuchada: (.*)$/, '• Voice $1: $2 — Heard: $3'], [/^Coexistencia \(Ego Consciente\): ([\s\S]*)$/, 'Coexistence (Aware Ego): $1'], [/^Ego Consciente: ([\s\S]*)$/, 'Aware Ego: $1'], [/^(.*?) \((Urgencia|Expansión|Pesadez|Calma|Chispa creativa|Nudo \/ Tensión)\): ([\s\S]*)$/, '$1 ($2): $3'],
+      [/^Siguiente: (.*)$/, 'Next: $1'], [/^Más sobre esto: (.*)$/, 'More about this: $1'], [/^Dictar: (.*)$/, 'Dictate: $1'], [/^Marcar el día (\d)$/, 'Mark day $1'], [/^Día (\d)$/, 'Day $1'],
+      [/^Actualizando a la (.*)…$/, 'Updating to $1…'], [/^Se actualizó de la (.*) a la (.*)\.$/, 'Updated from $1 to $2.'], [/^Actualizada a la (.*)\.$/, 'Updated to $1.'], [/^Ya tienes la última versión, la (.*)\.$/, 'You already have the latest version, $1.'], [/^La (v[\d.]+) se está publicando\. Prueba en un minuto\.$/, '$1 is being published. Try again in a minute.'], [/^Actualizando de la (.*) a la (.*)…$/, 'Updating from $1 to $2…']
+    ];
+    function tr(t) { // traduce una frase; si no la conoce (lo que escribe la persona), la deja igual
+      if (IDIOMA !== 'en' || !t) return t;
+      const s = t.replace(/\s+/g, ' ').trim(); if (!s) return t;
+      const pon = (x) => t.match(/^\s*/)[0] + x + t.match(/\s*$/)[0];
+      if (Object.hasOwn(EN, s)) return pon(EN[s]);
+      if (s.endsWith('.') && Object.hasOwn(EN, s.slice(0, -1))) return pon(EN[s.slice(0, -1)] + '.');
+      for (const [re, en] of EN_CON) { const m = s.match(re); if (m) return pon(en.replace(/\$(\d)/g, (_, n) => tr(m[n]))); }
+      return t;
+    }
+    if (IDIOMA === 'en') {
+      document.documentElement.lang = 'en';
+      const ATR = ['placeholder', 'aria-label', 'title'];
+      const texto = (n) => { if (/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode?.nodeName)) return; const v = tr(n.data); if (v !== n.data) n.data = v; };
+      const atributo = (e, a) => { const x = e.getAttribute(a); if (x) { const v = tr(x); if (v !== x) e.setAttribute(a, v); } };
+      const todo = (n) => {
+        if (n.nodeType === 3) return texto(n);
+        if (n.nodeType !== 1) return;
+        ATR.forEach(a => atributo(n, a)); n.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e => ATR.forEach(a => atributo(e, a)));
+        const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); while (w.nextNode()) texto(w.currentNode);
+      };
+      new MutationObserver(ms => { for (const m of ms) if (m.type === 'childList') m.addedNodes.forEach(todo); else if (m.type === 'attributes') atributo(m.target, m.attributeName); else texto(m.target); })
+        .observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATR });
+      todo(document.documentElement);
+    }
+    function ponIdioma(i) {
+      if (i === IDIOMA) return;
+      try { localStorage.setItem('amablemind_idioma', i); } catch (e) {}
+      location.reload();
+    }
+  </script>
+  <script>
     // Tema: se pone antes de pintar nada, para que no haya un destello claro
     function aplicaTema() {
       let t = 'auto'; try { t = localStorage.getItem('amablemind_tema') || 'auto'; } catch (e) {}
@@ -175,6 +295,7 @@
     /* Cabecera del Inicio: el nombre, arriba del todo; ☰ e Instalar a los lados */
     .home-cab { position: relative; padding-top: 12px; }
     .home-dcha { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 6px; }
+    @media (max-width: 345px) { .home-cab .home-logo { width: 48px; margin-left: -14px; } .home-dcha { right: 8px; gap: 4px; } }
     #cuentaBtn b { font-size: 16px; line-height: 1; }
     #cuentaBtn.dentro { background: #DCECEB; color: #224747; }
     .home-cab .inst-pill { position: absolute; left: 14px; top: 13px; }
@@ -348,6 +469,7 @@
     html.oscuro .bg-terracotta-500{background-color:#A95330}
     html.oscuro .bg-warmCharcoal{background-color:#4A4139}
     html.oscuro .bg-warmCharcoal\/40{background-color:rgb(0 0 0 / .6)}
+    html.oscuro .bg-white\/90{background-color:rgb(42 38 34 / 0.9)}
     html.oscuro .border-egoNeutral-200{border-color:#544A38}
     html.oscuro .border-egoNeutral-300{border-color:#6B5D45}
     html.oscuro .border-stone-200{border-color:#3D3833}
@@ -522,6 +644,7 @@
       <p class="mt-2">Lo que escribes se guarda en este dispositivo. Si entras en tu cuenta, puedes elegir que se guarde también allí.</p>
     </details>
     <div class="mn-grupo"><span>Tema</span><div class="mn-op" id="menuTema" role="group" aria-label="Tema"><button type="button" data-tema="auto" onclick="ponTema('auto')">Automático</button><button type="button" data-tema="claro" onclick="ponTema('claro')">Claro</button><button type="button" data-tema="oscuro" onclick="ponTema('oscuro')">Oscuro</button></div></div>
+    <div class="mn-grupo"><span>Idioma / Language</span><div class="mn-op" id="menuIdioma" role="group" aria-label="Idioma / Language"><button type="button" lang="es" data-idioma="es" onclick="ponIdioma('es')">Español</button><button type="button" lang="en" data-idioma="en" onclick="ponIdioma('en')">English</button></div></div>
     <div class="mn-ver"><div id="menuVer"></div><button type="button" class="ap-b2" id="btnActualizar" onclick="actualizarYa()">Actualizar versión</button><p id="verEstado" aria-live="polite"></p></div>
   </nav>
 
@@ -1200,6 +1323,7 @@
     // CONFIGURACIÓN DE POLARIDADES Y ETIQUETAS STONE
     // =========================================================================
     function applyQuickExample(valA, valB, tagA, tagB) {
+      valA = tr(valA); valB = tr(valB);
       document.getElementById('inputVoiceA').value = valA;
       document.getElementById('inputVoiceB').value = valB;
       session.voiceA = valA;
@@ -1431,7 +1555,7 @@
         question: question || '',
         text,
         sensation: sensation || '',
-        time: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+        time: new Date().toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' })
       });
       session.saved = false;
       persistDraft();
@@ -1542,7 +1666,7 @@
 
       try {
         singleFieldRec = new SpeechRecClass();
-        singleFieldRec.lang = 'es-ES';
+        singleFieldRec.lang = LOCALE;
         singleFieldRec.continuous = false;
         singleFieldRec.interimResults = false;
 
@@ -1599,13 +1723,13 @@
       }
       try {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'es-ES';
+        const u = new SpeechSynthesisUtterance(tr(text));
+        u.lang = LOCALE;
         u.rate = 0.96;
         u.pitch = 1.0;
 
         const voices = window.speechSynthesis.getVoices();
-        const spanishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+        const spanishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(IDIOMA));
         if (spanishVoice) u.voice = spanishVoice;
 
         let called = false;
@@ -1731,7 +1855,7 @@
 
       try {
         hfRec = new SpeechRecClass();
-        hfRec.lang = 'es-ES';
+        hfRec.lang = LOCALE;
         hfRec.continuous = true;
         hfRec.interimResults = true;
 
@@ -2070,7 +2194,7 @@
         lines.push(`Coexistencia (Ego Consciente): ${session.coexistenceNote}`);
       }
 
-      const full = lines.join('\n');
+      const full = lines.map(l => tr(l)).join('\n');
       const buf = document.getElementById('copyBuffer');
       buf.value = full;
       buf.select();
@@ -2117,7 +2241,7 @@
 
       clearBtn.classList.remove('invisible');
       box.innerHTML = list.map(item => {
-        const d = new Date(item.createdAt).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        const d = new Date(item.createdAt).toLocaleDateString(LOCALE, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
         return `
           <div class="bg-creamCard border border-stone-200 rounded-2xl p-3.5 space-y-2">
             <div class="flex items-start justify-between gap-2">
@@ -2268,7 +2392,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.09'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.10'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2790,8 +2914,416 @@
         ]
     };
 
+    // =========================================================================
+    // TEXTOS EN INGLÉS de los apartados. Mismos id y mismo número de párrafos que en español.
+    // Un párrafo que empieza por “ es un diálogo: la voz grabada cambia dentro de las comillas.
+    // =========================================================================
+    const APARTADOS_EN = {
+      s1: {
+        nav: 'What it is',
+        titulo: 'What going beyond good and evil means',
+        corto: '6 stories and 6 teachings, to read or listen to.',
+        intro: 'Six short stories. Read them or listen to them, one at a time and without hurry. Each one ends with a question for you.',
+        items: {
+          pintor: { titulo: 'The Painter Who Wanted No Shadows', gancho: 'We see the light because of the dark.',
+            texto: [
+              'A painter was asked to make the brightest picture in the world. He took black, gray, and every dark tone off his palette. He painted a white room, a white table and, on the table, a lit candle.',
+              'When he finished, he called his granddaughter to show it to her.',
+              '“What do you see?” he asked her.',
+              '“Nothing, Grandpa,” said the girl. “It’s all white.”',
+              'The painter got angry. What did she mean, nothing? He had painted a room, a table, and a candle. He waited until nightfall and lit a real candle to compare. The flame drew the edge of the table, the curve of the jug, the face of the girl. And everything it drew, it drew with shadows.',
+              'Then the painter took his finest brush and added a single dark stroke behind the painted candle. And the candle in the picture seemed to light up.',
+              '“Now I see it,” said the girl.'
+            ],
+            idea: 'Good and bad work the same way as light and shadow. The moment you decide what “good” is, you have also created its opposite. The two arrive together.',
+            ojo: 'This is not about looking for darkness or applauding it. The painter added just one stroke. And recognizing your shadow does not give you permission to hurt anyone with it.',
+            pregunta: 'Which part of you have you tried to erase from the picture?',
+            origen: 'Original story, inspired by chapter 2 of the Tao Te Ching, by Lao Tzu.' },
+          valle: { titulo: 'The Village That Filled In Its Valley', gancho: 'Nobody wanted to live down below.',
+            texto: [
+              'In a mountain village, everyone wanted to live at the top. At the top there was sunshine, you could see a long way, and the air was clean. Down below it was damp, and in the afternoon the fog rolled in. So one spring they decided to get rid of the valley.',
+              'They worked for years. They broke up stone on the heights and tipped it down below, cart after cart. The bottom kept rising and the peaks kept shrinking.',
+              'The day they finished, there was a party. Someone wanted to climb to the highest point to make a toast, and could not find it: everything was flat. They could not find the river either, which used to run along the bottom, or the gardens it watered.',
+              'An old woman who had refused to take part in the work sat down on the ground.',
+              '“You wanted a mountain without a valley,” she said. “That is called a plain.”',
+              'They say that in that village, when someone has a bad day, nobody says “cheer up” anymore. They ask, “What is growing down there?”'
+            ],
+            idea: 'A low day is part of the landscape of your life. Fighting the valley is more tiring than crossing it.',
+            ojo: 'You don’t have to go and live in the valley either. If a hard time goes on too long or weighs too much, asking for help is a good way to cross it.',
+            pregunta: 'Which valley are you in now? What is growing there?',
+            origen: 'Original story.' },
+          caballo: { titulo: 'Good Luck? Bad Luck?', gancho: 'The farmer who was in no hurry to have an opinion.',
+            texto: [
+              'An old farmer’s horse ran away. It was the only one he had.',
+              '“What bad luck!” said the neighbors.',
+              '“Maybe,” he answered.',
+              'A few days later the horse came back, and three wild horses came with it.',
+              '“What good luck!”',
+              '“Maybe.”',
+              'His son tried to ride one of the wild horses, fell off, and broke his leg.',
+              '“What bad luck!”',
+              '“Maybe.”',
+              'The following week the army came through and took all the healthy young men off to war. They left the son at home, with his leg in a splint.',
+              '“What good luck!” shouted the neighbors.',
+              'The old man went on brushing the horse.',
+              '“Maybe.”'
+            ],
+            idea: 'We put the label on when the story is only half told. You can heal the leg and look after the horse without giving your verdict yet.',
+            ojo: 'The old man did not sit around doing nothing: he kept taking care of his son and his horse. Waiting before you judge is one thing. Not caring about anything is something very different.',
+            pregunta: 'What “bad luck” from years ago do you see differently today?',
+            origen: 'Traditional Chinese tale, told in our own way.' },
+          sombra: { titulo: 'The Man Who Ran From His Shadow', gancho: 'The faster he ran, the closer it stayed.',
+            texto: [
+              'Two things bothered a man: his shadow and the sound of his own footsteps. He decided to leave them behind and set off at a quick pace.',
+              'The shadow went after him. The footsteps grew louder.',
+              'He thought, “I’m going too slowly.” And he ran. He crossed the market, the bridge, and the rice fields. The more he ran, the harder his feet hit the ground, and the shadow never fell an inch behind.',
+              'This story was told by Zhuangzi, a Chinese sage, more than two thousand years ago. In his version, the ending is sad: the man runs until he drops dead. And Zhuangzi adds that all he had to do was sit down under a tree. There, his shadow would have been lost in a bigger one. And sitting still, he would not have heard his footsteps.',
+              'We prefer to imagine that he reaches the tree. He sits down. He breathes. He looks at the ground, searching for his shadow, and all he finds is grass.'
+            ],
+            idea: 'The things you don’t like about yourself run as fast as you do. When you stop and look at them, they stop chasing you.',
+            ojo: 'Looking at what you don’t like about yourself does not mean staying the same forever. First you sit down under the tree. Later, when you are calmer, you can change what needs changing.',
+            pregunta: 'What have you been running from for a long time?',
+            origen: 'Based on a tale from the Zhuangzi, a Taoist classic (chapter 31).' },
+          sotano: { titulo: 'The Tenant in the Basement', gancho: 'Someone had been banging down there for years.',
+            texto: [
+              'Clara had the tidiest house on the street. She was kind to everyone and never raised her voice. In the basement, under lock and key, lived her anger.',
+              'At first there were little knocks. Clara turned up the radio. Then the banging came at night, and she put in a new lock. One day, over a badly washed cup, she shouted at her son in a voice she did not recognize herself.',
+              'Clara was frightened. She thought, “My anger got out.” And she bought a bigger padlock.',
+              'That night she could not sleep. She took a lamp, went down, and opened the door. She expected to find a monster. She found a little girl sitting on a step, with her fists clenched. That little girl was her anger.',
+              '“I’ve been trying to warn you for years,” said the girl. “You say yes to everything. You’re exhausted.”',
+              'Clara sat down beside her. They talked until it was light outside.',
+              'The girl lives upstairs now. Sometimes she bangs on the table. Clara listens to her, and some afternoons Clara says no.'
+            ],
+            idea: 'What you lock up does not go away: it learns to come out at the wrong time. Carl Jung called it “the shadow.” If you go down and listen to it, it usually has a message for you.',
+            ojo: 'Listening to anger does not mean letting it run the house. A “no” at the right time is very different from a shout. And if your anger has hurt someone, it is up to you to make it right.',
+            pregunta: 'Who do you keep in the basement? What are they trying to tell you?',
+            origen: 'Original story, inspired by Carl Gustav Jung’s idea of the shadow.' },
+          rio: { titulo: 'The Rock and the River', gancho: 'One was right. The other had water.',
+            texto: [
+              'A rock used to boast that it had never moved.',
+              '“I know what is right,” it would tell the river. “Firm and straight, like me. You bend around every little thing.”',
+              'The river did not answer. It went around the rock on the left and, in spring, when it ran high, on the right as well. Farther down it filled water jars, turned a mill, and watered the roses and the thistles alike.',
+              'One dry summer the river shrank to a trickle. The rock, under the burning sun, missed the coolness of the water.',
+              '“Aren’t you angry with me?” it asked the river. “I’ve been in your way for centuries.”',
+              '“Thanks to you, there is a pool here,” said the river. “The children come to swim in it.”',
+              'The rock looked down. It was true: there was a pool. And the rock itself, after so much rubbing, had grown round at the edges.'
+            ],
+            idea: 'Water does good without trying to and without giving lessons. That is why Lao Tzu used it as an example. Kindness that comes naturally is less tiring and goes further.',
+            ojo: 'Being like water does not mean letting people walk all over you or saying yes to everything. The river has banks too. Sometimes you have to stand firm, and that is also a way of caring.',
+            pregunta: 'With whom have you been a rock for a long time? Where would the water go?',
+            origen: 'Original story, inspired by chapter 8 of the Tao Te Ching, by Lao Tzu.' }
+        }
+      },
+
+      s2: {
+        nav: 'What it isn’t',
+        titulo: 'What going beyond good and evil is not',
+        corto: '3 wrong turns on the path of transcending.',
+        intro: 'This idea is easy to misunderstand. Here are the three most common wrong turns, how to notice you have taken one, and how to come back.',
+        items: {
+          aplaudir: { titulo: 'It Is Not Saying Everything Is Fine', gancho: 'Accepting and applauding are different things.',
+            texto: [
+              'A forest ranger saw smoke on the hillside. She did not waste a minute insulting the fire or repeating that this could not be happening. Nor did she say, “Fire is nature too, let it burn.” She said, “There is a fire.” And she called the crew.',
+              'They dug firebreaks all night long. Before dawn, a coworker asked her if she didn’t hate fire, after so many years.',
+              '“If I hated it, I would pay less attention to the wind,” she answered.'
+            ],
+            idea: 'Accepting is seeing what is there. Then comes what you do about it, and sometimes that means stopping it, reporting it, leaving, or saying enough. If someone is hurting you, protecting yourself comes first.',
+            senal: 'you say “everything is perfect as it is” in front of something that is hurting someone.',
+            volver: 'ask yourself what this situation needs, besides your understanding.',
+            origen: 'Original story.' },
+          todovale: { titulo: 'It Is Not “Anything Goes”', gancho: 'The teacher who weighed everything twice.',
+            texto: [
+              'An apothecary’s apprentice heard his teacher say that no plant is good or bad. He found it a very convenient idea. That same afternoon he stopped weighing the herbs: if none of them was bad, the amount did not matter.',
+              'His teacher took the jar out of his hands.',
+              '“This plant is called foxglove,” she explained. “In the right dose, it helps a tired heart. With a little more, it stops it. That is why I don’t call it good or bad. And that is why I weigh it twice.”'
+            ],
+            idea: 'When something depends on the moment and the dose, it needs more attention, not less. Helping and hurting are still different things, and the consequences come all the same.',
+            senal: 'you use “good and bad are just ideas” to avoid looking at what something you did has caused.',
+            volver: 'look at who was affected, and ask them how they are.',
+            origen: 'Original story.' },
+          huida: { titulo: 'It Is Not an Escape', gancho: 'From up there, you can’t see the leaks.',
+            texto: [
+              'A man learned to fly a hot-air balloon. From up there his problems looked small, and he liked it so much that he came down less and less.',
+              '“From up here, everything is one!” he would shout, very happy.',
+              'Down below, there was a leak in the roof of his house. His sister called to him to come down and fix it, and he waved back at her.',
+              'One stormy night he had to come down. He found the dining room under an inch of water and his sister holding a bucket. She said nothing to him: she handed him another bucket.',
+              'The man still flies on Sundays. But on Mondays he fixes the roof.'
+            ],
+            idea: 'Meditating, reading, or talking about oneness helps as long as it brings you back to your life. If you use it so that you don’t have to feel your sadness, say you are sorry, or go to the doctor, it is an escape with nice words.',
+            senal: 'you talk a lot about peace and have been avoiding a conversation for weeks.',
+            volver: 'choose one thing, small and specific, and do it today.',
+            origen: 'Original story.' }
+        }
+      },
+
+      s3: {
+        nav: 'Practices',
+        titulo: 'Practices to go beyond opposites',
+        corto: '8 exercises, from one minute to seven days.',
+        intro: 'They go from the simplest to the deepest. Start with something that bothers you only a little. Only you can see what you write.',
+        items: {
+          etiquetas: { titulo: 'The label inventory', tiempo: '10 min', cuando: 'To get started',
+            para: 'See what you call good and what you call bad without noticing.',
+            pasos: [
+              'Fill the first list with what you take to be good: in yourself, in the people around you, in the world. Go fast and don’t correct yourself.',
+              'Do the same with what you take to be bad.',
+              'Pick one word from each list and look for a time when it worked the other way around. An honest remark that hurt. A laziness that was really tiredness.',
+              'Look at what bothers you most about other people. Does it ring a bell?'
+            ],
+            campos: [['bueno', 'What I call good', 'Being on time, effort, generosity…'], ['malo', 'What I call bad', 'Complaining, being late, getting angry…'], ['reves', 'When it worked the other way around', 'That time when…']] },
+          virtud: { titulo: 'The shadow of a virtue', tiempo: '5 min', cuando: 'When you are proud of something',
+            para: 'Loosen up the things you do well.',
+            pasos: [
+              'Choose something you like about yourself: that you help, that you are honest, that you work hard.',
+              'Ask yourself who finds it heavy, when it goes too far, and what it costs you.',
+              'Look for the right measure: what would that same virtue be like with a little less force?'
+            ],
+            campos: [['virtud', 'My virtue', 'I always help everyone'], ['sombra', 'Its shadow', 'I don’t ask for help, and then I get angry'], ['medida', 'With a little less force', 'Helping when I’m asked to']] },
+          tropiezo: { titulo: 'The light in a stumble', tiempo: '5 min', cuando: 'After a mistake',
+            para: 'Find what something that went wrong left you.',
+            pasos: [
+              'Choose a small stumble, one that no longer hurts much.',
+              'Tell it in one sentence, without insulting yourself.',
+              'Look for just one thing that you know, have, or do today thanks to it.',
+              'If nothing comes up, let it be. Not every pain has to be good for something.'
+            ],
+            campos: [['tropiezo', 'What happened', 'I lost that job'], ['luz', 'What it left me', 'I learned to…']] },
+          es: { titulo: '“It is”', tiempo: '1 min', cuando: 'When a judgment jumps out',
+            para: 'Open a space between what happens and what you do.',
+            pasos: [
+              'Stop as soon as you notice the “how awful” or the “this is so wrong.”',
+              'Say what happened the way a camera would record it: “A car changed lanes in front of me.”',
+              'Take three breaths with the circle. As you breathe out, say to yourself: “it is.”',
+              'Now decide what to do.'
+            ] },
+          voces: { titulo: 'The dialogue of the two voices', tiempo: '15 min', cuando: 'When you pull in two directions',
+            para: 'Listen to both sides without choosing a winner.',
+            pasos: [
+              'Name the two voices: duty and desire, the one that tidies and the one that creates, the one that wants to leave and the one that wants to stay.',
+              'Let each one speak in turn. The app asks you the questions.',
+              'At the end, from the center, look at how they can live together.'
+            ],
+            nota: 'Based on Voice Dialogue, by Hal and Sidra Stone.' },
+          emocion: { titulo: 'What is this emotion bringing me?', tiempo: '5 min', cuando: 'When something stirs you up',
+            para: 'Read the message instead of fighting the messenger.',
+            pasos: [
+              'Find it in your body: throat, chest, belly, jaw.',
+              'Stay with it for a minute, without fixing it.',
+              'Tap its name and answer its question.'
+            ],
+            emociones: { Anger: 'What limit has been crossed?', Sadness: 'What have you lost, or what do you miss?', Fear: 'What do you want to protect?', Envy: 'What do you want that you see in someone else?', Guilt: 'Is there something to repair, or is it a rule that no longer serves you?' },
+            campos: [['recado', 'What it brings me', 'Write or dictate whatever comes up…']] },
+          testigo: { titulo: 'The kind witness', tiempo: '5 min', cuando: 'When you talk to yourself harshly',
+            para: 'Look at yourself the way you would look at someone you love.',
+            pasos: [
+              'Tell what is happening to you in the third person, using your name: “Martha is nervous about tomorrow’s meeting.”',
+              'Keep going for a couple of minutes: what she feels, what she thinks, what she does with her hands.',
+              'End with a sentence you would say to Martha if she were your friend.'
+            ],
+            campos: [['relato', 'In the third person', 'Today she is…'], ['frase', 'What you would say to her', 'No wonder you’re tired…']] },
+          siete: { titulo: 'Seven days looking for the light', tiempo: '7 days', cuando: 'To test it in your own life',
+            para: 'Try the idea for a week and see what changes.',
+            pasos: [
+              'Once a day, catch a judgment in the act: about someone, about yourself, or about the day.',
+              'Look for one more thing that is also true. “He was late” and also “he came running.”',
+              'Write it down under its day. One line is enough.'
+            ] }
+        }
+      },
+
+      s4: {
+        nav: 'What it is',
+        titulo: 'What going beyond good and evil means',
+        corto: '6 teachings told as stories.',
+        intro: 'The six main points of this philosophy. Each one starts with the idea and goes on with a story about people of today.',
+        items: {
+          'r-etiqueta': { titulo: 'Good and Bad Are Born Together', gancho: 'The teacher who gave out a star.',
+            ensena: 'When you call something “good,” everything else becomes “less good” at that very moment. You are the one who gives both names, and they arrive together.',
+            texto: [
+              'Nora is a teacher, and her students are six years old. One Monday she put up a new board on the wall called “Classmate of the Week.” The first one chosen was Leo, a boy who had put the paints away without being asked. Nora put his photo on the board, stuck a gold star next to it, and asked the other children to clap for him.',
+              'The next day, a girl in the class named Vega went up to the teacher.',
+              '“Teacher, what did I do wrong?” asked Vega.',
+              '“You didn’t do anything wrong, sweetheart,” said Nora. “Why do you ask?”',
+              '“Because my photo isn’t on the board.”',
+              'Nora stood looking at the board. She had only wanted to say something good about Leo. But the other twenty-four children had understood that they were not as good. On Thursday, two of them fought over who could put away more paints. And Leo would not stop cleaning, because he was afraid of losing the star.',
+              'On Friday, Nora took down the photo and the star and left the board empty. She asked each child to tell the class something good they had seen a classmate do that week. Many things came out that she had not seen. A boy who hardly ever spoke named Vega: on Wednesday, at recess, he was alone, and she had sat down beside him.',
+              'Nora still says “well done.” But now, when she says it to one child, she also looks at the ones around.'
+            ],
+            idea: 'You can go on valuing things. Just remember that every label has another side, and look at who ended up there.',
+            ojo: 'This is not about never rewarding anyone. Leo did something good and deserved to be told. Give praise when it is due, for something specific, and without turning it into a competition. Never saying anything good would be going to the other extreme.',
+            pregunta: 'What do you call “good” at home or at work? Who ends up on the other side?',
+            origen: 'Original story. The teaching comes from chapter 2 of the Tao Te Ching, by Lao Tzu.' },
+          'r-pelea': { titulo: 'Fighting Pain Makes It Bigger', gancho: 'Ten past three in the morning.',
+            ensena: 'Hard times come. Part of the pain belongs to the hard time, and part of it we add ourselves by fighting it.',
+            texto: [
+              'Andrew woke up at ten past three in the morning. He looked at the clock and did the math: if he fell asleep right away, he could rest for three hours and fifty minutes before the alarm went off.',
+              'At half past three he was still awake, and he did the math again. He started getting angry at the afternoon coffee, at the neighbor, at himself. “Tomorrow I’ll be a wreck. It’s always the same.” By four, his jaw was clenched and his heart was beating as if he had run up a flight of stairs.',
+              'It had been like this since March, when his father died. During the day he was fine, or so he said. At night he fought with his pillow.',
+              'That night he got tired of doing math. He got up, put some water on to boil, and sat down in the kitchen, in the dark.',
+              '“All right,” he said to himself, in a low voice. “I’m awake. And I’m sad.”',
+              'He cried for a while, not long. His tea went cold. He heard the first bus go by.',
+              'The next day he was sleepy, but it was a normal day.',
+              'On other nights he woke up again. He no longer looked at the clock. He went to the kitchen, sat down, and told his father, as if he were there, how everything was going.'
+            ],
+            idea: 'The sadness only needed a little time to come out. What wore Andrew out was fighting it every night. And making room for it does not stop you from asking for help: often it is what lets you ask.',
+            ojo: 'To stop fighting sadness is not to move in with it. If time goes by and it won’t let you sleep or live your life, talk to someone you trust or to a professional.',
+            pregunta: 'What are you fighting that, for now, is already here?',
+            origen: 'Original story. The teaching comes from the image of the mountain and the valley.' },
+          'r-espejo': { titulo: 'What Sets You Off in Others Is About You', gancho: 'The coworker who left at five.',
+            ensena: 'What we hide about ourselves, we spot right away in others. When something about someone sets you off more than it should, it usually has a message for you.',
+            texto: [
+              'Marina could not stand Rosie, a coworker at the office. Every day, at five o’clock sharp, Rosie closed her laptop, said “see you tomorrow,” and left without a care.',
+              '“She has some nerve!” Marina would tell her sister over dinner. “The rest of us stay until seven.”',
+              'Her sister let her talk for three nights in a row. On the fourth night, she asked her a question.',
+              '“Does Rosie leave her work undone?”',
+              '“No,” said Marina.',
+              '“Does she give her work to you?”',
+              '“She doesn’t do that either.”',
+              '“Then what does she do to you?” asked her sister.',
+              'Marina started to answer and did not know what to say. She remembered her mother, still on her feet in the kitchen at eleven at night. “In this house, we rest when everything is done,” her mother used to say. And everything was never done.',
+              'On Thursday, at five o’clock sharp, Marina closed her laptop too. Her hands were shaking a little. In the elevator she ran into Rosie.',
+              '“You, leaving at this hour?” Rosie asked her.',
+              '“I’m trying it out,” said Marina.'
+            ],
+            idea: 'Sometimes the other person really is doing harm, and then you need to talk about it or stop it. When your anger is much bigger than the reason for it, try looking at what you are forbidding yourself.',
+            ojo: 'Looking at yourself does not mean blaming yourself for everything. If Rosie had been leaving her work for Marina, Marina would have had to tell her and set a limit.',
+            pregunta: 'Who drives you up the wall? What do they allow themselves that you don’t allow yourself?',
+            origen: 'Original story. The teaching comes from Carl Gustav Jung’s idea of the projection of the shadow.' },
+          'r-razon': { titulo: 'Good by Force Also Does Harm', gancho: 'The list on the fridge.',
+            ensena: 'When we are very sure that good is on our side, we can stop seeing who we are crushing. It has happened in whole wars, and it happens in kitchens.',
+            texto: [
+              'Thomas decided that his family was going to live a healthy life. He wrote a list of rules and stuck it on the fridge: no sugar, no screens, no shouting. He was right about almost everything, and that made it harder.',
+              'By the second month he was checking the trash. One afternoon he found the wrapper of a pastry and gathered the family in the living room to talk about trust. He did all the talking, for forty minutes, without raising his voice.',
+              'His daughter Irene, who was nine, started eating cookies in secret, in the bathroom, with the water running so that no one would hear her.',
+              'One Sunday, while they were washing the dishes, Irene’s grandmother, who was Thomas’s mother, told her son about the cookies.',
+              '“Your father was just like you, but with shoes,” the grandmother added. “We had to line them all up. Do you remember how you used to walk down the hall when you were little?”',
+              'Thomas remembered. He used to walk on tiptoe, so that his father would not hear him.',
+              'That night, Thomas took the list off the fridge. The next day he bought a pack of cookies and left it on the table, in plain sight. Irene looked at the pack, looked at her father, and took two cookies.',
+              '“Do you want one, Dad?”',
+              'In that house they still have vegetables for dinner almost every day. But nobody eats in secret anymore.'
+            ],
+            idea: 'Your idea may be a good one. Watch the people you want to help: if they start hiding from you, something has gone wrong.',
+            ojo: 'This is not about getting rid of all the rules. A child needs limits, and at Thomas’s house they still eat vegetables. You can set limits without policing anyone.',
+            pregunta: 'What are you so right about that you no longer listen?',
+            origen: 'Original story. The teaching comes from what history tells us about the search for pure good.' },
+          'r-entero': { titulo: 'A Person Is More Than Their Worst Day', gancho: 'Two siblings and a bicycle shop.',
+            ensena: 'You can stop the harm and, at the same time, keep seeing the whole person. They are two different things, and there is room for both.',
+            texto: [
+              'Pilar and her brother Julian had a bicycle shop. One winter, Pilar discovered that six thousand euros were missing. Julian had taken them to pay gambling debts.',
+              'Pilar changed the lock on the shop, cut off his access to the money, and put in writing what he owed her. Then she spent two years telling everyone the story. Each time she told it, Julian was a little worse. In the end, to her, he was no longer her brother: he was a thief.',
+              'One day, while looking for an invoice, she found an old photo. It was from the afternoon when she learned to ride a bike. Running behind her was Julian, twelve years old, holding the seat so that she would not fall. That boy was her brother too.',
+              'Pilar called him on the phone, and they met in a café. They did not hug.',
+              '“I’m going to a support group,” said Julian. “I haven’t gambled for eleven months. I’m not here to ask you for the keys to the shop.”',
+              '“I wasn’t going to give them to you,” answered Pilar.',
+              'They both laughed, a little.',
+              'Now Julian pays her back one hundred and fifty euros on the first of every month. Pilar still keeps the shop’s accounts on her own. Some Saturdays, her brother stops by and fixes brakes.'
+            ],
+            idea: 'Pilar did not forget the money or give back the keys. But she stopped seeing her brother as a monster. Seeing someone whole does not oblige you to go back to them: if they hurt you, you can see them from a distance.',
+            ojo: 'Seeing the whole person does not mean acting as if nothing had happened. The money has to be paid back, and trust takes time. You can understand someone and keep the limit for as long as you need.',
+            pregunta: 'Who have you reduced to a single thing? What else is there?',
+            origen: 'Original story. The teaching comes from stories of reconciliation, such as South Africa’s after apartheid.' },
+          'r-solo': { titulo: 'Kindness Comes When You Stop Trying', gancho: 'A volunteer, an old woman, and a lot of socks.',
+            ensena: 'Trying to look good is tiring and creates distance. When you stop watching yourself, there is room for the other person, and helping comes almost by itself.',
+            texto: [
+              'Samuel wanted to be a good volunteer. Every Wednesday he went to a nursing home to keep Amparo company, a woman of eighty-eight. He came with his topics of conversation prepared, his cheerful voice, and a few encouraging phrases.',
+              'Amparo answered him politely and looked out the window. Samuel left exhausted. On the bus, on the way home, he went over what he had done wrong.',
+              'One Wednesday he arrived with nothing prepared. He had argued with his partner and had no energy.',
+              '“I haven’t brought anything to talk about today,” said Samuel.',
+              '“Thank goodness,” answered Amparo.',
+              'They sat in silence. On the table there was a laundry basket full of odd socks, and they started matching them. Amparo talked about her husband, who could never find his. Samuel told her that he had argued with his partner. She gave him no advice: she handed him a sock.',
+              'When he looked at the time, he had missed his bus.',
+              'He walked home, and that night he did not go over anything.'
+            ],
+            idea: 'On the other Wednesdays, Samuel went to the nursing home to be a good volunteer. That day he simply went to be with Amparo.',
+            ojo: 'To stop watching yourself is not to stop caring. Samuel kept going every Wednesday. And being natural is no excuse for blurting out the first thing that comes to mind and hurting someone.',
+            pregunta: 'Where do you try hard to look good? What would happen if one day you went with nothing prepared?',
+            origen: 'Original story. The teaching comes from chapter 38 of the Tao Te Ching, by Lao Tzu.' }
+        }
+      },
+
+      s5: {
+        nav: 'The full story',
+        titulo: 'The illusion of good and evil',
+        corto: 'The full story, in two parts, to read or listen to.',
+        intro: 'The whole idea, told without hurry. The first part explains why good and bad are born together. The second, where it is easy to trip.',
+        items: {
+          'bm-1': { titulo: 'Part 1: Why Good and Evil Are Born Together', gancho: 'A war no one sees, and how to leave it.',
+            texto: [
+              '## A war no one sees',
+              'Some people get up in the morning and, before they set foot on the floor, they have already judged themselves. I slept too much. I talked too much yesterday. Today I have to do better. There is no one else in the room, and yet there are already two sides: the one that accuses and the one that defends itself.',
+              'That fight goes on all day. We give passes and fails to the people on the bus, to our coworkers, to our family and, above all, to ourselves. We hardly ever notice. We only notice that we are tired.',
+              'This story is about that war, and about a very old idea that helps us leave it. The idea comes from China and is attributed to a sage called Lao Tzu. It fits in one sentence: good and bad are born at the same time.',
+              '## Two words that arrive hand in hand',
+              'Think of the word “up.” You can’t explain it without using the word “down.” The same thing happens with “long” and “short,” and with “inside” and “outside.” Each word needs its opposite in order to mean something.',
+              'It is the same with good and bad, although it is harder to see. Imagine a family that decides that being calm is good. No one has said anything bad about anyone. But from that day on, the child who moves around a lot starts to be a problem. The child is the same as last week. What has changed is the ruler they are measured with.',
+              'That does not mean that nothing matters. A blow hurts and a hug comforts. The consequences are real. What we add is the label, and the label has a flaw: once you have put it on, you stop looking.',
+              'When you say of someone, “he’s so selfish,” you no longer see the person who drove you to the hospital that night. When you say of yourself, “I’m a disaster,” you don’t see everything you did well today either.',
+              '## The peak and the valley',
+              'Look at a mountain. The peak exists because there is a valley next to it. If you took away the valley, you would be left without a mountain.',
+              'Life has that same shape. There are high seasons, when everything works out, and low seasons, when it is hard to get out of bed. We suffer because of what happens in the low ones, of course. But we also suffer, and sometimes more, from thinking that they should not exist. We tell ourselves that we must have done something wrong, that other people always live at the top, that we have to get out of there as soon as possible.',
+              'Anyone who knows the mountain knows that the water gathers down below, and that the gardens grow in the valley. Many people say that they learned the most important things they know in a time they would never have chosen.',
+              'You don’t have to be grateful for what hurts. It is enough to stop fighting the fact that it is there. That fight uses up the strength you need to cross the valley.',
+              '## What we keep in the shadow',
+              'As children we soon learn which parts of us people like and which they don’t. The ones they like, we show. The others we hide: anger, envy, the wish to be in charge, laziness. Sometimes we also hide precious things, like noisy joy or the wish to sing, because they were a nuisance at home.',
+              'The Swiss psychiatrist Carl Gustav Jung gave the name “the shadow” to that place where we keep what we don’t want to see. What is hidden does not disappear. It is still there, looking for a way out.',
+              'Sometimes it comes out in a reply much bigger than the reason for it. At other times it works like a magnifying glass: we see in others, very large, exactly what we don’t want to see in ourselves. People who forbid themselves to rest can’t stand those who do.',
+              'Making peace with the shadow does not mean obeying it. If you recognize your anger, you can ask it what it wants to protect, and then decide calmly. If you deny it, it will decide for you, and at the worst moment.',
+              '## When good becomes dangerous',
+              'History shows it many times: enormous harm has been done in the name of a good cause. Books have been burned, neighbors have been persecuted, and wars have been fought. Many of those who did it did not see themselves as evil. They were convinced they were the good ones, and on the other side they no longer saw people: they saw evil.',
+              'There are examples of the opposite too. For decades, South Africa lived under a regime called apartheid, which separated people by the color of their skin. When it ended, a Truth and Reconciliation Commission was created. There, victims were heard in public, and so were people who had done harm. It was not perfect, and many wounds are still open. But it was an attempt to tell the whole truth without turning the other person into a monster.',
+              'The same thing happens at home, on a small scale. If one person in an argument takes the part of the good one, the only part left for the other is the bad one.',
+              '## A kindness without effort',
+              'So, do we have to stop being good? It depends on what we call being good. If it means watching yourself all day to make a good impression, you can let go of that. It is a little scary, because we think there must be something horrible underneath.',
+              'Usually there is something else. When someone trips in front of you, you reach out your hand before you think about whether you are a good person. No one is grading you. That hand was already there.',
+              'Lao Tzu compared that kindness to water. Water feeds whatever it finds, does not show off, and flows to the low places that others avoid. When you don’t spend your strength on looking good, or on fighting what you are, you have it left to see what is needed and do it.'
+            ],
+            idea: 'Good and bad are born at the same time, like the peak and the valley. When you stop fighting one half of life, and one half of yourself, you get back the strength you were spending on that war.',
+            ojo: 'None of this means that anything goes, or that you should keep quiet in the face of injustice. You can reward, correct, and set limits. The second part is about that: how not to go to the other extreme.',
+            pregunta: 'Which part of you, or of your life, have you long been treating as an enemy?',
+            origen: 'Original text, inspired by the Tao Te Ching, by Lao Tzu, and by Carl Gustav Jung’s idea of the shadow.' },
+          'bm-2': { titulo: 'Part 2: Where It Is Easy to Trip', gancho: 'Five stumbles, and how to know if you are doing well.',
+            texto: [
+              '## A good idea, badly used',
+              'A kitchen knife is good for making dinner, and it can also cut your finger. Something similar happens with this idea. Well understood, it brings you closer to people and to your life. Badly understood, it turns into an excuse. These are the most common stumbles.',
+              '## First stumble: confusing accepting with approving',
+              'A woman discovers that her business partner is cheating her with the company’s accounts. She has read that we should accept what happens, so she takes a deep breath and says nothing. Six months later, the company closes.',
+              'Accepting was something else. Accepting was telling herself, “This is happening. My partner is cheating me. It hurts, and I’m scared.” With that in front of her, without denying it or dressing it up, she could have called a lawyer that same afternoon.',
+              'Accepting is looking at what is there. Approving is saying that it is fine. You can do the first without doing the second. People who look straight at things usually set limits sooner, and with less shouting.',
+              '## Second stumble: thinking that nothing matters',
+              'Someone hears that good and bad are labels and draws a very convenient conclusion: then nothing matters. They arrive late, they make promises and don’t keep them, and one day they hurt a friend. When she complains, they answer that it is only her point of view.',
+              'But the friend is crying, and that is not a point of view. Taking away the label does not take away the harm. It helps you see it better, because you no longer have to spend time defending yourself.',
+              'There is a more useful question than “who is right?” It is this one: “What did my actions cause, and to whom?” That question does not call you bad. It asks you to repair it.',
+              '## Third stumble: using peace to escape',
+              'Sometimes calm is a hiding place. Some people meditate every morning and have not spoken to their brother for two years. Some people answer “everything is perfect” whenever someone tries to tell them about a sorrow.',
+              'Real calm leaves room: you can be calm and cry, or be calm and say no. The calm we use to escape breaks as soon as someone asks an uncomfortable question.',
+              'If a practice takes you away from your own affairs, take a break from it. The call you haven’t made, the doctor’s appointment, and the difficult conversation are part of the path.',
+              '## Two stumbles that are harder to see',
+              'With time, two more appear. The fourth stumble is accepting only with your head. We say “I’m over it” on the very day we were hurt. The head runs fast, and the body goes at its own pace. If your throat tightens when you remember it, there is still something to feel. Give it time.',
+              'The fifth is turning all this into a medal. We start looking down on those who still judge, without seeing that this is judging too. It is the same war, in a new uniform.',
+              'It happens to all of us. When you catch yourself there, laugh a little. If you have seen it, you are already on your way out.',
+              '## How to know if you are doing well',
+              'Look at how you are with people. If you listen better than before, you are doing well. If you say you are sorry sooner, you are doing well. If you can say “no” without hating anyone, you are doing well.',
+              'If, on the other hand, you notice that you are colder, farther from others, or less willing to act, something has gone wrong. There is no need to scold yourself. Go back to three simple questions: what is happening, what do I feel, and what does this situation need?',
+              'And if what you carry inside is too heavy, ask someone you trust or a professional for help. Asking for help is also a way to stop fighting.',
+              'The peak and the valley will still be there tomorrow. You can stop arguing with the map and start walking.'
+            ],
+            idea: 'Looking without labels helps you care better. If it makes you cold, leaves you doing nothing, or makes you feel above other people, stop and look again.',
+            pregunta: 'Which of these stumbles do you fall into most easily?',
+            origen: 'Original text, inspired by the Tao Te Ching, by Lao Tzu.' }
+        }
+      }
+    };
+
+    // En inglés, los textos de APARTADOS se cambian por los de APARTADOS_EN antes de pintar nada
+    if (IDIOMA === 'en') for (const s in APARTADOS_EN) {
+      const { items, ...cab } = APARTADOS_EN[s]; Object.assign(APARTADOS[s], cab);
+      APARTADOS[s].items.forEach(it => Object.assign(it, items[it.id]));
+    }
+
     // Voz grabada: segundo en que empieza cada trozo (.ap-voz) de audio/<id>.mp3. Lo genera graba.py
-    const AUDIOS = {"pintor":[0.25,3.25,18.39,22.08,24.18,28.66,50.6,60.17,63.29,74.37,88.01],"valle":[0.25,3.18,19.59,30.66,45.39,50.24,55.7,64.94,72.61,84.31],"caballo":[0.25,4.17,9.96,12.96,15.42,20.7,22.15,23.58,28.36,29.82,31.25,40.72,44.0,46.82,48.7,57.36,71.54],"sombra":[0.25,3.22,12.34,17.01,31.84,54.75,67.27,74.95,89.73],"sotano":[0.25,2.78,13.8,29.98,37.02,53.87,60.7,65.79,75.72,86.62,100.22],"rio":[0.25,2.7,6.07,14.23,29.71,38.11,44.1,49.99,60.11,71.02,84.83],"r-etiqueta":[0.25,3.37,13.09,35.47,41.0,43.99,48.82,51.44,72.54,95.62,104.19,113.16,131.78],"r-pelea":[0.25,3.57,12.23,25.47,47.17,57.25,66.03,72.78,80.65,84.64,97.28,111.25,125.09],"r-espejo":[0.25,3.37,13.28,25.34,31.9,37.86,40.39,42.38,44.23,45.35,49.29,65.14,75.99,79.37,82.67,93.78,106.3],"r-razon":[0.25,3.58,13.13,28.32,43.11,52.44,60.82,73.3,79.33,93.24,95.12,102.75,112.0,126.91],"r-entero":[0.25,3.45,12.5,25.02,44.6,62.31,67.75,75.56,78.62,81.2,94.97,108.77,124.76],"r-solo":[0.25,3.96,14.76,32.14,43.73,50.74,54.28,57.27,78.86,82.47,86.85,96.65,111.86],"aplaudir":[0.25,2.97,21.09,30.21,34.89,48.16,54.34],"todovale":[0.25,2.5,17.1,20.3,36.33,47.14,53.94],"huida":[0.25,2.59,11.33,15.23,24.96,36.08,43.27,55.49,60.98],"bm-1":[0.25,4.67,6.84,26.85,43.26,58.05,60.7,75.22,98.24,114.65,126.69,128.8,138.31,164.18,176.71,189.39,191.87,214.08,225.86,241.77,257.75,260.52,281.61,311.56,321.46,324.05,340.05,353.79,371.34,383.75,400.11],"bm-2":[0.25,4.04,6.77,27.56,31.35,45.09,62.64,77.19,80.89,98.48,110.71,124.08,127.65,140.86,153.05,164.35,167.33,189.22,203.14,212.78,215.01,228.2,244.76,254.37,262.27,273.37]};
+    const AUDIOS_ES = {"pintor":[0.25,3.25,18.39,22.08,24.18,28.66,50.6,60.17,63.29,74.37,88.01],"valle":[0.25,3.18,19.59,30.66,45.39,50.24,55.7,64.94,72.61,84.31],"caballo":[0.25,4.17,9.96,12.96,15.42,20.7,22.15,23.58,28.36,29.82,31.25,40.72,44.0,46.82,48.7,57.36,71.54],"sombra":[0.25,3.22,12.34,17.01,31.84,54.75,67.27,74.95,89.73],"sotano":[0.25,2.78,13.8,29.98,37.02,53.87,60.7,65.79,75.72,86.62,100.22],"rio":[0.25,2.7,6.07,14.23,29.71,38.11,44.1,49.99,60.11,71.02,84.83],"r-etiqueta":[0.25,3.37,13.09,35.47,41.0,43.99,48.82,51.44,72.54,95.62,104.19,113.16,131.78],"r-pelea":[0.25,3.57,12.23,25.47,47.17,57.25,66.03,72.78,80.65,84.64,97.28,111.25,125.09],"r-espejo":[0.25,3.37,13.28,25.34,31.9,37.86,40.39,42.38,44.23,45.35,49.29,65.14,75.99,79.37,82.67,93.78,106.3],"r-razon":[0.25,3.58,13.13,28.32,43.11,52.44,60.82,73.3,79.33,93.24,95.12,102.75,112.0,126.91],"r-entero":[0.25,3.45,12.5,25.02,44.6,62.31,67.75,75.56,78.62,81.2,94.97,108.77,124.76],"r-solo":[0.25,3.96,14.76,32.14,43.73,50.74,54.28,57.27,78.86,82.47,86.85,96.65,111.86],"aplaudir":[0.25,2.97,21.09,30.21,34.89,48.16,54.34],"todovale":[0.25,2.5,17.1,20.3,36.33,47.14,53.94],"huida":[0.25,2.59,11.33,15.23,24.96,36.08,43.27,55.49,60.98],"bm-1":[0.25,4.67,6.84,26.85,43.26,58.05,60.7,75.22,98.24,114.65,126.69,128.8,138.31,164.18,176.71,189.39,191.87,214.08,225.86,241.77,257.75,260.52,281.61,311.56,321.46,324.05,340.05,353.79,371.34,383.75,400.11],"bm-2":[0.25,4.04,6.77,27.56,31.35,45.09,62.64,77.19,80.89,98.48,110.71,124.08,127.65,140.86,153.05,164.35,167.33,189.22,203.14,212.78,215.01,228.2,244.76,254.37,262.27,273.37]};
+    // Voz grabada: segundo en que empieza cada trozo (.ap-voz) de audio/en/<id>.mp3. Lo genera graba.py
+    const AUDIOS_EN = {"pintor":[0.25,3.56,18.11,22.25,24.83,29.29,51.84,61.1,64.33,75.96,90.45],"valle":[0.25,3.65,20.34,30.57,45.96,51.07,56.39,65.42,72.97,84.8],"caballo":[0.25,3.85,9.22,11.89,14.29,19.52,20.8,22.16,27.7,29.04,30.4,39.78,42.81,45.78,47.59,56.71,72.48],"sombra":[0.25,3.36,12.39,16.78,31.98,55.37,67.37,75.12,88.74],"sotano":[0.25,2.89,14.25,31.14,39.18,56.07,64.75,70.45,80.96,93.97,109.12],"rio":[0.25,2.75,6.19,14.25,28.49,36.25,41.28,47.76,58.02,70.22,84.57],"r-etiqueta":[0.25,3.26,13.31,36.16,40.95,44.61,49.16,52.24,73.31,96.78,105.43,114.0,134.09],"r-pelea":[0.25,3.08,11.07,24.04,44.14,53.18,61.31,67.0,73.95,78.1,91.0,103.92,117.43],"r-espejo":[0.25,3.68,14.53,27.09,33.25,40.38,42.49,44.43,46.24,48.1,51.37,68.35,79.57,82.85,85.99,98.45,111.3],"r-razon":[0.25,3.42,13.18,28.28,42.19,51.94,60.62,72.05,78.23,91.09,93.36,101.28,109.75,123.06],"r-entero":[0.25,3.5,13.39,25.58,45.59,63.26,69.27,76.98,80.5,82.99,97.28,112.3,128.25],"r-solo":[0.25,3.49,14.65,30.53,41.1,48.46,52.28,55.45,74.63,78.48,83.28,91.94,107.04],"aplaudir":[0.25,3.63,22.52,31.77,36.89,52.01,59.01],"todovale":[0.25,3.12,17.61,20.73,36.39,47.94,55.23],"huida":[0.25,2.74,12.08,16.71,25.65,37.73,44.32,59.75,66.56],"bm-1":[0.25,4.86,7.36,29.64,46.21,62.71,65.84,80.52,104.71,119.92,133.96,136.11,146.03,174.49,187.15,198.9,201.22,222.79,236.17,253.81,269.46,272.1,294.45,325.19,336.64,339.17,356.24,370.15,388.43,401.04,418.5],"bm-2":[0.25,4.3,7.12,26.05,30.24,45.03,62.73,76.15,80.29,98.51,110.43,122.17,125.87,139.92,151.44,163.41,166.2,184.66,196.05,205.41,207.68,219.51,237.6,247.19,254.27,264.98]};
 
     // =========================================================================
     // IMÁGENES TIPO CINEMAGRAPH: todo quieto menos una cosa (llama, niebla, agua…)
@@ -3185,6 +3717,7 @@
 
     // ---- Escuchar: voz grabada (audio/<id>.mp3) con el párrafo marcado; si no carga, la voz del móvil ----
     const conVoz = (p) => typeof p === 'string' && /^s[1245]-\d+$/.test(p); // pantallas con la segunda barra (voz y música)
+    const AUDIOS = IDIOMA === 'en' ? AUDIOS_EN : AUDIOS_ES;
     let leyendo = 0;    // número de la lectura que suena ahora (0 = ninguna)
     let lecturaN = 0;
     let lectura = null; // { id, sigue() } mientras suena o está en pausa
@@ -3224,8 +3757,8 @@
         if (i >= trozos.length) return acaba();
         marca(i);
         const u = new SpeechSynthesisUtterance((trozos[i].dataset.voz || trozos[i].textContent).replace(/—/g, ' ').trim());
-        const voz = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
-        u.lang = 'es-ES'; u.rate = 0.94; if (voz) u.voice = voz;
+        const voz = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(IDIOMA));
+        u.lang = LOCALE; u.rate = 0.94; if (voz) u.voice = voz;
         const falla = () => { if (leyendo === mia) { pararLectura(); notifyToast('La voz no suena en este navegador. Prueba otra vez o en otro.', 4000); } };
         const t0 = performance.now(); let empezo = false;
         u.onstart = () => { empezo = true; };
@@ -3243,7 +3776,7 @@
       const inicios = AUDIOS[it.id];
       if (!inicios) return vozDelMovil();
       if (!vozAudio) vozAudio = new Audio();
-      const a = vozAudio, url = `audio/${it.id}.mp3?v=${VERSION}`; let cortado = -1, seg = 0; // segundo en que se cortó la conexión y último segundo oído
+      const a = vozAudio, url = `audio/${IDIOMA === 'en' ? 'en/' : ''}${it.id}.mp3?v=${VERSION}`; let cortado = -1, seg = 0; // segundo en que se cortó la conexión y último segundo oído
       const falla = () => {
         if (lectura !== L || !leyendo) return;
         if (va < 1) return vozDelMovil();
@@ -3275,14 +3808,15 @@
     let finalMusica = 0, bajando = 0; // al terminar un relato: 5 s más y se apaga poco a poco
     function dejaMusica() { // anula el final: se ha tocado algo o empieza otra lectura
       clearTimeout(finalMusica); clearInterval(bajando); finalMusica = bajando = 0;
-      if (musica) { musica.volume = 1; musica.loop = true; }
+      if (musica) { musica.volume = 1; musica.loop = true; musica.onended = null; }
     }
     function desvaneceMusica() {
       if (!musica || musica.paused || leyendo) return dejaMusica();
       const fin = () => { musicaSi = false; ajustaMusica(); dejaMusica(); };
       musica.volume = .99;
       if (musica.volume === 1) { // iPhone: no deja bajar el volumen; se salta al final de la pieza, que ya se apaga sola
-        musica.loop = false; musica.currentTime = Math.max(0, musica.duration - 7); musica.onended = () => { musica.onended = null; fin(); }; return;
+        musica.loop = false; musica.currentTime = Math.max(0, musica.duration - 7); musica.onended = fin;
+        finalMusica = setTimeout(() => { if (musica.duration - musica.currentTime > 9) fin(); }, 1500); return; // si no ha podido saltar, se apaga sin más
       }
       const t0 = Date.now(), dura = 6000;
       bajando = setInterval(() => { const q = 1 - (Date.now() - t0) / dura; if (q <= 0) fin(); else musica.volume = q * q; }, 60);
@@ -3347,7 +3881,7 @@
         await cargaScript(b + 'firebase-app-compat.js');
         await Promise.all([cargaScript(b + 'firebase-auth-compat.js'), cargaScript(b + 'firebase-firestore-compat.js')]);
         firebase.initializeApp(FIREBASE);
-        firebase.auth().languageCode = 'es';
+        firebase.auth().languageCode = IDIOMA;
         await new Promise(ok => firebase.auth().onAuthStateChanged(u => { alCambiarUsuario(u); ok(); }));
       })().catch(e => { nubeP = null; throw e; }));
     }
@@ -3513,6 +4047,7 @@
     function ponTema(t) { try { localStorage.setItem('amablemind_tema', t); } catch (e) {} aplicaTema(); pintaTema(); }
     function pintaTema() { const t = localStorage.getItem('amablemind_tema') || 'auto'; document.querySelectorAll('#menuTema button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === t)); }
     pintaTema();
+    document.querySelectorAll('#menuIdioma button').forEach(b => b.setAttribute('aria-pressed', b.dataset.idioma === IDIOMA));
 
     let verAviso = '';
     function pintaVersion() { document.getElementById('verEstado').textContent = verAviso; }
