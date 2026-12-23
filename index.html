@@ -6,6 +6,16 @@
   <title>Amable Mind · Deja de pelear contigo y con el mundo</title>
   <meta name="description" content="Deja de pelear contigo y con el mundo. Cuentos y prácticas para ir más allá del bien y del mal, y diálogo de voces." />
   <meta name="theme-color" content="#F6F3EC" />
+  <script>
+    // Tema: se pone antes de pintar nada, para que no haya un destello claro
+    function aplicaTema() {
+      let t = 'auto'; try { t = localStorage.getItem('amablemind_tema') || 'auto'; } catch (e) {}
+      const o = t === 'oscuro' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('oscuro', o);
+      document.querySelector('meta[name="theme-color"]').content = o ? '#1E1B18' : '#F6F3EC';
+    }
+    aplicaTema(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', aplicaTema);
+  </script>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -114,13 +124,13 @@
     @keyframes logoIn { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
     .marca { font-family: 'Lora', serif; font-size: 34px; line-height: 40px; color: #272522; font-weight: 500; }
     .marca b { font-weight: 600; color: #A95330; }
-    .splash-sub { font-size: 13px; color: #78716c; margin-top: -8px; }
-    .splash-ver { position: absolute; right: 16px; bottom: 14px; font-size: 11px; color: #a8a29e; }
+    .splash-sub { font-size: 13px; color: #6b645f; margin-top: -8px; }
+    .splash-ver { position: absolute; right: 16px; bottom: 14px; font-size: 11px; color: #736c66; }
 
     /* Sellos «by Práctica Integral» + «with Grow Panel» (código de Grow PANEL/SELLO.md; app clara: icono sin fondo) */
     .sellos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
     .pi-seal,.gp-seal{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.3px;
-      line-height:16px;white-space:nowrap;color:#78716c;border:1px solid #D6CFC2;border-radius:999px;padding:6px 12px;text-decoration:none;background:#FCFBF8}
+      line-height:16px;white-space:nowrap;color:#6b645f;border:1px solid #D6CFC2;border-radius:999px;padding:6px 12px;text-decoration:none;background:#FCFBF8}
     .pi-seal::before{content:"";width:18px;height:16px;flex:none;border-radius:4px;
       background:transparent url(https://gcalabro12.github.io/Grow-Panel/logo-pi-sello.png) no-repeat center/contain}
     .gp-seal svg{width:14px;height:14px;flex:none}
@@ -144,7 +154,7 @@
     .inst-pill { display: none; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 99px; border: 1px solid #E2D9C8; background: #FCFBF8; color: #493A23; font-size: 13px; font-weight: 600; }
     .inst-pill.ver { display: inline-flex; }
     .inst-pill svg { width: 16px; height: 16px; }
-    .ver-pill { font-size: 11px; color: #a8a29e; text-align: right; padding: 2px 16px 0; }
+    .ver-pill { font-size: 11px; color: #736c66; text-align: right; padding: 2px 16px 0; }
     .home-op { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px; border-radius: 20px; border: 1px solid #E2D9C8; background: #FCFBF8; box-shadow: 0 1px 2px rgba(39,37,34,.05); transition: transform .15s; }
     .home-op:active { transform: scale(.99); }
     .home-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none; }
@@ -164,11 +174,13 @@
     .sellos .pi-seal, .sellos .gp-seal { font-size: clamp(9.500px, 2.900vw, 12px); letter-spacing: .1px; gap: 6px; padding: 6px clamp(7px, 2.600vw, 12px); }
     /* Cabecera del Inicio: el nombre, arriba del todo; ☰ e Instalar a los lados */
     .home-cab { position: relative; padding-top: 12px; }
-    .home-cab .menu-btn { position: absolute; right: 14px; top: 10px; }
+    .home-dcha { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 6px; }
+    #cuentaBtn b { font-size: 16px; line-height: 1; }
+    #cuentaBtn.dentro { background: #DCECEB; color: #224747; }
     .home-cab .inst-pill { position: absolute; left: 14px; top: 13px; }
     .home-logo { width: 74px; height: 50px; }
-    .home-ver { font-size: 13px; line-height: 18px; font-weight: 600; color: #78716c; }
-    .splash-ver { font-size: 13px; font-weight: 600; color: #78716c; }
+    .home-ver { font-size: 12px; line-height: 18px; font-weight: 600; color: #6b645f; }
+    .splash-ver { font-size: 13px; font-weight: 600; color: #6b645f; }
     .esc { position: relative; overflow: hidden; width: 100%; height: 100%; background: #493A23; }
     .esc svg, .esc video { width: 100%; height: 100%; display: block; object-fit: cover; }
     .esc::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); }
@@ -193,6 +205,40 @@
     #btnMusica[aria-pressed="true"] { background: #DCECEB; border-color: #3B7574; color: #224747; }
     body.has-nav.has-voz { padding-top: 112px; }
     body.has-voz #toastBanner { top: 122px; } /* que el aviso no tape los botones */
+    .ap-ojo { margin-top: 14px; padding: 18px; border-radius: 16px; background: #F1EAD9; color: #272522; font-size: 17px; line-height: 27px; }
+    .ap-ojo b { color: #863F22; }
+    .ap-ojo button { min-height: 40px; margin-top: 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: #493A23; text-align: left; text-decoration: underline; }
+    .ap-texto .ap-sub { font-family: 'Lora', serif; font-size: 21px; line-height: 28px; font-weight: 600; color: #863F22; margin: 30px 0 12px; border-radius: 8px; }
+    /* Final del menú: tema y versión */
+    .mn-grupo { margin-top: 10px; padding: 0 12px; }
+    .mn-grupo > span { display: block; font-size: 13px; font-weight: 600; color: #6b645f; margin-bottom: 6px; }
+    .mn-op { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #F1EAD9; }
+    .mn-op button { flex: 1; min-height: 40px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #493A23; }
+    .mn-op button[aria-pressed="true"] { background: #493A23; color: #fff; }
+    .mn-ver { margin-top: auto; padding: 18px 12px 6px; }
+    .mn-ver #menuVer { font-size: 14px; font-weight: 600; color: #272522; }
+    .mn-ver p { font-size: 13px; line-height: 19px; color: #6b645f; margin-top: 6px; min-height: 19px; }
+    .mn-ver .ap-b2 { margin-top: 8px; width: 100%; min-height: 44px; }
+    /* Cuenta */
+    .cu-velo { position: fixed; inset: 0; z-index: 45; background: rgba(39,37,34,.5); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    .cu-hoja { position: relative; width: 100%; max-width: 380px; margin: auto; padding: 24px 20px 16px; border-radius: 22px; background: #FCFBF8; color: #272522; box-shadow: 0 10px 40px rgba(39,37,34,.25); }
+    .cu-hoja h2 { font-family: 'Lora', serif; font-size: 23px; font-weight: 600; margin-bottom: 6px; padding-right: 36px; }
+    .cu-hoja p { font-size: 15px; line-height: 22px; color: #44403c; margin-bottom: 14px; }
+    .cu-hoja label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 5px; }
+    .cu-hoja input:not([type="checkbox"]) { width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 1px solid #D6CFC2; background: #F6F3EC; color: #272522; font-size: 16px; }
+    .cu-hoja button:disabled { opacity: .55; }
+    .cu-cerrar { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; border-radius: 99px; font-size: 16px; color: #6b645f; }
+    .cu-google { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 14px; border: 1px solid #D6CFC2; background: #fff; color: #1f1f1f; font-size: 15px; font-weight: 600; }
+    .cu-google svg { width: 20px; height: 20px; flex: none; }
+    .cu-enlace { display: block; width: 100%; min-height: 40px; margin-top: 4px; font-size: 14px; font-weight: 600; color: #725A38; text-decoration: underline; }
+    .cu-hoja .cu-err { font-size: 14px; font-weight: 600; color: #863F22; margin: 10px 0 0; min-height: 0; text-align: center; }
+    .cu-hoja .cu-err:empty, .cu-hoja .cu-estado:empty { display: none; }
+    .cu-hoja .cu-quien b, .cu-hoja .cu-quien span { display: block; overflow-wrap: anywhere; }
+    .cu-hoja .cu-copia { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 14px; background: #F1EAD9; margin: 0 0 12px; cursor: pointer; }
+    .cu-copia input { width: 22px; height: 22px; flex: none; accent-color: #3B7574; }
+    .cu-copia b, .cu-copia small { display: block; }
+    .cu-copia small { font-size: 13px; line-height: 19px; font-weight: 400; margin-top: 2px; }
+    .cu-hoja .cu-nota, .cu-hoja .cu-estado { font-size: 13px; line-height: 19px; margin: 8px 0; }
     .ap-num { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; }
     .ap-ensena { margin-top: 18px; padding-bottom: 18px; border-bottom: 1px solid #E2D9C8; font-size: 18px; line-height: 28px; font-weight: 500; color: #224747; }
     .ap-ensena span, .ap-voz { border-radius: 8px; }
@@ -273,6 +319,155 @@
     .mv-onda { transform-origin: center; animation: mvOnda 7s linear infinite; }
     @keyframes mvOnda { 0% { transform: scale(.24); opacity: 0; } 12% { opacity: .75; } 100% { transform: scale(1.15); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .esc [class^="mv-"] { animation: none; } .ap-resp svg { transition: none !important; } }
+    /* ===== Tema oscuro (lo genera tema.py) ===== */
+    html.oscuro .bg-creamCard{background-color:#2A2622}
+    html.oscuro .bg-creamCard\/75{background-color:rgb(42 38 34 / 0.75)}
+    html.oscuro .bg-creamCard\/80{background-color:rgb(42 38 34 / 0.8)}
+    html.oscuro .bg-creamCard\/90{background-color:rgb(42 38 34 / 0.9)}
+    html.oscuro .bg-egoNeutral-100{background-color:#39332A}
+    html.oscuro .bg-egoNeutral-200{background-color:#544A38}
+    html.oscuro .bg-egoNeutral-50{background-color:#2C2821}
+    html.oscuro .bg-egoNeutral-50\/80{background-color:rgb(44 40 33 / 0.8)}
+    html.oscuro .bg-egoNeutral-50\/90{background-color:rgb(44 40 33 / 0.9)}
+    html.oscuro .bg-sandBg{background-color:#1E1B18}
+    html.oscuro .bg-sandBg\/60{background-color:rgb(30 27 24 / 0.6)}
+    html.oscuro .bg-sandBg\/70{background-color:rgb(30 27 24 / 0.7)}
+    html.oscuro .bg-stone-200\/60{background-color:rgb(61 56 51 / 0.6)}
+    html.oscuro .bg-tealVoice-100{background-color:#213A3A}
+    html.oscuro .bg-tealVoice-100\/80{background-color:rgb(33 58 58 / 0.8)}
+    html.oscuro .bg-tealVoice-50{background-color:#1B2A2A}
+    html.oscuro .bg-tealVoice-50\/70{background-color:rgb(27 42 42 / 0.7)}
+    html.oscuro .bg-tealVoice-50\/80{background-color:rgb(27 42 42 / 0.8)}
+    html.oscuro .bg-tealVoice-50\/90{background-color:rgb(27 42 42 / 0.9)}
+    html.oscuro .bg-terracotta-100{background-color:#46291D}
+    html.oscuro .bg-terracotta-100\/80{background-color:rgb(70 41 29 / 0.8)}
+    html.oscuro .bg-terracotta-50{background-color:#33241D}
+    html.oscuro .bg-terracotta-50\/70{background-color:rgb(51 36 29 / 0.7)}
+    html.oscuro .bg-terracotta-50\/80{background-color:rgb(51 36 29 / 0.8)}
+    html.oscuro .bg-terracotta-50\/90{background-color:rgb(51 36 29 / 0.9)}
+    html.oscuro .bg-terracotta-500{background-color:#A95330}
+    html.oscuro .bg-warmCharcoal{background-color:#4A4139}
+    html.oscuro .bg-warmCharcoal\/40{background-color:rgb(0 0 0 / .6)}
+    html.oscuro .border-egoNeutral-200{border-color:#544A38}
+    html.oscuro .border-egoNeutral-300{border-color:#6B5D45}
+    html.oscuro .border-stone-200{border-color:#3D3833}
+    html.oscuro .border-stone-200\/90{border-color:rgb(61 56 51 / 0.9)}
+    html.oscuro .border-stone-300{border-color:#57504A}
+    html.oscuro .border-tealVoice-200{border-color:#31504F}
+    html.oscuro .border-tealVoice-300{border-color:#3F6B69}
+    html.oscuro .border-tealVoice-500{border-color:#5A9E9C}
+    html.oscuro .border-terracotta-200{border-color:#6B3D28}
+    html.oscuro .border-terracotta-300{border-color:#85492F}
+    html.oscuro .border-warmCharcoal{border-color:#6B6157}
+    html.oscuro .text-egoNeutral-700{color:#E0CDA8}
+    html.oscuro .text-egoNeutral-700\/80{color:rgb(224 205 168 / 0.8)}
+    html.oscuro .text-stone-400{color:#B3ABA2}
+    html.oscuro .text-stone-500{color:#B9B1A7}
+    html.oscuro .text-stone-600{color:#C7BFB5}
+    html.oscuro .text-stone-700{color:#D9D1C6}
+    html.oscuro .text-tealVoice-600{color:#8FCBC8}
+    html.oscuro .text-tealVoice-700{color:#A9D6D3}
+    html.oscuro .text-tealVoice-700\/80{color:rgb(169 214 211 / 0.8)}
+    html.oscuro .text-tealVoice-700\/85{color:rgb(169 214 211 / 0.85)}
+    html.oscuro .text-terracotta-600{color:#E69A76}
+    html.oscuro .text-terracotta-700{color:#EDA886}
+    html.oscuro .text-terracotta-700\/80{color:rgb(237 168 134 / 0.8)}
+    html.oscuro .text-terracotta-700\/85{color:rgb(237 168 134 / 0.85)}
+    html.oscuro .text-warmCharcoal{color:#EFE8DC}
+    html.oscuro .focus\:border-tealVoice-500:focus{border-color:#5A9E9C}
+    html.oscuro .hover\:bg-egoNeutral-200\/70:hover{background-color:rgb(84 74 56 / 0.7)}
+    html.oscuro .hover\:bg-egoNeutral-700:hover{background-color:#6B5535}
+    html.oscuro .hover\:bg-stone-100:hover{background-color:#2F2B27}
+    html.oscuro .hover\:bg-stone-200\/70:hover{background-color:rgb(61 56 51 / 0.7)}
+    html.oscuro .hover\:bg-tealVoice-100\/60:hover{background-color:rgb(33 58 58 / 0.6)}
+    html.oscuro .hover\:bg-tealVoice-100\/70:hover{background-color:rgb(33 58 58 / 0.7)}
+    html.oscuro .hover\:bg-tealVoice-200\/60:hover{background-color:rgb(49 80 79 / 0.6)}
+    html.oscuro .hover\:bg-tealVoice-700:hover{background-color:#2E5E5D}
+    html.oscuro .hover\:bg-terracotta-100\/60:hover{background-color:rgb(70 41 29 / 0.6)}
+    html.oscuro .hover\:bg-terracotta-100\/70:hover{background-color:rgb(70 41 29 / 0.7)}
+    html.oscuro .hover\:bg-terracotta-200\/60:hover{background-color:rgb(94 54 37 / 0.6)}
+    html.oscuro .hover\:text-egoNeutral-700:hover{color:#E0CDA8}
+    html.oscuro .hover\:text-tealVoice-700:hover{color:#A9D6D3}
+    html.oscuro .hover\:text-terracotta-700:hover{color:#EDA886}
+    html.oscuro .hover\:text-warmCharcoal:hover{color:#EFE8DC}
+    html.oscuro .placeholder\:text-stone-400::placeholder{color:#B3ABA2}
+    html.oscuro body{background-color:#1E1B18;color:#EFE8DC}
+    html.oscuro .splash{background:#1E1B18}
+    html.oscuro .marca{color:#EFE8DC}
+    html.oscuro .marca b{color:#E69A76}
+    html.oscuro .splash-sub{color:#B9B1A7}
+    html.oscuro .splash-ver{color:#B3ABA2}
+    html.oscuro .pi-seal, html.oscuro .gp-seal{color:#B9B1A7;border:1px solid #57504A;background:#2A2622}
+    html.oscuro .navbar{background:#2A2622;border-bottom:1px solid #3D3833}
+    html.oscuro .nav-back{background:#6B5535}
+    html.oscuro .nav-title{color:#EFE8DC}
+    html.oscuro .menu-btn{border:1px solid #3D3833;background:#2A2622;color:#E0CDA8}
+    html.oscuro .inst-pill{border:1px solid #3D3833;background:#2A2622;color:#E0CDA8}
+    html.oscuro .ver-pill{color:#B3ABA2}
+    html.oscuro .home-op{border:1px solid #3D3833;background:#2A2622}
+    html.oscuro .menu-panel{background:#1E1B18;border-left:1px solid #3D3833}
+    html.oscuro .menu-panel button.mi{color:#EFE8DC}
+    html.oscuro .menu-panel button.mi:hover{background:#39332A}
+    html.oscuro .menu-panel button.mi svg{color:#CDB48D}
+    html.oscuro .lema{color:#E0CDA8}
+    html.oscuro #cuentaBtn.dentro{background:#213A3A;color:#A9D6D3}
+    html.oscuro .home-ver{color:#B9B1A7}
+    html.oscuro .splash-ver{color:#B9B1A7}
+    html.oscuro .ap-carta{background:#2A2622;border:1px solid #3D3833}
+    html.oscuro .ap-hecho{color:#8FCBC8}
+    html.oscuro .ap-grupos{background:#39332A}
+    html.oscuro .ap-grupos button{color:#E0CDA8}
+    html.oscuro .ap-grupos button[aria-pressed="true"]{background:#6B5535}
+    html.oscuro #btnMusica{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
+    html.oscuro #btnMusica[aria-pressed="true"]{background:#213A3A;border-color:#5A9E9C;color:#A9D6D3}
+    html.oscuro .ap-ojo{background:#39332A;color:#EFE8DC}
+    html.oscuro .ap-ojo b{color:#EDA886}
+    html.oscuro .ap-ojo button{color:#E0CDA8}
+    html.oscuro .ap-texto .ap-sub{color:#EDA886}
+    html.oscuro .mn-grupo > span{color:#B9B1A7}
+    html.oscuro .mn-op{background:#39332A}
+    html.oscuro .mn-op button{color:#E0CDA8}
+    html.oscuro .mn-op button[aria-pressed="true"]{background:#6B5535}
+    html.oscuro .mn-ver #menuVer{color:#EFE8DC}
+    html.oscuro .mn-ver p{color:#B9B1A7}
+    html.oscuro .cu-hoja{background:#2A2622;color:#EFE8DC}
+    html.oscuro .cu-hoja p{color:#D9D1C6}
+    html.oscuro .cu-hoja input:not([type="checkbox"]){border:1px solid #57504A;background:#1E1B18;color:#EFE8DC}
+    html.oscuro .cu-cerrar{color:#B9B1A7}
+    html.oscuro .cu-google{border:1px solid #57504A}
+    html.oscuro .cu-enlace{color:#CDB48D}
+    html.oscuro .cu-hoja .cu-err{color:#EDA886}
+    html.oscuro .cu-hoja .cu-copia{background:#39332A}
+    html.oscuro .ap-ensena{border-bottom:1px solid #3D3833;color:#A9D6D3}
+    html.oscuro .ap-texto p{color:#EFE8DC}
+    html.oscuro .ap-leyendo{background:#46291D;box-shadow:0 0 0 6px #46291D}
+    html.oscuro .ap-idea{background:#213A3A;color:#A9D6D3}
+    html.oscuro .ap-idea .ap-leyendo{background:#31504F;box-shadow:0 0 0 6px #31504F}
+    html.oscuro .ap-aviso{color:#D9D1C6}
+    html.oscuro .ap-aviso dt{color:#EDA886}
+    html.oscuro .ap-pasos li{color:#EFE8DC}
+    html.oscuro .ap-pasos li::before{background:#39332A;color:#E0CDA8}
+    html.oscuro .ap-campo label{color:#E0CDA8}
+    html.oscuro .ap-campo textarea{background:#2A2622;border:1px solid #57504A;color:#EFE8DC}
+    html.oscuro .ap-campo textarea::placeholder{color:#A39B92}
+    html.oscuro .ap-campo textarea:focus{outline:2px solid #5A9E9C}
+    html.oscuro .ap-mic{color:#CDB48D}
+    html.oscuro .ap-b1{background:#6B5535}
+    html.oscuro .ap-b2{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
+    html.oscuro .ap-chip{border:1px solid #57504A;background:#2A2622;color:#E0CDA8}
+    html.oscuro .ap-chip.si{border-color:#5A9E9C}
+    html.oscuro .ap-check{border:2px solid #3F6B69;background:#2A2622}
+    html.oscuro .ap-check.si{border-color:#5A9E9C}
+    html.oscuro .ap-resp span{color:#A9D6D3}
+    html.oscuro .home-mini button{border:1px solid #3D3833;background:#2A2622;color:#E0CDA8}
+    html.oscuro .home-mini svg{color:#E69A76}
+    html:not(.oscuro) .text-stone-500{color:#6b645f}
+    html:not(.oscuro) .text-stone-400{color:#736c66}
+    html.oscuro{color-scheme:dark;background:#1E1B18}
+    html.oscuro .esc{filter:brightness(.86)}
+    html.oscuro .pi-seal::before{background-color:#fff}
+    html.oscuro .ap-check.si,html.oscuro .ap-chip.si,html.oscuro #btnLeer{background:#2F6665;color:#fff}
+    html.oscuro input::placeholder,html.oscuro textarea::placeholder{color:#A39B92}
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center selection:bg-egoNeutral-200 selection:text-warmCharcoal">
@@ -313,6 +508,8 @@
     <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s1')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Qué es: cuentos y enseñanzas</button>
     <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.500 20h19zM12 10v4.500M12 17.500v.1"/></svg>Qué no es</button>
     <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s3')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 8.500A8.500 8.500 0 1 0 20.500 12"/></svg>Prácticas</button>
+    <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s5')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>El relato completo</button>
+    <button type="button" class="mi" onclick="abrirCuenta()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg>Tu cuenta</button>
     <button type="button" class="mi" onclick="abrirMenu(false); requestNewDialogue()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo diálogo</button>
     <button type="button" class="mi" onclick="abrirMenu(false); toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Historial</button>
     <button type="button" class="mi" onclick="playTibetanBowl()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0zM9 21h6M12 9V4"/></svg>Escuchar el cuenco</button>
@@ -322,9 +519,10 @@
       <p class="mt-2">Primero, qué es ir más allá del bien y del mal: seis cuentos y seis enseñanzas, para leer o escuchar. Después, tres desvíos en el camino. Y luego, ocho prácticas para llevarlo a tu vida.</p>
       <p class="mt-2">Una de ellas es el diálogo de voces. Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…</p>
       <p class="mt-2">Con el método de Hal y Sidra Stone escuchas a cada voz por turnos, con preguntas abiertas y sin elegir ganadora. Al final, desde el centro (el «Ego Consciente»), buscas cómo pueden convivir las dos.</p>
-      <p class="mt-2">Todo se guarda solo en este dispositivo.</p>
+      <p class="mt-2">Lo que escribes se guarda en este dispositivo. Si entras en tu cuenta, puedes elegir que se guarde también allí.</p>
     </details>
-    <div class="mt-auto pt-4 text-[11px] text-stone-400" id="menuVer"></div>
+    <div class="mn-grupo"><span>Tema</span><div class="mn-op" id="menuTema" role="group" aria-label="Tema"><button type="button" data-tema="auto" onclick="ponTema('auto')">Automático</button><button type="button" data-tema="claro" onclick="ponTema('claro')">Claro</button><button type="button" data-tema="oscuro" onclick="ponTema('oscuro')">Oscuro</button></div></div>
+    <div class="mn-ver"><div id="menuVer"></div><button type="button" class="ap-b2" id="btnActualizar" onclick="actualizarYa()">Actualizar versión</button><p id="verEstado" aria-live="polite"></p></div>
   </nav>
 
   <!-- Contenedor Móvil -->
@@ -334,10 +532,9 @@
     <section id="homeScreen" class="hidden flex-1 flex flex-col">
       <div class="home-cab flex flex-col items-center text-center">
         <button class="inst-pill" id="instPill" type="button" onclick="instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar</button>
-        <button class="menu-btn" id="menuBtn" type="button" onclick="abrirMenu(true)" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.2h16M4 12h16M4 17.8h16"/></svg></button>
+        <div class="home-dcha"><span class="home-ver" id="verPill"></span><button class="menu-btn" id="cuentaBtn" type="button" onclick="abrirCuenta()" aria-label="Tu cuenta: entrar o inscribirse"></button><button class="menu-btn" id="menuBtn" type="button" onclick="abrirMenu(true)" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.2h16M4 12h16M4 17.8h16"/></svg></button></div>
         <svg class="home-logo" viewBox="14 28 92 64" aria-hidden="true"><circle cx="46" cy="60" r="30" fill="#C46841"/><circle cx="74" cy="60" r="30" fill="#3B7574"/><path d="M60 33.47A30 30 0 0 1 60 86.53A30 30 0 0 1 60 33.47Z" fill="#8E734B"/></svg>
         <h1 class="marca"><b>Amable</b> Mind</h1>
-        <div class="home-ver" id="verPill"></div>
         <p class="lema">Deja de pelear contigo y con el mundo</p>
       </div>
 
@@ -1826,6 +2023,7 @@
       try {
         localStorage.setItem(STORAGE_HISTORY, JSON.stringify(arr));
       } catch (e) {}
+      anotaCambios();
       updateHistoryCountBadge();
     }
 
@@ -1958,7 +2156,7 @@
     }
 
     function askClearHistory() {
-      showConfirmDialog('¿Vaciar historial?', 'Se borrarán los diálogos guardados en este dispositivo.', () => {
+      showConfirmDialog('¿Vaciar historial?', 'Se borrarán todos los diálogos guardados.', () => {
         writeHistory([]);
         renderHistoryList();
         notifyToast('Historial borrado.');
@@ -2070,7 +2268,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.08'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.09'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2114,7 +2312,7 @@
     window.addEventListener('popstate', (e) => {
       if (!document.getElementById('handsFreeOverlay').classList.contains('hidden')) closeHandsFreeModal();
       if (!document.getElementById('historyModal').classList.contains('hidden')) toggleHistoryModal(false);
-      abrirMenu(false);
+      abrirMenu(false); cerrarCuenta();
       const p = (e.state && e.state.p !== undefined) ? e.state.p : 'inicio';
       desdeHistorial = true;
       try { if (p === 'inicio') irAlInicio(); else if (esApartado(p)) abrirApartado(p); else goToView(p); } finally { desdeHistorial = false; }
@@ -2187,6 +2385,7 @@
               '—Ahora sí —dijo la niña.'
             ],
             idea: 'Con lo bueno y lo malo pasa igual que con la luz y la sombra: en cuanto decides qué es «lo bueno», acabas de crear también lo contrario. Los dos llegan juntos.',
+            ojo: 'No se trata de buscar lo oscuro ni de aplaudirlo. El pintor puso un solo trazo. Reconocer tu sombra tampoco te da permiso para hacer daño con ella.', desvio: 's2-1',
             pregunta: '¿Qué parte de ti has intentado borrar del cuadro?',
             origen: 'Cuento propio, inspirado en el capítulo 2 del Tao Te Ching, de Lao Tsu.' },
 
@@ -2200,6 +2399,7 @@
               'Cuentan que en ese pueblo, cuando alguien tiene un mal día, ya nadie le dice «anímate». Le preguntan: «¿Qué crece ahí abajo?».'
             ],
             idea: 'Un día bajo forma parte del relieve de tu vida. Cansa más pelearse con el valle que cruzarlo.',
+            ojo: 'Tampoco hay que irse a vivir al valle. Si el mal momento se alarga o pesa demasiado, pedir ayuda es una buena manera de cruzarlo.', desvio: 's2-2',
             pregunta: '¿En qué valle estás ahora? ¿Qué crece en él?',
             origen: 'Cuento propio.' },
 
@@ -2220,6 +2420,7 @@
               '—Puede ser.'
             ],
             idea: 'Ponemos la etiqueta cuando la historia va por la mitad. Puedes curar la pierna y cuidar del caballo sin dar todavía el veredicto.',
+            ojo: 'El viejo no se quedó de brazos cruzados: siguió cuidando de su hijo y del caballo. Esperar antes de juzgar es una cosa. Que todo dé igual es otra muy distinta.', desvio: 's2-1',
             pregunta: '¿Qué «mala suerte» de hace años ves hoy de otra manera?',
             origen: 'Cuento tradicional chino, contado a nuestra manera.' },
 
@@ -2232,6 +2433,7 @@
               'Nosotros preferimos imaginar que llega al árbol. Se sienta. Respira. Mira al suelo, buscando su sombra, y solo encuentra hierba.'
             ],
             idea: 'Lo que no te gusta de ti corre tan rápido como tú. Cuando te paras y lo miras, deja de perseguirte.',
+            ojo: 'Mirar lo que no te gusta de ti no te obliga a quedarte igual para siempre. Primero te sientas bajo el árbol. Después, con más calma, puedes cambiar lo que haga falta.', desvio: 's2-0',
             pregunta: '¿De qué llevas tiempo corriendo?',
             origen: 'A partir de un relato del Zhuangzi, clásico taoísta (capítulo 31).' },
 
@@ -2246,6 +2448,7 @@
               'La niña vive ahora en el piso de arriba. A veces da un golpe en la mesa. Clara la escucha, y algunas tardes dice que no.'
             ],
             idea: 'Lo que encierras no se va: aprende a salir a deshora. Carl Jung lo llamó «la sombra». Si bajas a escucharla, suele traer un recado.',
+            ojo: 'Escuchar la rabia no es dejar que mande en la casa. Un «no» a tiempo es muy distinto de un grito. Y si la rabia ha hecho daño a alguien, toca repararlo.', desvio: 's2-1',
             pregunta: '¿A quién tienes en el sótano? ¿Qué intenta decirte?',
             origen: 'Cuento propio, inspirado en la idea de la sombra, de Carl Gustav Jung.' },
 
@@ -2260,6 +2463,7 @@
               'La roca miró hacia abajo. Era verdad: había una poza. Y ella, de tanto roce, tenía los bordes redondos.'
             ],
             idea: 'El agua hace bien sin proponérselo y sin dar lecciones; por eso Lao Tsu la ponía de ejemplo. La bondad que sale sola cansa menos y llega más lejos.',
+            ojo: 'Ser como el agua no es dejar que te pisen ni decir a todo que sí. El río también tiene orillas. A veces hay que ponerse firme, y eso también es cuidar.', desvio: 's2-0',
             pregunta: '¿Con quién llevas tiempo siendo roca? ¿Por dónde pasaría el agua?',
             origen: 'Cuento propio, inspirado en el capítulo 8 del Tao Te Ching, de Lao Tsu.' }
         ]
@@ -2313,7 +2517,7 @@
         nav: 'Prácticas', escena: 'estanque', 
         titulo: 'Prácticas para trascender polaridades',
         corto: '8 ejercicios, de un minuto a siete días.',
-        intro: 'Van de lo más sencillo a lo más hondo. Empieza por algo que te moleste poco. Lo que escribas se queda en este dispositivo.',
+        intro: 'Van de lo más sencillo a lo más hondo. Empieza por algo que te moleste poco. Lo que escribas solo lo ves tú.',
         unidad: 'Práctica',
         items: [
           { id: 'etiquetas', icono: 'listas', titulo: 'El inventario de etiquetas', tiempo: '10 min', cuando: 'Para empezar',
@@ -2416,6 +2620,7 @@
               'Nuria sigue diciendo «bien hecho». Pero ahora, cuando se lo dice a un niño, mira también a los que están alrededor.'
             ],
             idea: 'Puedes seguir valorando las cosas. Basta con recordar que toda etiqueta tiene otra cara, y mirar a quién le ha tocado.',
+            ojo: 'No se trata de no premiar nunca a nadie. Leo hizo algo bueno y merecía que se lo dijeran. Felicita cuando toque, por algo concreto y sin convertirlo en una competición. Callarse siempre lo bueno sería irse al otro extremo.', desvio: 's2-1',
             pregunta: '¿Qué llamas «bueno» en tu casa o en tu trabajo? ¿Quién se queda al otro lado?',
             origen: 'Relato propio. La enseñanza viene del capítulo 2 del Tao Te Ching, de Lao Tsu.' },
 
@@ -2432,6 +2637,7 @@
               'Otras noches volvió a despertarse. Ya no miraba el reloj. Iba a la cocina, se sentaba y le contaba a su padre, como si estuviera allí, cómo iba todo.'
             ],
             idea: 'La tristeza solo necesitaba un rato para salir. Lo que agotaba a Andrés era pelearse con ella cada noche. Y hacerle sitio no impide pedir ayuda: muchas veces es lo que permite pedirla.',
+            ojo: 'Dejar de pelear con la tristeza no es quedarse a vivir en ella. Si pasa el tiempo y no te deja dormir o hacer tu vida, habla con alguien de confianza o con un profesional.', desvio: 's2-2',
             pregunta: '¿Contra qué estás peleando que, de momento, ya está aquí?',
             origen: 'Relato propio. La enseñanza viene de la imagen de la montaña y el valle.' },
 
@@ -2452,6 +2658,7 @@
               '—Estoy probando —dijo Marina.'
             ],
             idea: 'A veces el otro hace daño de verdad, y entonces toca hablarlo o pararlo. Cuando el enfado es mucho más grande que el motivo, prueba a mirar qué te estás prohibiendo tú.',
+            ojo: 'Mirarte a ti no es echarte la culpa de todo. Si Rocío le hubiera dejado su trabajo a Marina, Marina tendría que habérselo dicho y ponerle un límite.', desvio: 's2-0',
             pregunta: '¿Quién te saca de quicio? ¿Qué se permite esa persona que tú no te permites?',
             origen: 'Relato propio. La enseñanza viene de la idea de la proyección de la sombra, de Carl Gustav Jung.' },
 
@@ -2469,6 +2676,7 @@
               'En esa casa siguen cenando verdura casi todos los días. Pero ya nadie come a escondidas.'
             ],
             idea: 'Tu idea puede ser buena. Fíjate en la gente a la que quieres ayudar: si empieza a esconderse de ti, algo se ha torcido.',
+            ojo: 'No se trata de quitar todas las normas. Un niño necesita límites, y en casa de Tomás se sigue cenando verdura. Los límites se pueden poner sin perseguir a nadie.', desvio: 's2-1',
             pregunta: '¿En qué tienes tanta razón que ya no escuchas?',
             origen: 'Relato propio. La enseñanza viene de lo que cuenta la historia sobre la búsqueda del bien puro.' },
 
@@ -2485,6 +2693,7 @@
               'Ahora Julián le devuelve ciento cincuenta euros el día uno de cada mes. Pilar sigue llevando ella sola las cuentas del taller. Algunos sábados, su hermano pasa por allí y arregla frenos.'
             ],
             idea: 'Pilar no olvidó el dinero ni devolvió las llaves. Pero dejó de ver a su hermano como un monstruo. Ver a alguien entero no te obliga a volver con él: si te hace daño, puedes verlo desde lejos.',
+            ojo: 'Ver a la persona entera no es hacer como si no hubiera pasado nada. El dinero hay que devolverlo, y la confianza tarda. Puedes comprender a alguien y mantener el límite todo el tiempo que necesites.', desvio: 's2-0',
             pregunta: '¿A quién has reducido a una sola cosa? ¿Qué más hay?',
             origen: 'Relato propio. La enseñanza viene de las historias de reconciliación, como la de Sudáfrica después del apartheid.' },
 
@@ -2501,13 +2710,88 @@
               'Volvió a casa andando, y esa noche no repasó nada.'
             ],
             idea: 'Los otros miércoles, Samuel iba a la residencia a ser un buen voluntario. Aquel día fue, sencillamente, a estar con Amparo.',
+            ojo: 'Dejar de vigilarte no es dejar de cuidar. Samuel siguió yendo todos los miércoles. Y ser natural tampoco es una excusa para soltar lo primero que se te ocurre y herir a alguien.', desvio: 's2-1',
             pregunta: '¿Dónde te esfuerzas por parecer bueno? ¿Qué pasaría si un día fueras sin nada preparado?',
             origen: 'Relato propio. La enseñanza viene del capítulo 38 del Tao Te Ching, de Lao Tsu.' }
         ]
     };
 
+    // El relato completo: texto propio en dos partes («## » = título dentro del texto)
+    APARTADOS.s5 = {
+        nav: 'El relato completo', escena: 'rio',
+        titulo: 'La ilusión del bien y del mal',
+        corto: 'El relato completo, en dos partes, para leer o escuchar.',
+        intro: 'La idea entera, contada con calma. La primera parte explica por qué lo bueno y lo malo nacen juntos. La segunda, en qué es fácil tropezar.',
+        items: [
+          { id: 'bm-1', escena: 'valle', titulo: 'Parte 1: por qué el bien y el mal nacen juntos', gancho: 'Una guerra que no se ve, y cómo dejarla.',
+            texto: [
+              '## Una guerra que no se ve',
+              'Hay personas que se levantan por la mañana y, antes de poner un pie en el suelo, ya se han juzgado. He dormido demasiado. Ayer hablé de más. Hoy tengo que ser mejor. No hay nadie más en la habitación y, sin embargo, ya hay dos bandos: el que acusa y el que se defiende.',
+              'Esa pelea sigue durante el día. Aprobamos y suspendemos a la gente del autobús, a los compañeros, a la familia y, sobre todo, a nosotros mismos. Casi nunca nos damos cuenta. Solo notamos el cansancio.',
+              'Este relato habla de esa guerra, y de una idea muy antigua que ayuda a dejarla. La idea viene de China y se atribuye a un sabio llamado Lao Tsu. Cabe en una frase: lo bueno y lo malo nacen a la vez.',
+              '## Dos palabras que llegan de la mano',
+              'Piensa en la palabra «arriba». No puedes explicarla sin usar la palabra «abajo». Con «largo» y «corto» pasa lo mismo, y con «dentro» y «fuera». Cada palabra necesita a su contraria para significar algo.',
+              'Con lo bueno y lo malo ocurre igual, aunque cuesta más verlo. Imagina una familia que decide que lo bueno es ser tranquilo. Nadie ha hablado mal de nadie. Pero desde ese día, el hijo que se mueve mucho empieza a ser un problema. El niño es el mismo que la semana pasada. Lo que ha cambiado es la regla con la que lo miden.',
+              'Eso no quiere decir que todo dé igual. Un golpe duele y un abrazo consuela. Las consecuencias son reales. Lo que ponemos nosotros es la etiqueta, y la etiqueta tiene un defecto: cuando la has puesto, dejas de mirar.',
+              'Cuando dices de alguien «es un egoísta», ya no ves a la persona que te llevó al hospital aquella noche. Cuando dices de ti «soy un desastre», tampoco ves todo lo que hoy has hecho bien.',
+              '## La cumbre y el valle',
+              'Mira una montaña. La cumbre existe porque a su lado hay un valle. Si quitaras el valle, te quedarías sin montaña.',
+              'La vida tiene ese mismo relieve. Hay temporadas altas, en las que todo sale, y temporadas bajas, en las que cuesta levantarse. Sufrimos por lo que pasa en las bajas, claro. Pero sufrimos también, y a veces más, por pensar que no deberían existir. Nos decimos que algo hemos hecho mal, que los demás viven siempre arriba, que hay que salir de ahí cuanto antes.',
+              'Quien conoce la montaña sabe que el agua se junta abajo, y que los huertos crecen en el valle. Muchas personas cuentan que lo más importante que saben lo aprendieron en una época que nunca habrían elegido.',
+              'No hace falta dar las gracias por lo que duele. Basta con dejar de pelearse con el hecho de que esté ahí. Esa pelea gasta las fuerzas que necesitas para cruzar el valle.',
+              '## Lo que guardamos en la sombra',
+              'De pequeños aprendemos pronto qué partes de nosotros gustan y cuáles no. Las que gustan, las enseñamos. Las otras las escondemos: la rabia, la envidia, las ganas de mandar, la pereza. A veces escondemos también cosas preciosas, como la alegría ruidosa o las ganas de cantar, porque en casa molestaban.',
+              'El psiquiatra suizo Carl Gustav Jung llamó «la sombra» a ese lugar donde guardamos lo que no queremos ver. Lo escondido no desaparece. Sigue ahí y busca una salida.',
+              'A veces sale en una contestación mucho más grande que el motivo. Otras veces actúa como una lupa: vemos en los demás, muy grande, justo lo que no queremos ver en nosotros. Quien se prohíbe descansar no soporta a los que descansan.',
+              'Hacer las paces con la sombra no consiste en obedecerla. Si reconoces tu rabia, puedes preguntarle qué quiere proteger, y después decidir con calma. Si la niegas, decidirá ella por ti, y en el peor momento.',
+              '## Cuando el bien se vuelve peligroso',
+              'La historia lo enseña muchas veces: se han hecho daños enormes en nombre de una causa buena. Se han quemado libros, se ha perseguido a vecinos y se ha ido a la guerra. Muchos de los que lo hacían no se veían como malvados. Estaban convencidos de ser los buenos, y al otro lado ya no veían personas: veían el mal.',
+              'También hay ejemplos de lo contrario. En Sudáfrica hubo durante décadas un régimen, el apartheid, que separaba a las personas por el color de la piel. Cuando terminó, se creó una Comisión de la Verdad y la Reconciliación. Allí se escuchó en público a las víctimas, y también a personas que habían hecho daño. No fue perfecto, y muchas heridas siguen abiertas. Pero fue un intento de decir la verdad entera sin convertir al otro en un monstruo.',
+              'En casa pasa lo mismo, en pequeño. Si en una discusión uno se queda con el papel de bueno, al otro solo le queda el papel de malo.',
+              '## Una bondad que no se esfuerza',
+              'Entonces, ¿hay que dejar de ser bueno? Depende de a qué llamemos ser bueno. Si es vigilarse todo el día para dar buena imagen, eso se puede soltar. Da un poco de miedo, porque pensamos que debajo habrá algo horrible.',
+              'Suele haber otra cosa. Cuando alguien tropieza delante de ti, alargas la mano antes de pensar si eres buena persona. Nadie te está poniendo nota. Esa mano ya estaba ahí.',
+              'Lao Tsu comparaba esa bondad con el agua. El agua riega lo que encuentra, no presume, y va hacia los sitios bajos que los demás evitan. Cuando no gastas la fuerza en parecer bueno, ni en pelearte con lo que eres, te queda para ver qué hace falta y hacerlo.'
+            ],
+            idea: 'Lo bueno y lo malo nacen a la vez, como la cumbre y el valle. Cuando dejas de pelear con una mitad de la vida, y con una mitad de ti, recuperas la fuerza que gastabas en esa guerra.',
+            ojo: 'Nada de esto significa que todo valga, ni que haya que callarse ante una injusticia. Puedes premiar, corregir y poner límites. La segunda parte habla de eso: de cómo no irse al otro extremo.', desvio: 's5-1',
+            pregunta: '¿Qué parte de ti, o de tu vida, llevas tiempo tratando como a un enemigo?',
+            origen: 'Texto propio, inspirado en el Tao Te Ching, de Lao Tsu, y en la idea de la sombra, de Carl Gustav Jung.' },
+
+          { id: 'bm-2', escena: 'arbol', titulo: 'Parte 2: en qué es fácil tropezar', gancho: 'Cinco tropiezos, y cómo saber si vas bien.',
+            texto: [
+              '## Una buena idea, mal usada',
+              'Un cuchillo de cocina sirve para preparar la cena, y también puede cortarte un dedo. Con esta idea pasa algo parecido. Bien entendida, te acerca a la gente y a tu vida. Mal entendida, se convierte en una excusa. Estos son los tropiezos más comunes.',
+              '## Primer tropiezo: confundir aceptar con aprobar',
+              'Una mujer descubre que su socio la engaña con las cuentas de la empresa. Ha leído que hay que aceptar lo que pasa, así que respira hondo y no dice nada. Seis meses después, la empresa cierra.',
+              'Aceptar era otra cosa. Aceptar era decirse: «Esto está pasando. Mi socio me engaña. Me duele y me da miedo». Con eso delante, sin negarlo ni adornarlo, podía haber llamado a un abogado aquella misma tarde.',
+              'Aceptar es mirar lo que hay. Aprobar es decir que está bien. Puedes hacer lo primero sin hacer lo segundo. Quien mira de frente suele poner los límites antes, y con menos gritos.',
+              '## Segundo tropiezo: pensar que todo da igual',
+              'Alguien oye que lo bueno y lo malo son etiquetas y saca una conclusión muy cómoda: entonces, nada importa. Llega tarde, promete y no cumple, y un día le hace daño a una amiga. Cuando ella se queja, le contesta que eso es solo su punto de vista.',
+              'Pero la amiga está llorando, y eso no es un punto de vista. Quitar la etiqueta no quita el daño. Sirve para verlo mejor, porque ya no hay que gastar tiempo en defenderse.',
+              'Hay una pregunta más útil que «¿quién tiene razón?». Es esta: «¿Qué ha causado lo que he hecho, y a quién?». Esa pregunta no te llama malo. Te pide que lo repares.',
+              '## Tercer tropiezo: usar la paz para escapar',
+              'A veces la calma es un escondite. Hay quien medita cada mañana y lleva dos años sin hablar con su hermano. Hay quien contesta «todo es perfecto» cada vez que alguien intenta contarle una pena.',
+              'La calma de verdad deja sitio: puedes estar en calma y llorar, o estar en calma y decir que no. La calma que se usa para escapar se rompe en cuanto alguien hace una pregunta incómoda.',
+              'Si una práctica te aleja de tus asuntos, haz una pausa. La llamada pendiente, la cita con el médico y la conversación difícil son parte del camino.',
+              '## Dos tropiezos más difíciles de ver',
+              'Con el tiempo aparecen otros dos. El cuarto tropiezo es aceptar solo con la cabeza. Decimos «ya lo tengo superado» el mismo día del disgusto. La cabeza corre mucho, y el cuerpo va a su paso. Si al recordarlo se te cierra la garganta, todavía hay algo que sentir. Dale tiempo.',
+              'El quinto es convertir todo esto en una medalla. Empezamos a mirar por encima del hombro a los que todavía juzgan, sin ver que eso también es juzgar. Es la misma guerra, con un uniforme nuevo.',
+              'Nos pasa a todos. Cuando te pilles ahí, ríete un poco. Si lo has visto, ya estás saliendo.',
+              '## Cómo saber si vas bien',
+              'Mira cómo estás con la gente. Si escuchas mejor que antes, vas bien. Si pides perdón antes, vas bien. Si puedes decir «no» sin odiar a nadie, vas bien.',
+              'Si, en cambio, te notas más frío, más lejos de los demás o con menos ganas de actuar, algo se ha torcido. No hace falta que te riñas. Vuelve a tres preguntas sencillas: qué está pasando, qué siento y qué necesita esta situación.',
+              'Y si lo que llevas dentro pesa demasiado, pide ayuda a alguien de confianza o a un profesional. Pedir ayuda también es dejar de pelear.',
+              'La cumbre y el valle seguirán ahí mañana. Tú puedes dejar de discutir con el mapa y empezar a caminar.'
+            ],
+            idea: 'Mirar sin etiquetas sirve para cuidar mejor. Si te vuelve frío, te deja sin hacer nada o te hace sentir por encima de los demás, para y vuelve a mirar.',
+            pregunta: '¿En cuál de estos tropiezos caes tú con más facilidad?',
+            origen: 'Texto propio, inspirado en el Tao Te Ching, de Lao Tsu.' }
+        ]
+    };
+
     // Voz grabada: segundo en que empieza cada trozo (.ap-voz) de audio/<id>.mp3. Lo genera graba.py
-    const AUDIOS = {"pintor":[0.25,3.25,18.39,22.08,24.18,28.66,50.6,60.17,63.29,74.37],"valle":[0.25,3.18,19.59,30.66,45.39,50.24,55.7,64.94,72.61],"caballo":[0.25,4.17,9.96,12.96,15.42,20.7,22.15,23.58,28.36,29.82,31.25,40.72,44.0,46.82,48.7,57.36],"sombra":[0.25,3.22,12.34,17.01,31.84,54.75,67.27,74.95],"sotano":[0.25,2.78,13.8,29.98,37.02,53.87,60.7,65.79,75.72,86.62],"rio":[0.25,2.7,6.07,14.23,29.71,38.11,44.1,49.99,60.11,71.02],"r-etiqueta":[0.25,3.37,13.09,35.47,41.0,43.99,48.82,51.44,72.54,95.62,104.19,113.16],"r-pelea":[0.25,3.57,12.23,25.47,47.17,57.25,66.03,72.78,80.65,84.64,97.28,111.25],"r-espejo":[0.25,3.37,13.28,25.34,31.9,37.86,40.39,42.38,44.23,45.35,49.29,65.14,75.99,79.37,82.67,93.78],"r-razon":[0.25,3.58,13.13,28.32,43.11,52.44,60.82,73.3,79.33,93.24,95.12,102.75,112.0],"r-entero":[0.25,3.45,12.5,25.02,44.6,62.31,67.75,75.56,78.62,81.2,94.97,108.77],"r-solo":[0.25,3.96,14.76,32.14,43.73,50.74,54.28,57.27,78.86,82.47,86.85,96.65],"aplaudir":[0.25,2.97,21.09,30.21,34.89,48.16,54.34],"todovale":[0.25,2.5,17.1,20.3,36.33,47.14,53.94],"huida":[0.25,2.59,11.33,15.23,24.96,36.08,43.27,55.49,60.98]};
+    const AUDIOS = {"pintor":[0.25,3.25,18.39,22.08,24.18,28.66,50.6,60.17,63.29,74.37,88.01],"valle":[0.25,3.18,19.59,30.66,45.39,50.24,55.7,64.94,72.61,84.31],"caballo":[0.25,4.17,9.96,12.96,15.42,20.7,22.15,23.58,28.36,29.82,31.25,40.72,44.0,46.82,48.7,57.36,71.54],"sombra":[0.25,3.22,12.34,17.01,31.84,54.75,67.27,74.95,89.73],"sotano":[0.25,2.78,13.8,29.98,37.02,53.87,60.7,65.79,75.72,86.62,100.22],"rio":[0.25,2.7,6.07,14.23,29.71,38.11,44.1,49.99,60.11,71.02,84.83],"r-etiqueta":[0.25,3.37,13.09,35.47,41.0,43.99,48.82,51.44,72.54,95.62,104.19,113.16,131.78],"r-pelea":[0.25,3.57,12.23,25.47,47.17,57.25,66.03,72.78,80.65,84.64,97.28,111.25,125.09],"r-espejo":[0.25,3.37,13.28,25.34,31.9,37.86,40.39,42.38,44.23,45.35,49.29,65.14,75.99,79.37,82.67,93.78,106.3],"r-razon":[0.25,3.58,13.13,28.32,43.11,52.44,60.82,73.3,79.33,93.24,95.12,102.75,112.0,126.91],"r-entero":[0.25,3.45,12.5,25.02,44.6,62.31,67.75,75.56,78.62,81.2,94.97,108.77,124.76],"r-solo":[0.25,3.96,14.76,32.14,43.73,50.74,54.28,57.27,78.86,82.47,86.85,96.65,111.86],"aplaudir":[0.25,2.97,21.09,30.21,34.89,48.16,54.34],"todovale":[0.25,2.5,17.1,20.3,36.33,47.14,53.94],"huida":[0.25,2.59,11.33,15.23,24.96,36.08,43.27,55.49,60.98],"bm-1":[0.25,4.67,6.84,26.85,43.26,58.05,60.7,75.22,98.24,114.65,126.69,128.8,138.31,164.18,176.71,189.39,191.87,214.08,225.86,241.77,257.75,260.52,281.61,311.56,321.46,324.05,340.05,353.79,371.34,383.75,400.11],"bm-2":[0.25,4.04,6.77,27.56,31.35,45.09,62.64,77.19,80.89,98.48,110.71,124.08,127.65,140.86,153.05,164.35,167.33,189.22,203.14,212.78,215.01,228.2,244.76,254.37,262.27,273.37]};
 
     // =========================================================================
     // IMÁGENES TIPO CINEMAGRAPH: todo quieto menos una cosa (llama, niebla, agua…)
@@ -2727,7 +3011,7 @@
     let notas = {};
     try { notas = JSON.parse(localStorage.getItem(STORAGE_NOTAS)) || {}; } catch (e) {}
     if (!notas.hechos) notas.hechos = {};
-    function guardaNotas() { try { localStorage.setItem(STORAGE_NOTAS, JSON.stringify(notas)); } catch (e) {} }
+    function guardaNotas() { try { localStorage.setItem(STORAGE_NOTAS, JSON.stringify(notas)); } catch (e) {} anotaCambios(); }
 
     const linea = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
     const ICONOS = {
@@ -2742,10 +3026,11 @@
       play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.86l11-6.800a1 1 0 0 0 0-1.720l-11-6.800A1 1 0 0 0 8 5.200z"/></svg>',
       pausa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.200" height="14" rx="1.200"/><rect x="13.800" y="5" width="4.200" height="14" rx="1.200"/></svg>',
       micro: linea('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>'),
+      persona: linea('<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>'),
       hecho: linea('<path d="M5 12.500l4.500 4.500L19 7.500"/>')
     };
 
-    const esApartado = (p) => typeof p === 'string' && /^s[1234](-\d+)?$/.test(p);
+    const esApartado = (p) => typeof p === 'string' && /^s[12345](-\d+)?$/.test(p);
     const partes = (p) => { const [s, n] = p.split('-'); return { s, sec: APARTADOS[s], n: n === undefined ? null : +n }; };
 
     function tituloApartado(p) {
@@ -2821,10 +3106,11 @@
         <div class="px-5 pt-5">
           <h2 class="ap-voz font-serif text-[26px] font-semibold leading-tight text-warmCharcoal" data-voz="${it.titulo}">${conNumero(s, n, it)}</h2>
           ${it.ensena ? `<div class="ap-ensena"><p class="ap-voz">${it.ensena}</p></div>` : ''}
-          <div class="ap-texto" id="apTexto">${it.texto.map(t => `<p class="ap-voz">${t}</p>`).join('')}</div>
+          <div class="ap-texto" id="apTexto">${it.texto.map(t => t.startsWith('## ') ? `<h3 class="ap-voz ap-sub">${t.slice(3)}</h3>` : `<p class="ap-voz">${t}</p>`).join('')}</div>
           <div class="ap-idea" id="apIdea"><p class="ap-voz">${it.idea}</p></div>
+          ${it.ojo ? `<div class="ap-ojo"><p class="ap-voz"><b>Sin irte al otro lado. </b>${it.ojo}</p><button type="button" onclick="abrirApartado('${it.desvio}')">Más sobre esto: ${APARTADOS[it.desvio.split('-')[0]].items[+it.desvio.split('-')[1]].titulo}</button></div>` : ''}
           ${it.senal ? `<dl class="ap-aviso"><div class="ap-voz"><dt>Te has desviado si… </dt><dd>${it.senal}</dd></div><div class="ap-voz"><dt>Para volver </dt><dd>${it.volver}</dd></div></dl>` : ''}
-          ${it.pregunta ? `<h3 class="ap-voz font-serif text-xl font-semibold leading-snug text-warmCharcoal mt-8">${it.pregunta}</h3>${htmlCampo(it.id, ['pregunta', 'Tu respuesta', 'Escribe o dicta. Se queda en este dispositivo.'])}` : ''}
+          ${it.pregunta ? `<h3 class="ap-voz font-serif text-xl font-semibold leading-snug text-warmCharcoal mt-8">${it.pregunta}</h3>${htmlCampo(it.id, ['pregunta', 'Tu respuesta', 'Escribe o dicta. Solo lo ves tú.'])}` : ''}
           <p class="text-[12px] text-stone-500 mt-6">${it.origen}</p>
           ${htmlPie(p, sec, n)}
         </div></article>`;
@@ -2846,7 +3132,7 @@
         ${htmlPie(p, sec, n)}</article>`;
     }
 
-    // ---- Lo que escribe la persona (solo en este dispositivo) ----
+    // ---- Lo que escribe la persona (en este dispositivo y, si la enciende, en la copia de su cuenta) ----
     function apuntaNota(el) {
       const k = el.dataset.nota;
       if (el.value.trim()) notas[k] = el.value; else delete notas[k];
@@ -2898,7 +3184,7 @@
     }
 
     // ---- Escuchar: voz grabada (audio/<id>.mp3) con el párrafo marcado; si no carga, la voz del móvil ----
-    const conVoz = (p) => typeof p === 'string' && /^s[124]-\d+$/.test(p); // pantallas con la segunda barra (voz y música)
+    const conVoz = (p) => typeof p === 'string' && /^s[1245]-\d+$/.test(p); // pantallas con la segunda barra (voz y música)
     let leyendo = 0;    // número de la lectura que suena ahora (0 = ninguna)
     let lecturaN = 0;
     let lectura = null; // { id, sigue() } mientras suena o está en pausa
@@ -2929,8 +3215,8 @@
         const r = trozos[i].getBoundingClientRect(), barra = document.getElementById('navbar').offsetHeight;
         if (r.top < barra + 10 || r.bottom > innerHeight - 20) trozos[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
       };
-      const acaba = () => { pararLectura(); marcaLeido(it.id); };
-      const arranca = () => { const mia = leyendo = ++lecturaN; pintaVoz(); return mia; };
+      const acaba = () => { finalMusica = setTimeout(desvaneceMusica, 5000); pararLectura(); marcaLeido(it.id); };
+      const arranca = () => { dejaMusica(); const mia = leyendo = ++lecturaN; pintaVoz(); return mia; };
 
       // Voz del móvil: si se pausa, sigue desde el principio del mismo párrafo
       const dice = (i, mia) => {
@@ -2986,14 +3272,29 @@
     // ---- Música de fondo (audio/musica.mp3, propia). El volumen bajo va en el archivo: el iPhone no deja cambiarlo desde la web ----
     let musica = null, musicaSi = false; // musicaSi: la persona la ha encendido
     function pintaMusica() { document.getElementById('btnMusica').setAttribute('aria-pressed', musicaSi); }
-    function alternaMusica() { musicaSi = !musicaSi; ajustaMusica(); }
+    let finalMusica = 0, bajando = 0; // al terminar un relato: 5 s más y se apaga poco a poco
+    function dejaMusica() { // anula el final: se ha tocado algo o empieza otra lectura
+      clearTimeout(finalMusica); clearInterval(bajando); finalMusica = bajando = 0;
+      if (musica) { musica.volume = 1; musica.loop = true; }
+    }
+    function desvaneceMusica() {
+      if (!musica || musica.paused || leyendo) return dejaMusica();
+      const fin = () => { musicaSi = false; ajustaMusica(); dejaMusica(); };
+      musica.volume = .99;
+      if (musica.volume === 1) { // iPhone: no deja bajar el volumen; se salta al final de la pieza, que ya se apaga sola
+        musica.loop = false; musica.currentTime = Math.max(0, musica.duration - 7); musica.onended = () => { musica.onended = null; fin(); }; return;
+      }
+      const t0 = Date.now(), dura = 6000;
+      bajando = setInterval(() => { const q = 1 - (Date.now() - t0) / dura; if (q <= 0) fin(); else musica.volume = q * q; }, 60);
+    }
+    function alternaMusica() { dejaMusica(); musicaSi = !musicaSi; ajustaMusica(); }
     function apagaMusica() { if (musicaSi) { musicaSi = false; ajustaMusica(); } }
-    const tocaMusica = () => musicaSi && conVoz(pantallaActual) && !(document.hidden && !leyendo);
+    const tocaMusica = () => musicaSi && conVoz(pantallaActual) && !(document.hidden && !leyendo && !finalMusica);
     function ajustaMusica() { // suena solo en los cuentos y relatos; con la pantalla apagada, solo si hay lectura
       if (tocaMusica()) {
         if (!musica) {
           musica = new Audio(`audio/musica.mp3?v=${VERSION}`); musica.loop = true;
-          musica.onpause = () => { if (musica.paused && tocaMusica()) { musicaSi = false; pintaMusica(); } }; // pausada desde fuera
+          musica.onpause = () => { if (musica.paused && !musica.ended && tocaMusica()) { musicaSi = false; pintaMusica(); } }; // pausada desde fuera
         }
         if (musica.paused) musica.play().catch(e => { if (e.name !== 'AbortError' && musicaSi) { musicaSi = false; pintaMusica(); musica = null; notifyToast('La música no carga. Prueba con conexión a internet.', 4000); } });
       } else if (musica && !musica.paused) musica.pause();
@@ -3012,18 +3313,233 @@
     function marcaLeido(id) { if (!notas.hechos[id]) { notas.hechos[id] = true; guardaNotas(); } }
     // Leído también si llega al final de la página
     addEventListener('scroll', () => {
-      if (!esApartado(pantallaActual) || !/^s[124]-/.test(pantallaActual)) return;
+      if (!esApartado(pantallaActual) || !/^s[1245]-/.test(pantallaActual)) return;
       const idea = document.getElementById('apIdea');
       if (idea && idea.getBoundingClientRect().bottom < innerHeight) { const { sec, n } = partes(pantallaActual); marcaLeido(sec.items[n].id); }
     }, { passive: true });
 
     // Portadas de los tres apartados en el Inicio
-    document.getElementById('homeApartados').innerHTML = ['s1', 's2', 's3'].map(s => {
+    document.getElementById('homeApartados').innerHTML = ['s1', 's2', 's3', 's5'].map(s => {
       const a = APARTADOS[s];
       return `<button type="button" class="ap-carta" onclick="abrirApartado('${s}')">${pintaEscena(a.escena)}
         <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${a.titulo}</span>
         <span class="block text-[13px] text-stone-500 mt-1">${a.corto}</span></span></button>`;
     }).join('');
+
+    // =========================================================================
+    // CUENTA AMABLE: Google o correo + PIN (Firebase «equilibra-6aff8», la misma cuenta y el mismo PIN que Amable Life y Flow)
+    // La copia de las notas en la nube está apagada hasta que la persona la enciende. Va a usuarios/{uid}/mind/datos.
+    // =========================================================================
+    const FIREBASE = { apiKey: 'AIzaSyBgutkr0jGcono1GZLz6XiC9TSP83ux8lg', authDomain: 'equilibra-6aff8.firebaseapp.com', projectId: 'equilibra-6aff8',
+      storageBucket: 'equilibra-6aff8.firebasestorage.app', messagingSenderId: '682128349771', appId: '1:682128349771:web:9e27263f55cab679ba8bce' };
+    const SAL_PIN = 'equilibra-';
+    const leeJSON = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const ponJSON = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    let cuenta = leeJSON('amablemind_cuenta_v1');     // { uid, nombre, correo, copia } si la persona ha entrado en Amable Mind
+    let mods = leeJSON('amablemind_mods_v1') || {};   // { clave: fecha del último cambio }
+    let fbUsuario = null, nubeP = null, entrando = false, cuModo = 'inicio', cuError = '', copiaTxt = '';
+    const cuPerfil = (u) => ({ uid: u.uid, nombre: u.displayName || '', correo: u.email || '' });
+
+    function cargaScript(src) { return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('red')); document.head.appendChild(s); }); }
+    function cargaNube() { // Firebase solo se carga al abrir la cuenta o si ya se había entrado
+      return nubeP || (nubeP = (async () => {
+        const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
+        await cargaScript(b + 'firebase-app-compat.js');
+        await Promise.all([cargaScript(b + 'firebase-auth-compat.js'), cargaScript(b + 'firebase-firestore-compat.js')]);
+        firebase.initializeApp(FIREBASE);
+        firebase.auth().languageCode = 'es';
+        await new Promise(ok => firebase.auth().onAuthStateChanged(u => { alCambiarUsuario(u); ok(); }));
+      })().catch(e => { nubeP = null; throw e; }));
+    }
+    function alCambiarUsuario(u) {
+      fbUsuario = u;
+      if (u && (entrando || (cuenta && cuenta.uid === u.uid))) aceptaCuenta(u);
+      else if (cuenta) { cuenta = null; ponJSON('amablemind_cuenta_v1', null); }
+      if (cuModo === 'inicio' || cuenta) pintaCuenta(); // sin borrar lo que se está escribiendo
+    }
+    function aceptaCuenta(u) {
+      entrando = false;
+      const nueva = !cuenta || cuenta.uid !== u.uid;
+      cuenta = { ...cuPerfil(u), copia: nueva ? false : !!cuenta.copia };
+      ponJSON('amablemind_cuenta_v1', cuenta);
+      if (nueva) { cuError = ''; notifyToast('Has entrado en tu cuenta.'); }
+      else if (cuenta.copia) sincroniza();
+      try { window.dispatchEvent(new Event('growpanel-sesion')); } catch (e) {}
+    }
+    window.growPanelSesion = async () => { try { return cuenta && fbUsuario ? await fbUsuario.getIdToken() : null; } catch (e) { return null; } };
+
+    // ---- Copia de las notas ----
+    function plano() { // todo lo que escribe la persona, en claves sueltas: n: nota, h: hecho, d: diálogo del historial
+      const o = {};
+      for (const k in notas) if (k !== 'hechos') o['n:' + k] = notas[k];
+      for (const k in notas.hechos) if (notas.hechos[k]) o['h:' + k] = 1;
+      readHistory().forEach(x => { o['d:' + x.id] = JSON.stringify(x); });
+      return o;
+    }
+    let foto = plano(), copiaTimer = null, copiaVez = 0;
+    function anotaCambios() {
+      const a = plano(), hoy = Date.now();
+      for (const k of new Set([...Object.keys(a), ...Object.keys(foto)])) if (a[k] !== foto[k]) mods[k] = hoy;
+      foto = a; ponJSON('amablemind_mods_v1', mods);
+      if (cuenta && cuenta.copia) { clearTimeout(copiaTimer); copiaTimer = setTimeout(sincroniza, 1500); }
+    }
+    function junta(remoto) { // de cada clave gana lo último que se cambió; lo borrado no vuelve
+      const l = plano(), v = remoto.v || {}, m = remoto.m || {}; let cambia = false;
+      for (const k of new Set([...Object.keys(v), ...Object.keys(m)])) {
+        const lt = mods[k] || 0, rt = m[k] || 0;
+        if (rt > lt || (rt === lt && !(k in l) && k in v)) { if (l[k] !== v[k]) cambia = true; if (k in v) l[k] = v[k]; else delete l[k]; }
+        if (Math.max(lt, rt)) mods[k] = Math.max(lt, rt);
+      }
+      if (!cambia) return;
+      const n = { hechos: {} }, d = [];
+      for (const k in l) { const c = k.slice(2); if (k[0] === 'n') n[c] = l[k]; else if (k[0] === 'h') n.hechos[c] = true; else d.push(JSON.parse(l[k])); }
+      const orden = readHistory().map(x => x.id); d.sort((a, b) => (orden.indexOf(a.id) + 1 || 1e6) - (orden.indexOf(b.id) + 1 || 1e6));
+      notas = n; ponJSON(STORAGE_NOTAS, notas); ponJSON(STORAGE_HISTORY, d); foto = plano(); ponJSON('amablemind_mods_v1', mods);
+      updateHistoryCountBadge();
+      if (esApartado(pantallaActual) && document.activeElement?.tagName !== 'TEXTAREA') rellenaNotas();
+    }
+    const refCopia = () => firebase.firestore().collection('usuarios').doc(cuenta.uid).collection('mind').doc('datos');
+    async function sincroniza() {
+      if (!cuenta || !cuenta.copia) return;
+      copiaVez = Date.now();
+      try {
+        await cargaNube();
+        if (!cuenta || !cuenta.copia || !fbUsuario) return;
+        const doc = await refCopia().get();
+        if (doc.exists) junta(JSON.parse(doc.data().datos || '{}'));
+        const datos = JSON.stringify({ v: plano(), m: mods });
+        if (datos.length > 900000) throw new Error('grande');
+        await refCopia().set({ datos, actualizado: new Date().toISOString() });
+        copiaTxt = 'Copia al día.';
+      } catch (e) { copiaTxt = 'No se ha podido guardar la copia. Se volverá a intentar. Tus notas siguen en este dispositivo.'; }
+      pintaCuenta();
+    }
+    function cambiaCopia(si) {
+      if (!cuenta) return;
+      const de = localStorage.getItem('amablemind_datos_de');
+      if (si && de && de !== cuenta.uid && Object.keys(plano()).length) { cuError = 'Las notas de este dispositivo son de otra cuenta. Entra con esa cuenta para guardarlas.'; return pintaCuenta(); }
+      cuenta.copia = si; cuError = ''; copiaTxt = si ? 'Guardando…' : '';
+      if (si) try { localStorage.setItem('amablemind_datos_de', cuenta.uid); } catch (e) {}
+      ponJSON('amablemind_cuenta_v1', cuenta); pintaCuenta();
+      if (si) sincroniza();
+    }
+    function borraCopia() {
+      showConfirmDialog('¿Borrar la copia?', 'Se borrará lo guardado en tu cuenta. Lo de este dispositivo no se toca.', async () => {
+        cuenta.copia = false; ponJSON('amablemind_cuenta_v1', cuenta);
+        try { await cargaNube(); await refCopia().delete(); copiaTxt = 'Copia borrada.'; } catch (e) { copiaTxt = 'No se ha podido borrar la copia. Prueba otra vez.'; }
+        pintaCuenta();
+      });
+    }
+
+    // ---- Entrar e inscribirse ----
+    function errorCuenta(e) {
+      const c = (e && e.code) || '';
+      if (/popup-closed|cancelled-popup|user-cancelled/.test(c)) return '';
+      return { 'auth/invalid-credential': 'Correo o PIN incorrectos.', 'auth/wrong-password': 'Correo o PIN incorrectos.', 'auth/user-not-found': 'Correo o PIN incorrectos.', 'auth/invalid-login-credentials': 'Correo o PIN incorrectos.',
+        'auth/email-already-in-use': 'Ese correo ya tiene cuenta. Entra con tu PIN o con Google.', 'auth/invalid-email': 'Ese correo no es válido.', 'auth/missing-email': 'Escribe tu correo.',
+        'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos.', 'auth/popup-blocked': 'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes y prueba otra vez.' }[c]
+        || (c === 'auth/network-request-failed' || !c ? 'No hay conexión. Prueba otra vez.' : 'No se ha podido entrar. Prueba otra vez.');
+    }
+    async function cuHaz(tarea) {
+      const b = document.querySelectorAll('#cuVelo button'); b.forEach(x => { x.disabled = true; }); cuError = '';
+      try { await tarea(); } catch (e) { entrando = false; cuError = errorCuenta(e); console.warn('cuenta', e && e.code); }
+      pintaCuenta();
+    }
+    function entraGoogle() {
+      if (!window.firebase || !firebase.apps.length) { cuError = 'Conectando… Prueba en un momento.'; cargaNube().catch(() => {}); return pintaCuenta(); }
+      entrando = true;
+      const g = new firebase.auth.GoogleAuthProvider(); g.setCustomParameters({ prompt: 'select_account' });
+      cuHaz(async () => { const r = await firebase.auth().signInWithPopup(g); fbUsuario = r.user; if (entrando) aceptaCuenta(r.user); });
+    }
+    function cuEnvia() {
+      const v = (id) => (document.getElementById(id)?.value || '').trim(), correo = v('cuCorreo'), pin = v('cuPin'), nombre = v('cuNombre'), clave = document.getElementById('cuClave')?.value || '';
+      cuGuardado = { nombre, correo };
+      const mal = (cuModo === 'crear' && !nombre) ? 'Escribe tu nombre.' : !correo ? 'Escribe tu correo.' : (cuModo === 'nuevoPin' && !clave) ? 'Escribe la contraseña que pusiste desde el correo.' : (cuModo !== 'recuperar' && !/^\d{4}$/.test(pin)) ? 'El PIN son 4 números.' : '';
+      if (mal) { cuError = mal; return pintaCuenta(); }
+      cuHaz(async () => {
+        await cargaNube(); const a = firebase.auth();
+        if (cuModo === 'recuperar') { await a.sendPasswordResetEmail(correo); cuModo = 'nuevoPin'; return; }
+        entrando = true;
+        if (cuModo === 'crear') { const r = await a.createUserWithEmailAndPassword(correo, SAL_PIN + pin); await r.user.updateProfile({ displayName: nombre }); fbUsuario = r.user; aceptaCuenta(r.user); }
+        else { const r = await a.signInWithEmailAndPassword(correo, cuModo === 'nuevoPin' ? clave : SAL_PIN + pin); if (cuModo === 'nuevoPin') await r.user.updatePassword(SAL_PIN + pin); fbUsuario = r.user; if (entrando) aceptaCuenta(r.user); }
+        cuModo = 'inicio';
+      });
+    }
+    function cierraSesion() { cuHaz(async () => { await cargaNube(); await firebase.auth().signOut(); cuModo = 'inicio'; copiaTxt = ''; notifyToast('Sesión cerrada. Tus notas siguen en este dispositivo.'); }); }
+    let cuGuardado = { nombre: '', correo: '' };
+
+    function abrirCuenta() {
+      abrirMenu(false); cuModo = 'inicio'; cuError = '';
+      if (!document.getElementById('cuVelo')) document.body.insertAdjacentHTML('beforeend', '<div class="cu-velo" id="cuVelo" onclick="if (event.target === this) cerrarCuenta()"><div class="cu-hoja" role="dialog" aria-modal="true" aria-label="Tu cuenta" id="cuHoja"></div></div>');
+      pintaCuenta();
+      cargaNube().catch(() => { cuError = 'No hay conexión. Prueba otra vez.'; pintaCuenta(); });
+    }
+    function cerrarCuenta() { document.getElementById('cuVelo')?.remove(); }
+    function cuVe(m) { const c = document.getElementById('cuCorreo'); if (c) cuGuardado.correo = c.value.trim(); cuModo = m; cuError = ''; pintaCuenta(); }
+    const G_LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>';
+    function pintaCuenta() {
+      const b = document.getElementById('cuentaBtn'), ini = cuenta && (cuenta.nombre || cuenta.correo).trim()[0];
+      b.classList.toggle('dentro', !!ini); b.innerHTML = ini ? `<b>${escCuenta(ini.toUpperCase())}</b>` : ICONOS.persona;
+      const h = document.getElementById('cuHoja'); if (!h) return;
+      const google = `<button type="button" class="cu-google" onclick="entraGoogle()">${G_LOGO}<span>Continuar con Google (Gmail)</span></button>`;
+      const campo = (id, txt, tipo, extra = '') => `<label for="${id}">${txt}</label><input id="${id}" type="${tipo}" ${extra} onkeydown="if (event.key === 'Enter') cuEnvia()">`;
+      const correo = campo('cuCorreo', 'Tu correo', 'email', `autocomplete="email" value="${escCuenta(cuGuardado.correo)}"`);
+      const pin = (t, a) => campo('cuPin', t, 'password', `inputmode="numeric" maxlength="4" autocomplete="${a}"`);
+      const ok = (t) => `<button type="button" class="ap-b1 w-full mt-4" onclick="cuEnvia()">${t}</button>`;
+      const enlace = (m, t) => `<button type="button" class="cu-enlace" onclick="cuVe('${m}')">${t}</button>`;
+      const err = `<p class="cu-err" role="alert">${cuError}</p>`;
+      let t;
+      if (cuenta) t = `<h2>Tu cuenta</h2><p class="cu-quien" translate="no"><b>${escCuenta(cuenta.nombre || cuenta.correo)}</b>${cuenta.nombre ? `<span>${escCuenta(cuenta.correo)}</span>` : ''}</p>
+        <label class="cu-copia"><input type="checkbox" ${cuenta.copia ? 'checked' : ''} onchange="cambiaCopia(this.checked)"><span><b>Guardar mis notas en mi cuenta</b><small>Así las tienes también en otros dispositivos. Si no lo marcas, se quedan solo en este.</small></span></label>
+        <p class="cu-estado" aria-live="polite">${copiaTxt}</p>${err}
+        <button type="button" class="ap-b2 w-full" onclick="cierraSesion()">Cerrar sesión</button><p class="cu-nota">Se cierra también en Amable Life y Amable Flow en este navegador.</p>
+        <button type="button" class="cu-enlace" onclick="borraCopia()">Borrar la copia de mi cuenta</button>`;
+      else if (cuModo === 'crear') t = `<h2>Inscribirme</h2><p>Elige un PIN de 4 números. Te servirá también en Amable Life y Amable Flow.</p>${campo('cuNombre', 'Tu nombre', 'text', `autocomplete="name" value="${escCuenta(cuGuardado.nombre)}"`)}${correo}${pin('PIN nuevo (4 números)', 'new-password')}${err}${ok('Crear cuenta')}${enlace('entrar', 'Ya tengo cuenta')}`;
+      else if (cuModo === 'entrar') t = `<h2>Entrar</h2><p>Con el mismo correo y PIN que usas en Amable Life o Amable Flow.</p>${correo}${pin('PIN (4 números)', 'current-password')}${err}${ok('Entrar')}${enlace('recuperar', 'He olvidado el PIN')}${enlace('crear', 'No tengo cuenta: inscribirme')}`;
+      else if (cuModo === 'recuperar') t = `<h2>Recuperar el PIN</h2><p>Te enviamos un correo para poner una contraseña nueva.</p>${correo}${err}${ok('Enviar correo')}${enlace('entrar', 'Volver')}`;
+      else if (cuModo === 'nuevoPin') t = `<h2>Pon tu PIN nuevo</h2><p>Abre el correo (mira también en spam) y escribe allí una contraseña. Después vuelve aquí y elige tu PIN.</p>${correo}${campo('cuClave', 'La contraseña que has puesto', 'password', 'autocomplete="current-password"')}${pin('PIN nuevo (4 números)', 'new-password')}${err}${ok('Guardar PIN y entrar')}${enlace('entrar', 'Volver')}`;
+      else if (fbUsuario) t = `<h2>Tu cuenta</h2><p>Ya has entrado en otra app Amable con esta cuenta:</p><p class="cu-quien" translate="no"><b>${escCuenta(fbUsuario.email || fbUsuario.displayName)}</b></p>${err}<button type="button" class="ap-b1 w-full" onclick="aceptaCuenta(fbUsuario); pintaCuenta()">Usar esta cuenta</button><p class="cu-nota">Para usar otra, cierra antes la sesión en la otra app.</p>`;
+      else t = `<h2>Tu cuenta</h2><p>Inscríbete o entra. La misma cuenta vale para Amable Life y Amable Flow.</p>${google}<button type="button" class="ap-b2 w-full mt-3" onclick="cuVe('crear')">Inscribirme con mi correo</button>${err}${enlace('entrar', 'Ya tengo cuenta: entrar con correo y PIN')}`;
+      h.innerHTML = `<button type="button" class="cu-cerrar" onclick="cerrarCuenta()" aria-label="Cerrar">✕</button>${t}${!cuenta && !fbUsuario && cuModo !== 'inicio' ? enlace('inicio', 'Otras formas de entrar') : ''}`;
+    }
+    function escCuenta(t) { return String(t || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); }
+    pintaCuenta();
+    if (cuenta) setTimeout(() => cargaNube().catch(() => {}), 2500);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - copiaVez > 15000) sincroniza(); });
+
+    // =========================================================================
+    // TEMA (automático, claro u oscuro) y ACTUALIZAR, al final del menú
+    // =========================================================================
+    function ponTema(t) { try { localStorage.setItem('amablemind_tema', t); } catch (e) {} aplicaTema(); pintaTema(); }
+    function pintaTema() { const t = localStorage.getItem('amablemind_tema') || 'auto'; document.querySelectorAll('#menuTema button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === t)); }
+    pintaTema();
+
+    let verAviso = '';
+    function pintaVersion() { document.getElementById('verEstado').textContent = verAviso; }
+    (function () { // ¿Se acaba de actualizar?
+      let antes = null, usada = false;
+      try { antes = localStorage.getItem('amablemind-version'); usada = !!localStorage.getItem(STORAGE_NOTAS) || !!sessionStorage.getItem('amablemind-recarga'); localStorage.setItem('amablemind-version', VERSION); } catch (e) {}
+      if (antes && antes !== VERSION) verAviso = `Se actualizó de la ${antes} a la ${VERSION}.`;
+      else if (!antes && usada) verAviso = `Actualizada a la ${VERSION}.`;
+      if (verAviso) setTimeout(() => notifyToast(verAviso, 5000), 2600); // después de la bienvenida
+      pintaVersion();
+    })();
+    async function actualizarYa() {
+      const b = document.getElementById('btnActualizar'); b.disabled = true; verAviso = 'Buscando…'; pintaVersion();
+      try {
+        const pide = async (u) => { const r = await fetch(u + '?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('red'); return r.text(); };
+        const v = (await pide('./version.txt')).trim();
+        if (v === VERSION) verAviso = `Ya tienes la última versión, la ${VERSION}.`;
+        else if (!(await pide('./index.html')).includes(`const VERSION = '${v}'`)) verAviso = `La ${v} se está publicando. Prueba en un minuto.`;
+        else {
+          verAviso = `Actualizando de la ${VERSION} a la ${v}…`; pintaVersion();
+          try { sessionStorage.setItem('amablemind-recarga', v); } catch (e) {}
+          navigator.serviceWorker?.getRegistration().then(r => r?.update()).catch(() => {});
+          return setTimeout(() => location.reload(), 900);
+        }
+      } catch (e) { verAviso = 'No hay conexión. Prueba otra vez.'; }
+      b.disabled = false; pintaVersion();
+    }
 
     // ---- Instalar en el móvil (como el resto de apps Amable) ----
     let instEvt = null;
@@ -3059,7 +3575,7 @@
     }
     // No recargar en mitad de algo: manos libres en marcha o dictando
     function ocupado() {
-      return hfRunning || !!singleFieldRec || !!lectura || !!(musica && !musica.paused) || respTimers.length > 0 || document.activeElement?.tagName === 'TEXTAREA' || !document.getElementById('handsFreeOverlay').classList.contains('hidden');
+      return hfRunning || !!singleFieldRec || !!document.getElementById('cuVelo') || !!lectura || !!(musica && !musica.paused) || respTimers.length > 0 || document.activeElement?.tagName === 'TEXTAREA' || !document.getElementById('handsFreeOverlay').classList.contains('hidden');
     }
     let ultMira = 0;
     async function miraVersion() {

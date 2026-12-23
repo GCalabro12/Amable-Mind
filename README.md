@@ -10,6 +10,6 @@ App web de la familia **Amable** · by Práctica Integral with Grow Panel.
 
 Abrir: https://gcalabro12.github.io/Amable-Mind/
 
-Los datos (notas, diálogos e historial) se guardan solo en el navegador del usuario (localStorage).
+Los datos (notas, diálogos e historial) se guardan en el navegador del usuario (localStorage). Si entra en su cuenta y lo marca, también en su cuenta (Firestore, solo la lee su dueño).
 
 `audio/`: cuentos, enseñanzas y desvíos grabados con voz sintética en español (un narrador por texto y otras voces en los diálogos). `audio/musica.mp3` es música de fondo propia, compuesta por programa (`musica.py`).
