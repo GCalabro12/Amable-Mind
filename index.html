@@ -179,6 +179,13 @@
     .ap-portada { height: min(78vw, 390px); }
     .ap-hecho { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; font-weight: 600; color: #2E5E5D; }
     .ap-hecho svg { width: 14px; height: 14px; }
+    .ap-grupos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 18px; border-radius: 16px; background: #F1EAD9; }
+    .ap-grupos button { min-height: 44px; border-radius: 12px; font-size: 15px; font-weight: 600; color: #493A23; }
+    .ap-grupos button[aria-pressed="true"] { background: #493A23; color: #fff; }
+    .ap-num { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; }
+    .ap-ensena { margin-top: 18px; padding-bottom: 18px; border-bottom: 1px solid #E2D9C8; font-size: 18px; line-height: 28px; font-weight: 500; color: #224747; }
+    .ap-ensena span, .ap-voz { border-radius: 8px; }
+    .ap-voz { transition: background-color .3s, box-shadow .3s; }
     .ap-texto { margin-top: 18px; }
     .ap-texto p { font-family: 'Lora', serif; font-size: 18px; line-height: 30px; color: #272522; margin-bottom: 14px; border-radius: 8px; transition: background-color .3s, box-shadow .3s; }
     .ap-leyendo { background: #F9E4D6; box-shadow: 0 0 0 6px #F9E4D6; }
@@ -288,7 +295,7 @@
       <button type="button" onclick="abrirMenu(false)" class="p-2 rounded-full hover:bg-stone-200/70 text-stone-600" aria-label="Cerrar">✕</button>
     </div>
     <button type="button" class="mi" onclick="abrirMenu(false); irAlInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
-    <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s1')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Qué es: cuentos</button>
+    <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s1')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Qué es: cuentos y enseñanzas</button>
     <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.500 20h19zM12 10v4.500M12 17.500v.1"/></svg>Qué no es</button>
     <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s3')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 8.500A8.500 8.500 0 1 0 20.500 12"/></svg>Prácticas</button>
     <button type="button" class="mi" onclick="abrirMenu(false); requestNewDialogue()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo diálogo</button>
@@ -297,7 +304,7 @@
     <button type="button" class="mi" id="menuInstalar" onclick="abrirMenu(false); instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>Instalar en el móvil</button>
     <details class="mt-2 px-3 py-2 rounded-xl bg-creamCard border border-stone-200 text-xs text-stone-600 leading-relaxed">
       <summary class="font-semibold text-warmCharcoal cursor-pointer">Cómo funciona</summary>
-      <p class="mt-2">Primero, los cuentos: qué es ir más allá del bien y del mal. Después, tres desvíos en el camino. Y luego, ocho prácticas para llevarlo a tu vida.</p>
+      <p class="mt-2">Primero, qué es ir más allá del bien y del mal: seis cuentos y seis enseñanzas, para leer o escuchar. Después, tres desvíos en el camino. Y luego, ocho prácticas para llevarlo a tu vida.</p>
       <p class="mt-2">Una de ellas es el diálogo de voces. Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…</p>
       <p class="mt-2">Con el método de Hal y Sidra Stone escuchas a cada voz por turnos, con preguntas abiertas y sin elegir ganadora. Al final, desde el centro (el «Ego Consciente»), buscas cómo pueden convivir las dos.</p>
       <p class="mt-2">Todo se guarda solo en este dispositivo.</p>
@@ -2047,7 +2054,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.05'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.06'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2148,7 +2155,7 @@
       s1: {
         nav: 'Qué es', escena: 'valle',
         titulo: 'Qué es ir más allá del bien y del mal',
-        corto: '6 cuentos para verlo antes de entenderlo.',
+        corto: '6 cuentos y 6 enseñanzas, para leer o escuchar.',
         intro: 'Seis cuentos cortos. Léelos o escúchalos, de uno en uno y sin prisa. Cada uno termina con una pregunta para ti.',
         unidad: 'Cuento',
         items: [
@@ -2370,6 +2377,119 @@
         ]
       }
     };
+
+    // Las 6 enseñanzas: los puntos principales del libro, contados como relatos de hoy
+    APARTADOS.s4 = {
+        nav: 'Qué es',
+        titulo: 'Qué es ir más allá del bien y del mal',
+        corto: '6 enseñanzas en forma de relato.',
+        intro: 'Los seis puntos principales de esta filosofía. Cada uno empieza con la idea y sigue con un relato de gente de hoy.',
+        unidad: 'Enseñanza',
+        items: [
+          { id: 'r-etiqueta', titulo: 'Lo bueno y lo malo nacen juntos', gancho: 'La maestra que repartía una estrella.',
+            ensena: 'Cuando llamas «bueno» a algo, lo demás pasa a ser «menos bueno» en ese mismo momento. Los dos nombres los pones tú, y llegan a la vez.',
+            texto: [
+              'Nuria da clase a niños de seis años. Un lunes llevó un tablero nuevo: «El compañero de la semana». Eligió a Leo, porque había recogido las pinturas sin que nadie se lo pidiera. Foto en el tablero, estrella dorada y aplauso.',
+              'El martes, Vega le preguntó qué había hecho mal.',
+              '—Nada, cariño. ¿Por qué?',
+              '—Porque no estoy.',
+              'Nuria miró el tablero. Había querido decir algo bueno de un niño y, sin abrir la boca, les había dicho otra cosa a los veinticuatro restantes. El jueves, dos se pelearon por recoger más pinturas que el otro. Y Leo no soltaba el trapo: ahora le daba miedo perder la estrella.',
+              'El viernes quitó la estrella y dejó el tablero. Pidió a cada niño que contara algo que hubiera visto hacer a otro durante la semana. Salieron cosas que ella se había perdido. A Vega la nombró un niño que casi nunca hablaba: el miércoles se había sentado a su lado en el patio.',
+              'Nuria sigue diciendo «bien hecho». Ahora, cuando lo dice, mira también a los que están alrededor.'
+            ],
+            idea: 'Puedes seguir valorando las cosas. Basta con recordar que toda etiqueta tiene otra cara, y mirar a quién le ha tocado.',
+            pregunta: '¿Qué llamas «bueno» en tu casa o en tu trabajo? ¿Quién se queda al otro lado?',
+            origen: 'Relato propio. La enseñanza viene del capítulo 2 del Tao Te Ching, de Lao Tsu.' },
+
+          { id: 'r-pelea', titulo: 'Pelear con el dolor lo hace más grande', gancho: 'Las tres y diez de la madrugada.',
+            ensena: 'Las malas rachas vienen. Una parte del dolor es de la racha, y otra la ponemos nosotros al pelearnos con ella.',
+            texto: [
+              'Andrés se despertó a las tres y diez. Miró el reloj e hizo la cuenta: si se dormía ya, le quedaban tres horas y cincuenta minutos.',
+              'A las tres y media la volvió a hacer. Empezó a enfadarse con el café de la tarde, con el vecino, consigo mismo. «Mañana voy a estar hecho polvo. Siempre igual». A las cuatro tenía la mandíbula apretada y el corazón como si hubiera subido una escalera.',
+              'Llevaba así desde marzo, cuando murió su padre. De día estaba bien, o eso decía. De noche se peleaba con la almohada.',
+              'Aquella madrugada se cansó de hacer cuentas. Se levantó, puso agua a calentar y se sentó en la cocina, a oscuras.',
+              '—Vale —dijo en voz baja—. Estoy despierto. Y estoy triste.',
+              'Lloró un rato, no mucho. La infusión se enfrió. Oyó pasar el primer autobús.',
+              'Al día siguiente tuvo sueño. Fue un día normal, con sueño.',
+              'Otras noches volvió a despertarse. Ya no miraba el reloj. Iba a la cocina, se sentaba y le contaba a su padre cómo iba todo.'
+            ],
+            idea: 'La tristeza solo pedía una silla en la cocina. Lo que agotaba a Andrés era echarla cada noche. Y hacerle sitio no impide pedir ayuda: muchas veces es lo que permite pedirla.',
+            pregunta: '¿Contra qué estás peleando que, de momento, ya está aquí?',
+            origen: 'Relato propio. La enseñanza viene de la imagen de la montaña y el valle.' },
+
+          { id: 'r-espejo', titulo: 'Lo que te enciende del otro habla de ti', gancho: 'La compañera que se iba a las cinco.',
+            ensena: 'Lo que escondemos de nosotros lo vemos enseguida en los demás. Cuando algo de alguien te enciende más de la cuenta, suele traer un recado para ti.',
+            texto: [
+              'A Marina la sacaba de quicio Rocío. A las cinco en punto cerraba el portátil y decía «hasta mañana», tan tranquila.',
+              '—Qué cara tiene —contaba Marina en la cena—. Los demás allí, hasta las siete.',
+              'Su hermana la dejó hablar tres noches seguidas. La cuarta le preguntó:',
+              '—¿Rocío deja su trabajo sin hacer?',
+              '—No.',
+              '—¿Te lo carga a ti?',
+              '—Tampoco.',
+              '—Entonces, ¿qué es lo que te hace?',
+              'Marina abrió la boca y no encontró nada. Se acordó de su madre, de pie en la cocina a las once de la noche. «En esta casa se descansa cuando está todo hecho», decía. Nunca estaba todo hecho.',
+              'El jueves, a las cinco, Marina cerró el portátil. Le temblaban un poco las manos. En el ascensor se encontró con Rocío.',
+              '—¿Tú, a esta hora?',
+              '—Estoy probando —dijo Marina.'
+            ],
+            idea: 'A veces el otro hace daño de verdad, y entonces toca hablarlo o pararlo. Cuando el enfado es mucho más grande que el motivo, prueba a mirar qué te estás prohibiendo tú.',
+            pregunta: '¿Quién te saca de quicio? ¿Qué se permite esa persona que tú no te permites?',
+            origen: 'Relato propio. La enseñanza viene de la idea de la proyección de la sombra, de Carl Gustav Jung.' },
+
+          { id: 'r-razon', titulo: 'El bien a la fuerza también hace daño', gancho: 'La lista de la nevera.',
+            ensena: 'Quien está muy seguro de tener el bien de su lado puede dejar de ver a quién aplasta. Ha pasado en guerras enteras, y pasa en las cocinas.',
+            texto: [
+              'Tomás decidió que en su casa se iba a vivir bien. Hizo una lista y la pegó en la nevera: sin azúcar, sin pantallas, sin gritos. Tenía razón en casi todo, y eso lo ponía más difícil.',
+              'Al segundo mes ya revisaba la basura. Una tarde encontró el envoltorio de un bollo y reunió a la familia en el salón para hablar de la confianza. Habló cuarenta minutos, sin levantar la voz.',
+              'Su hija Irene, de nueve años, empezó a comer galletas en el cuarto de baño, con el grifo abierto.',
+              'Se lo contó a Tomás su madre, un domingo, mientras fregaban.',
+              '—Tu padre era igual con los zapatos —añadió—. Todos en fila. ¿Te acuerdas de cómo andabas tú por el pasillo?',
+              'Tomás se acordaba. De puntillas.',
+              'Esa noche quitó la lista. Al día siguiente compró un paquete de galletas y lo dejó en la mesa, a la vista. Irene miró el paquete, miró a su padre y cogió dos.',
+              '—¿Quieres una?',
+              'Siguen cenando verdura casi todos los días.'
+            ],
+            idea: 'Tu idea puede ser buena. Fíjate en la gente a la que quieres ayudar: si empieza a esconderse de ti, algo se ha torcido.',
+            pregunta: '¿En qué tienes tanta razón que ya no escuchas?',
+            origen: 'Relato propio. La enseñanza viene de lo que cuenta la historia sobre la búsqueda del bien puro.' },
+
+          { id: 'r-entero', titulo: 'Una persona es más que su peor día', gancho: 'Dos hermanos y un taller de bicicletas.',
+            ensena: 'Puedes frenar el daño y, a la vez, seguir viendo a la persona entera. Son dos cosas distintas, y caben juntas.',
+            texto: [
+              'Pilar y su hermano Julián tenían un taller de bicicletas. Un invierno, Pilar descubrió que faltaban seis mil euros. Los había cogido Julián, para pagar deudas de juego.',
+              'Pilar cambió la cerradura, lo sacó de las cuentas y puso por escrito lo que debía. Después pasó dos años contando la historia. En cada versión, Julián era un poco peor. Al final ya no tenía un hermano: tenía un ladrón.',
+              'Un día, buscando una factura, encontró una foto. Era la tarde en que ella aprendió a montar. Detrás de la bicicleta corría Julián, con doce años y la mano en el sillín. También era él.',
+              'Lo llamó. Quedaron en un bar, sin abrazos.',
+              '—Voy a un grupo —dijo Julián—. Llevo once meses sin jugar. No te pido las llaves.',
+              '—No te las iba a dar.',
+              'Se rieron los dos, un poco.',
+              'Él le devuelve ciento cincuenta euros el día uno de cada mes. Ella sigue llevando las cuentas sola. Algunos sábados, Julián pasa por el taller y arregla frenos.'
+            ],
+            idea: 'Pilar no olvidó el dinero ni devolvió las llaves. Dejó de necesitar un monstruo. Ver a alguien entero no te obliga a volver con él: si te hace daño, puedes verlo desde lejos.',
+            pregunta: '¿A quién has reducido a una sola cosa? ¿Qué más hay?',
+            origen: 'Relato propio. La enseñanza viene de las historias de reconciliación, como la de Sudáfrica después del apartheid.' },
+
+          { id: 'r-solo', titulo: 'La bondad sale cuando dejas de vigilarte', gancho: 'Un voluntario, una anciana y muchos calcetines.',
+            ensena: 'Esforzarse por parecer bueno cansa y pone distancia. Cuando dejas de vigilarte, queda sitio para la otra persona, y ayudar sale casi solo.',
+            texto: [
+              'Samuel quería ser un buen voluntario. Los miércoles iba a una residencia a acompañar a Amparo, de ochenta y ocho años. Llevaba preparados los temas de conversación, la voz alegre y unas cuantas frases de ánimo.',
+              'Amparo le contestaba con educación y miraba por la ventana. Él salía agotado. En el autobús repasaba qué había hecho mal.',
+              'Un miércoles llegó sin nada. Había discutido con su pareja y no tenía fuerzas.',
+              '—Hoy no traigo tema —dijo.',
+              '—Menos mal —dijo Amparo.',
+              'Se quedaron callados. En la mesa había un cesto de la lavandería, lleno de calcetines sueltos, y se pusieron a emparejarlos. Amparo habló de su marido, que nunca encontraba los suyos. Samuel contó lo de la discusión. Ella no le dio ningún consejo: le pasó un calcetín.',
+              'Cuando miró la hora, se le había ido el autobús.',
+              'Volvió a casa andando, y esa noche no repasó nada.'
+            ],
+            idea: 'Los otros miércoles, Samuel iba a ser bueno. Aquel día fue a estar con Amparo.',
+            pregunta: '¿Dónde te esfuerzas por parecer bueno? ¿Qué pasaría si un día fueras sin nada preparado?',
+            origen: 'Relato propio. La enseñanza viene del capítulo 38 del Tao Te Ching, de Lao Tsu.' }
+        ]
+    };
+
+    // Voz grabada: segundo en que empieza cada trozo (.ap-voz) de audio/<id>.mp3. Lo genera graba.py
+    const AUDIOS = {"pintor":[0.25,3.25,18.39,22.08,23.11,27.35,48.86,56.27,59.22,70.31],"valle":[0.25,3.12,19.0,29.86,44.31,48.41,53.8,63.06,70.44],"caballo":[0.25,4.17,9.96,12.8,15.3,20.57,21.97,23.32,28.11,29.53,30.88,40.36,43.46,46.28,48.08,56.75],"sombra":[0.25,3.12,11.89,16.53,31.1,49.96,62.16,70.12],"sotano":[0.25,2.78,13.8,29.45,35.74,49.1,56.68,61.76,71.69,82.59],"rio":[0.25,2.56,5.82,13.87,28.71,36.43,41.95,48.07,58.36,68.99],"r-etiqueta":[0.25,3.37,13.09,29.53,33.11,36.29,37.93,57.57,76.07,83.94,92.92],"r-pelea":[0.25,3.57,12.01,21.47,40.59,50.49,59.2,65.89,73.68,79.12,89.67,102.91],"r-espejo":[0.25,3.37,13.28,21.52,27.85,33.58,36.0,36.85,38.22,39.3,41.97,56.89,66.9,68.61,71.8,82.9],"r-razon":[0.25,3.37,12.82,26.86,40.12,46.71,51.03,59.63,63.48,75.32,76.72,80.49,89.41],"r-entero":[0.25,3.45,12.5,25.02,41.74,56.52,61.05,68.6,70.52,73.11,85.45,98.58],"r-solo":[0.25,3.73,14.33,29.26,39.04,45.31,47.56,50.07,70.71,74.25,78.66,85.47],"aplaudir":[0.25,2.97,21.09,30.21,34.93,48.19,54.37],"todovale":[0.25,2.46,16.7,19.76,32.27,42.73,49.35],"huida":[0.25,2.59,11.33,15.34,22.3,33.41,39.04,51.25,56.74]};
 
     // =========================================================================
     // IMÁGENES TIPO CINEMAGRAPH: todo quieto menos una cosa (llama, niebla, agua…)
@@ -2607,7 +2727,7 @@
       hecho: linea('<path d="M5 12.500l4.500 4.500L19 7.500"/>')
     };
 
-    const esApartado = (p) => typeof p === 'string' && /^s[123](-\d+)?$/.test(p);
+    const esApartado = (p) => typeof p === 'string' && /^s[1234](-\d+)?$/.test(p);
     const partes = (p) => { const [s, n] = p.split('-'); return { s, sec: APARTADOS[s], n: n === undefined ? null : +n }; };
 
     function tituloApartado(p) {
@@ -2631,7 +2751,8 @@
           <button type="button" onclick="manosLibresDesdeInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg><span>Manos libres</span></button>
           <button type="button" onclick="toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>Historial <span id="historyBadge" class="hidden bg-egoNeutral-100 text-egoNeutral-700 px-1.5 rounded-full text-[11px]"></span></span></button>
         </div>`;
-    const conNumero = (s, i, it) => (s === 's1' ? (i + 1) + '. ' : '') + it.titulo; // los cuentos van numerados
+    const conNumero = (s, i, it) => (s === 's1' || s === 's4' ? (i + 1) + '. ' : '') + it.titulo; // cuentos y enseñanzas van numerados
+    const GRUPOS = (p) => `<div class="ap-grupos" role="group" aria-label="Cuentos o enseñanzas">${[['s1', '6 cuentos'], ['s4', '6 enseñanzas']].map(([s, t]) => `<button type="button" aria-pressed="${p === s}" onclick="abrirApartado('${s}', true)">${t}</button>`).join('')}</div>`;
     const marcaHecho = (id, txt) => notas.hechos[id] ? `<span class="ap-hecho">${ICONOS.hecho}${txt}</span>` : '';
 
     function htmlLista(p, sec) {
@@ -2640,14 +2761,20 @@
             <span class="home-ico bg-tealVoice-100 text-tealVoice-700">${ICONOS[it.icono]}</span>
             <span class="min-w-0 flex-1"><span class="block font-serif text-base font-semibold text-warmCharcoal">${it.titulo}</span>
             <span class="block text-[13px] text-stone-500 mt-0.5">${it.cuando} · ${it.tiempo}</span>${marcaHecho(it.id, 'Hecha')}</span></button>`
+        : p === 's4'
+        ? (it, i) => `<button type="button" class="home-op" onclick="abrirApartado('${p}-${i}')">
+            <span class="home-ico ap-num bg-tealVoice-100 text-tealVoice-700">${i + 1}</span>
+            <span class="min-w-0 flex-1"><span class="block font-serif text-base font-semibold leading-snug text-warmCharcoal">${it.titulo}</span>
+            <span class="block text-[13px] text-stone-500 mt-0.5">${it.gancho}</span>${marcaHecho(it.id, 'Leído')}</span></button>`
         : (it, i) => `<button type="button" class="ap-carta" onclick="abrirApartado('${p}-${i}')">${pintaEscena(it.escena, it.video)}
             <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${conNumero(p, i, it)}</span>
             <span class="block text-[13px] text-stone-500 mt-1">${it.gancho}</span>${marcaHecho(it.id, 'Leído')}</span></button>`;
       return `<div class="fade-view px-5 pt-5 pb-10">
         <h2 class="font-serif text-2xl font-semibold leading-tight text-warmCharcoal">${sec.titulo}</h2>
-        <p class="text-[15px] text-stone-600 mt-2 leading-relaxed">${sec.intro}</p>
+        ${p === 's1' || p === 's4' ? GRUPOS(p) : ''}
+        <p class="text-[15px] text-stone-600 ${p === 's1' || p === 's4' ? 'mt-4' : 'mt-2'} leading-relaxed">${sec.intro}</p>
         ${p === 's3' ? MINI_DIALOGO : ''}
-        <div class="${p === 's3' ? 'space-y-3' : 'space-y-5'} mt-5">${sec.items.map(tarjeta).join('')}</div>
+        <div class="${p === 's3' || p === 's4' ? 'space-y-3' : 'space-y-5'} mt-5">${sec.items.map(tarjeta).join('')}</div>
         ${p === 's3' ? '<p class="text-[13px] text-stone-500 mt-6 leading-relaxed">Estas prácticas no sustituyen a un profesional. Si algo te desborda, para y pide ayuda.</p>' : ''}
       </div>`;
     }
@@ -2663,6 +2790,7 @@
       const s = p.split('-')[0], sig = sec.items[n + 1];
       return `<div class="ap-pie">${n > 0 ? `<button type="button" class="ap-b2" onclick="abrirApartado('${s}-${n - 1}', true)">Anterior</button>` : ''}
         ${sig ? `<button type="button" class="ap-b1" onclick="abrirApartado('${s}-${n + 1}', true)">Siguiente: ${conNumero(s, n + 1, sig)}</button>`
+              : s === 's1' ? `<button type="button" class="ap-b1" onclick="abrirApartado('s4', true)">Seguir con las 6 enseñanzas</button>`
               : `<button type="button" class="ap-b1" onclick="volverAtras()">Volver a la lista</button>`}</div>`;
     }
 
@@ -2671,14 +2799,15 @@
       const s = p.split('-')[0];
       if (s === 's3') return htmlPractica(p, sec, n, it);
       return `<article class="fade-view pb-10">
-        <div class="ap-portada">${pintaEscena(it.escena, it.video)}</div>
+        ${it.escena ? `<div class="ap-portada">${pintaEscena(it.escena, it.video)}</div>` : ''}
         <div class="px-5 pt-5">
-          <h2 class="font-serif text-[26px] font-semibold leading-tight text-warmCharcoal">${conNumero(s, n, it)}</h2>
+          <h2 class="ap-voz font-serif text-[26px] font-semibold leading-tight text-warmCharcoal" data-voz="${it.titulo}">${conNumero(s, n, it)}</h2>
           <button type="button" class="ap-b2 mt-3" id="btnLeer" onclick="leerCuento('${p}')">${ICONOS.altavoz}<span>Escuchar</span></button>
-          <div class="ap-texto" id="apTexto">${it.texto.map(t => `<p>${t}</p>`).join('')}</div>
-          <div class="ap-idea" id="apIdea"><p>${it.idea}</p></div>
-          ${it.senal ? `<dl class="ap-aviso"><dt>Te has desviado si…</dt><dd>${it.senal}</dd><dt>Para volver</dt><dd>${it.volver}</dd></dl>` : ''}
-          ${it.pregunta ? `<h3 class="font-serif text-xl font-semibold leading-snug text-warmCharcoal mt-8">${it.pregunta}</h3>${htmlCampo(it.id, ['pregunta', 'Tu respuesta', 'Escribe o dicta. Se queda en este dispositivo.'])}` : ''}
+          ${it.ensena ? `<div class="ap-ensena"><p class="ap-voz">${it.ensena}</p></div>` : ''}
+          <div class="ap-texto" id="apTexto">${it.texto.map(t => `<p class="ap-voz">${t}</p>`).join('')}</div>
+          <div class="ap-idea" id="apIdea"><p class="ap-voz">${it.idea}</p></div>
+          ${it.senal ? `<dl class="ap-aviso"><div class="ap-voz"><dt>Te has desviado si… </dt><dd>${it.senal}</dd></div><div class="ap-voz"><dt>Para volver </dt><dd>${it.volver}</dd></div></dl>` : ''}
+          ${it.pregunta ? `<h3 class="ap-voz font-serif text-xl font-semibold leading-snug text-warmCharcoal mt-8">${it.pregunta}</h3>${htmlCampo(it.id, ['pregunta', 'Tu respuesta', 'Escribe o dicta. Se queda en este dispositivo.'])}` : ''}
           <p class="text-[12px] text-stone-500 mt-6">${it.origen}</p>
           ${htmlPie(p, sec, n)}
         </div></article>`;
@@ -2751,30 +2880,35 @@
       respTimers.push(setTimeout(() => { playTibetanBowl(); pararRespirar(); t.textContent = 'Otra vez'; }, 30000));
     }
 
-    // ---- Escuchar el cuento, párrafo a párrafo ----
+    // ---- Escuchar: voz grabada (audio/<id>.mp3) con el párrafo marcado; si no carga, la voz del móvil ----
     let leyendo = 0; // número de la lectura en marcha (0 = ninguna)
     let lecturaN = 0;
+    let vozAudio = null; // <audio> con la voz grabada
     function pararLectura() {
       if (!leyendo) return;
       leyendo = 0;
+      if (vozAudio) vozAudio.pause();
       try { window.speechSynthesis.cancel(); } catch (e) {}
       document.querySelectorAll('.ap-leyendo').forEach(x => x.classList.remove('ap-leyendo'));
       const b = document.getElementById('btnLeer'); if (b) b.innerHTML = ICONOS.altavoz + '<span>Escuchar</span>';
     }
     function leerCuento(p) {
       if (leyendo) return pararLectura();
-      if (!('speechSynthesis' in window)) { notifyToast('Este navegador no puede leer en voz alta.'); return; }
       const { sec, n } = partes(p), it = sec.items[n];
       const mia = leyendo = ++lecturaN;
       document.getElementById('btnLeer').innerHTML = ICONOS.parar + '<span>Parar</span>';
-      const trozos = [...document.querySelectorAll('#apTexto p, #apIdea p')];
-      const sigue = (i) => {
-        if (leyendo !== mia) return;
+      const trozos = [...document.querySelectorAll('#apartadoArea .ap-voz')];
+      const marca = (i) => {
         trozos.forEach((x, k) => x.classList.toggle('ap-leyendo', k === i));
-        if (i >= trozos.length) { pararLectura(); marcaLeido(it.id); return; }
         const r = trozos[i].getBoundingClientRect();
         if (r.top < 70 || r.bottom > innerHeight - 20) trozos[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
-        const u = new SpeechSynthesisUtterance(trozos[i].textContent.replace(/—/g, ' ').trim());
+      };
+      const acaba = () => { pararLectura(); marcaLeido(it.id); };
+      const sigue = (i) => {
+        if (leyendo !== mia) return;
+        if (i >= trozos.length) return acaba();
+        marca(i);
+        const u = new SpeechSynthesisUtterance((trozos[i].dataset.voz || trozos[i].textContent).replace(/—/g, ' ').trim());
         const voz = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
         u.lang = 'es-ES'; u.rate = 0.94; if (voz) u.voice = voz;
         const falla = () => { if (leyendo === mia) { pararLectura(); notifyToast('La voz no suena en este navegador. Prueba otra vez o en otro.', 4000); } };
@@ -2784,13 +2918,33 @@
         u.onerror = falla;
         speechSynthesis.speak(u);
       };
-      try { speechSynthesis.cancel(); } catch (e) {}
-      sigue(0);
+      const vozDelMovil = () => {
+        if (leyendo !== mia) return;
+        if (!('speechSynthesis' in window)) { pararLectura(); notifyToast('Ahora no se puede escuchar. Prueba con conexión a internet.', 4000); return; }
+        try { speechSynthesis.cancel(); } catch (e) {}
+        sigue(0);
+      };
+      const inicios = AUDIOS[it.id];
+      if (!inicios) return vozDelMovil();
+      if (!vozAudio) vozAudio = new Audio();
+      const a = vozAudio; let va = -1, fallo = false;
+      const falla = () => { if (!fallo && leyendo === mia) { fallo = true; if (va < 1) vozDelMovil(); else { pararLectura(); notifyToast('Se ha cortado la conexión. Vuelve a tocar Escuchar.', 4000); } } };
+      a.ontimeupdate = () => {
+        if (leyendo !== mia) return;
+        let i = 0; while (i + 1 < inicios.length && a.currentTime >= inicios[i + 1] - .15) i++;
+        if (i !== va) { va = i; marca(i); }
+      };
+      a.onended = () => { if (leyendo === mia) acaba(); };
+      a.onpause = () => { if (leyendo === mia && !a.ended) pararLectura(); }; // pausado desde el móvil o por una llamada
+      a.onerror = falla;
+      a.src = `audio/${it.id}.mp3?v=${VERSION}`;
+      a.play().catch(e => { if (e.name !== 'AbortError') falla(); });
+      if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: it.titulo, artist: 'Amable Mind', artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
     }
     function marcaLeido(id) { if (!notas.hechos[id]) { notas.hechos[id] = true; guardaNotas(); } }
     // Leído también si llega al final de la página
     addEventListener('scroll', () => {
-      if (!esApartado(pantallaActual) || !/^s[12]-/.test(pantallaActual)) return;
+      if (!esApartado(pantallaActual) || !/^s[124]-/.test(pantallaActual)) return;
       const idea = document.getElementById('apIdea');
       if (idea && idea.getBoundingClientRect().bottom < innerHeight) { const { sec, n } = partes(pantallaActual); marcaLeido(sec.items[n].id); }
     }, { passive: true });

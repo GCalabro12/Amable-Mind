@@ -11,3 +11,5 @@ App web de la familia **Amable** · by Práctica Integral with Grow Panel.
 Abrir: https://gcalabro12.github.io/Amable-Mind/
 
 Los datos (notas, diálogos e historial) se guardan solo en el navegador del usuario (localStorage).
+
+`audio/`: cuentos, enseñanzas y desvíos grabados con voz sintética en español.
