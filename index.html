@@ -182,6 +182,17 @@
     .ap-grupos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 18px; border-radius: 16px; background: #F1EAD9; }
     .ap-grupos button { min-height: 44px; border-radius: 12px; font-size: 15px; font-weight: 600; color: #493A23; }
     .ap-grupos button[aria-pressed="true"] { background: #493A23; color: #fff; }
+    /* Segunda barra: voz y música */
+    .nav-title.largo { font-size: clamp(16px, 4.700vw, 19px); line-height: 22px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .barra-voz { max-width: 32rem; margin: 0 auto; display: flex; gap: 10px; padding: 0 14px 8px; box-sizing: border-box; }
+    .barra-voz.hidden { display: none; }
+    .barra-voz button { flex: 1; min-height: 44px; border-radius: 12px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .barra-voz svg { width: 20px; height: 20px; flex: none; }
+    #btnLeer { background: #3B7574; color: #fff; }
+    #btnMusica { background: #FCFBF8; color: #493A23; border: 1px solid #D6CFC2; }
+    #btnMusica[aria-pressed="true"] { background: #DCECEB; border-color: #3B7574; color: #224747; }
+    body.has-nav.has-voz { padding-top: 112px; }
+    body.has-voz #toastBanner { top: 122px; } /* que el aviso no tape los botones */
     .ap-num { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; }
     .ap-ensena { margin-top: 18px; padding-bottom: 18px; border-bottom: 1px solid #E2D9C8; font-size: 18px; line-height: 28px; font-weight: 500; color: #224747; }
     .ap-ensena span, .ap-voz { border-radius: 8px; }
@@ -284,6 +295,10 @@
       <button class="nav-back" id="navBack" type="button" onclick="volverAtras()" aria-label="Volver a la página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <img class="nav-logo" src="icon-192.png" alt="Amable Mind">
       <span class="nav-title" id="navTitle"></span>
+    </div>
+    <div class="barra-voz hidden" id="barraVoz">
+      <button type="button" id="btnLeer" onclick="leerCuento(pantallaActual)"></button>
+      <button type="button" id="btnMusica" onclick="alternaMusica()" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span>Música</span></button>
     </div>
   </div>
 
@@ -1326,6 +1341,7 @@
       }
 
       stopSingleFieldMic();
+      pausarLectura(); apagaMusica(); // que el micrófono no oiga la voz ni la música
 
       try {
         singleFieldRec = new SpeechRecClass();
@@ -2054,7 +2070,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.07'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.08'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2079,6 +2095,7 @@
       if (!esInicio) document.getElementById('navTitle').textContent = esAp ? tituloApartado(p) : (NOMBRE_PANTALLA[p] || 'Amable Mind');
       if (!desdeHistorial && pantallaActual !== null && pantallaActual !== p) history[sustituye ? 'replaceState' : 'pushState']({ p }, '');
       pantallaActual = p;
+      pintaBarraVoz(p);
     }
 
     function irAlInicio(primeraVez) {
@@ -2163,10 +2180,10 @@
             texto: [
               'Un pintor recibió un encargo: el cuadro más luminoso del mundo. Quitó de la paleta el negro, los grises y todos los tonos oscuros. Pintó una habitación blanca, una mesa blanca y, encima, una vela encendida.',
               'Cuando terminó, llamó a su nieta para enseñárselo.',
-              '—¿Qué ves?',
-              '—Nada, abuelo. Está todo blanco.',
-              'El pintor se enfadó. Había una vela, una mesa, una ventana. ¿Cómo que nada? Esperó a la noche y encendió una vela de verdad para comparar. La llama dibujó el borde de la mesa, la curva de la jarra, la cara de la niña. Y todo lo que dibujaba, lo dibujaba con sombras.',
-              'Cogió el pincel más fino y puso un solo trazo oscuro detrás de la vela pintada. La vela se encendió.',
+              '—¿Qué ves? —le preguntó.',
+              '—Nada, abuelo —dijo la niña—. Está todo blanco.',
+              'El pintor se enfadó. ¿Cómo que nada? Él había pintado una habitación, una mesa y una vela. Esperó a la noche y encendió una vela de verdad para comparar. La llama dibujó el borde de la mesa, la curva de la jarra, la cara de la niña. Y todo lo que dibujaba, lo dibujaba con sombras.',
+              'Entonces el pintor cogió el pincel más fino y puso un solo trazo oscuro detrás de la vela pintada. Y la vela del cuadro pareció encenderse.',
               '—Ahora sí —dijo la niña.'
             ],
             idea: 'Con lo bueno y lo malo pasa igual que con la luz y la sombra: en cuanto decides qué es «lo bueno», acabas de crear también lo contrario. Los dos llegan juntos.',
@@ -2178,7 +2195,7 @@
               'En un pueblo de montaña todos querían vivir arriba. Arriba daba el sol, se veía lejos y el aire era limpio. Abajo había humedad, y por la tarde se echaba la niebla. Así que una primavera decidieron quitar el valle.',
               'Trabajaron durante años. Picaban piedra en lo alto y la echaban abajo, carro a carro. El fondo iba subiendo y los picos iban bajando.',
               'El día que acabaron hubo fiesta. Alguien quiso subir al punto más alto para el brindis y no lo encontró: todo era llano. Tampoco encontraron el río, que antes corría por el fondo, ni los huertos que regaba.',
-              'Una anciana que nunca había cogido el pico se sentó en el suelo.',
+              'Una anciana que no había querido participar en la obra se sentó en el suelo.',
               '—Queríais una montaña sin valle —dijo—. Eso se llama llanura.',
               'Cuentan que en ese pueblo, cuando alguien tiene un mal día, ya nadie le dice «anímate». Le preguntan: «¿Qué crece ahí abajo?».'
             ],
@@ -2211,8 +2228,8 @@
               'A un hombre le molestaban dos cosas: su sombra y el ruido de sus pasos. Decidió dejarlas atrás y echó a andar deprisa.',
               'La sombra fue tras él. Los pasos sonaban más.',
               '«Voy demasiado lento», pensó. Y corrió. Cruzó el mercado, el puente y los arrozales. Cuanto más corría, más fuerte golpeaban sus pies, y la sombra no se separaba ni un palmo.',
-              'Zhuangzi, que contó esta historia hace más de dos mil años, la termina mal: el hombre corrió hasta caer muerto. Y añade que le habría bastado con sentarse debajo de un árbol. Allí su sombra se habría perdido en otra más grande. Y quieto, no habría oído sus pasos.',
-              'Nosotros preferimos imaginar que llega al árbol. Se sienta. Respira. Mira al suelo, buscando a su enemiga, y encuentra hierba.'
+              'Esta historia la contó Zhuangzi, un sabio chino, hace más de dos mil años. En su versión, el final es triste: el hombre corre hasta caer muerto. Y Zhuangzi añade que le habría bastado con sentarse debajo de un árbol. Allí su sombra se habría perdido en otra más grande. Y quieto, no habría oído sus pasos.',
+              'Nosotros preferimos imaginar que llega al árbol. Se sienta. Respira. Mira al suelo, buscando su sombra, y solo encuentra hierba.'
             ],
             idea: 'Lo que no te gusta de ti corre tan rápido como tú. Cuando te paras y lo miras, deja de perseguirte.',
             pregunta: '¿De qué llevas tiempo corriendo?',
@@ -2221,9 +2238,9 @@
           { id: 'sotano', escena: 'sotano', titulo: 'La inquilina del sótano', gancho: 'Alguien llevaba años dando golpes abajo.',
             texto: [
               'Clara tenía la casa más ordenada de la calle. Era amable con todos y nunca levantaba la voz. En el sótano, bajo llave, vivía su rabia.',
-              'Al principio se oían golpecitos. Clara subía la radio. Luego los golpes llegaron de noche, y puso una cerradura nueva. Un día, por una taza mal fregada, le gritó a su hijo con una voz que no conocía.',
-              '«Se ha escapado», pensó, asustada. Y compró un candado más grande.',
-              'Aquella noche no pudo dormir. Cogió una lámpara, bajó y abrió la puerta. Esperaba un monstruo. Había una niña sentada en un escalón, con los puños apretados.',
+              'Al principio se oían golpecitos. Clara subía la radio. Luego los golpes llegaron de noche, y puso una cerradura nueva. Un día, por una taza mal fregada, le gritó a su hijo con una voz que ni ella misma conocía.',
+              '«Mi rabia se ha escapado», pensó Clara, asustada. Y compró un candado más grande.',
+              'Aquella noche no pudo dormir. Cogió una lámpara, bajó y abrió la puerta. Esperaba encontrar un monstruo. Encontró a una niña sentada en un escalón, con los puños apretados. Aquella niña era su rabia.',
               '—Llevo años avisándote —dijo la niña—. Dices que sí a todo. Estás agotada.',
               'Clara se sentó a su lado. Hablaron hasta que se hizo de día.',
               'La niña vive ahora en el piso de arriba. A veces da un golpe en la mesa. Clara la escucha, y algunas tardes dice que no.'
@@ -2237,8 +2254,8 @@
               'Una roca presumía de no haberse movido nunca.',
               '—Yo sé lo que está bien —le decía al río—: firme y recta, como yo. Tú te tuerces con cualquier cosa.',
               'El río no contestaba. La rodeaba por la izquierda y, en primavera, cuando bajaba crecido, también por la derecha. Más abajo llenaba cántaros, movía un molino y regaba por igual los rosales y los cardos.',
-              'Un verano de sequía el río se quedó en un hilo. La roca, con el sol encima, echó de menos el fresco.',
-              '—¿No estás enfadado conmigo? —le preguntó—. Llevo siglos en medio.',
+              'Un verano de sequía el río se quedó en un hilo. La roca, con el sol encima, echó de menos el frescor del agua.',
+              '—¿No estás enfadado conmigo? —le preguntó al río—. Llevo siglos en medio de tu camino.',
               '—Gracias a ti hay aquí una poza —dijo el río—. Los niños vienen a bañarse.',
               'La roca miró hacia abajo. Era verdad: había una poza. Y ella, de tanto roce, tenía los bordes redondos.'
             ],
@@ -2270,7 +2287,7 @@
             texto: [
               'Un aprendiz de botica oyó decir a su maestra que ninguna planta es buena ni mala. Le pareció una idea muy cómoda. Esa misma tarde dejó de pesar las hierbas: si ninguna era mala, daba igual la cantidad.',
               'La maestra le quitó el frasco de las manos.',
-              '—La dedalera ayuda a un corazón cansado. Con un poco más, lo para. Por eso no digo que sea buena ni mala. Y por eso la peso dos veces.'
+              '—Esta planta se llama dedalera —le explicó—. En su dosis justa, ayuda a un corazón cansado. Con un poco más, lo para. Por eso no digo que sea buena ni mala. Y por eso la peso dos veces.'
             ],
             idea: 'Que algo dependa del momento y de la dosis pide más atención. Ayudar y hacer daño siguen siendo cosas distintas, y las consecuencias llegan igual.',
             senal: 'usas «lo bueno y lo malo son solo ideas» para no mirar lo que ha causado algo que hiciste.',
@@ -2281,9 +2298,9 @@
             texto: [
               'Un hombre aprendió a subir en globo. Desde arriba los problemas se veían pequeños, y le gustó tanto que cada vez bajaba menos.',
               '—¡Desde aquí todo es uno! —gritaba, muy contento.',
-              'Abajo, su tejado tenía una gotera. Su hermana lo llamaba y él saludaba con la mano.',
+              'Abajo, en el tejado de su casa, había una gotera. Su hermana lo llamaba para que bajara a arreglarla, y él la saludaba con la mano.',
               'Una noche de tormenta tuvo que bajar. Encontró el comedor con dos dedos de agua y a su hermana con un cubo. Ella no le dijo nada: le dio otro cubo.',
-              'Siguió volando los domingos. Los lunes arreglaba el tejado.'
+              'Desde entonces, el hombre sigue volando los domingos. Pero los lunes arregla el tejado.'
             ],
             idea: 'Meditar, leer o hablar de la unidad ayuda mientras te devuelva a tu vida. Si te sirve para no sentir la pena, no pedir perdón o no ir al médico, es una huida con buenas palabras.',
             senal: 'hablas mucho de paz y llevas semanas esquivando una conversación.',
@@ -2389,13 +2406,14 @@
           { id: 'r-etiqueta', titulo: 'Lo bueno y lo malo nacen juntos', gancho: 'La maestra que repartía una estrella.',
             ensena: 'Cuando llamas «bueno» a algo, lo demás pasa a ser «menos bueno» en ese mismo momento. Los dos nombres los pones tú, y llegan a la vez.',
             texto: [
-              'Nuria da clase a niños de seis años. Un lunes llevó un tablero nuevo: «El compañero de la semana». Eligió a Leo, porque había recogido las pinturas sin que nadie se lo pidiera. Foto en el tablero, estrella dorada y aplauso.',
-              'El martes, Vega le preguntó qué había hecho mal.',
-              '—Nada, cariño. ¿Por qué?',
-              '—Porque no estoy.',
-              'Nuria miró el tablero. Había querido decir algo bueno de un niño y, sin abrir la boca, les había dicho otra cosa a los veinticuatro restantes. El jueves, dos se pelearon por recoger más pinturas que el otro. Y Leo no soltaba el trapo: ahora le daba miedo perder la estrella.',
-              'El viernes quitó la estrella y dejó el tablero. Pidió a cada niño que contara algo que hubiera visto hacer a otro durante la semana. Salieron cosas que ella se había perdido. A Vega la nombró un niño que casi nunca hablaba: el miércoles se había sentado a su lado en el patio.',
-              'Nuria sigue diciendo «bien hecho». Ahora, cuando lo dice, mira también a los que están alrededor.'
+              'Nuria es maestra y da clase a niños de seis años. Un lunes colgó en la pared un tablero nuevo que se llamaba «El compañero de la semana». El primer elegido fue Leo, un niño que había recogido las pinturas sin que nadie se lo pidiera. Nuria puso su foto en el tablero, le pegó al lado una estrella dorada y pidió a los demás niños que le aplaudieran.',
+              'Al día siguiente, una niña de la clase, que se llamaba Vega, se acercó a la maestra.',
+              '—Profe, ¿qué he hecho mal? —preguntó Vega.',
+              '—No has hecho nada mal, cariño —dijo Nuria—. ¿Por qué lo preguntas?',
+              '—Porque mi foto no está en el tablero.',
+              'Nuria se quedó mirando el tablero. Ella solo había querido decir algo bueno de Leo. Pero los otros veinticuatro niños habían entendido que ellos no eran tan buenos. El jueves, dos se pelearon por ver quién recogía más pinturas. Y Leo no paraba de limpiar, porque le daba miedo perder la estrella.',
+              'El viernes, Nuria quitó la foto y la estrella, y dejó el tablero vacío. Pidió a cada niño que contara algo bueno que hubiera visto hacer a un compañero esa semana. Salieron muchas cosas que ella no había visto. Un niño que casi nunca hablaba nombró a Vega: el miércoles, en el patio, él estaba solo y ella se había sentado a su lado.',
+              'Nuria sigue diciendo «bien hecho». Pero ahora, cuando se lo dice a un niño, mira también a los que están alrededor.'
             ],
             idea: 'Puedes seguir valorando las cosas. Basta con recordar que toda etiqueta tiene otra cara, y mirar a quién le ha tocado.',
             pregunta: '¿Qué llamas «bueno» en tu casa o en tu trabajo? ¿Quién se queda al otro lado?',
@@ -2404,33 +2422,33 @@
           { id: 'r-pelea', titulo: 'Pelear con el dolor lo hace más grande', gancho: 'Las tres y diez de la madrugada.',
             ensena: 'Las malas rachas vienen. Una parte del dolor es de la racha, y otra la ponemos nosotros al pelearnos con ella.',
             texto: [
-              'Andrés se despertó a las tres y diez. Miró el reloj e hizo la cuenta: si se dormía ya, le quedaban tres horas y cincuenta minutos.',
-              'A las tres y media la volvió a hacer. Empezó a enfadarse con el café de la tarde, con el vecino, consigo mismo. «Mañana voy a estar hecho polvo. Siempre igual». A las cuatro tenía la mandíbula apretada y el corazón como si hubiera subido una escalera.',
+              'Andrés se despertó a las tres y diez de la madrugada. Miró el reloj e hizo la cuenta: si se dormía enseguida, podía descansar tres horas y cincuenta minutos antes de que sonara el despertador.',
+              'A las tres y media seguía despierto y volvió a hacer la cuenta. Empezó a enfadarse con el café de la tarde, con el vecino, consigo mismo. «Mañana voy a estar hecho polvo. Siempre igual». A las cuatro tenía la mandíbula apretada y el corazón como si hubiera subido una escalera corriendo.',
               'Llevaba así desde marzo, cuando murió su padre. De día estaba bien, o eso decía. De noche se peleaba con la almohada.',
               'Aquella madrugada se cansó de hacer cuentas. Se levantó, puso agua a calentar y se sentó en la cocina, a oscuras.',
-              '—Vale —dijo en voz baja—. Estoy despierto. Y estoy triste.',
+              '—Vale —se dijo a sí mismo, en voz baja—. Estoy despierto. Y estoy triste.',
               'Lloró un rato, no mucho. La infusión se enfrió. Oyó pasar el primer autobús.',
-              'Al día siguiente tuvo sueño. Fue un día normal, con sueño.',
-              'Otras noches volvió a despertarse. Ya no miraba el reloj. Iba a la cocina, se sentaba y le contaba a su padre cómo iba todo.'
+              'Al día siguiente tuvo sueño, pero fue un día normal.',
+              'Otras noches volvió a despertarse. Ya no miraba el reloj. Iba a la cocina, se sentaba y le contaba a su padre, como si estuviera allí, cómo iba todo.'
             ],
-            idea: 'La tristeza solo pedía una silla en la cocina. Lo que agotaba a Andrés era echarla cada noche. Y hacerle sitio no impide pedir ayuda: muchas veces es lo que permite pedirla.',
+            idea: 'La tristeza solo necesitaba un rato para salir. Lo que agotaba a Andrés era pelearse con ella cada noche. Y hacerle sitio no impide pedir ayuda: muchas veces es lo que permite pedirla.',
             pregunta: '¿Contra qué estás peleando que, de momento, ya está aquí?',
             origen: 'Relato propio. La enseñanza viene de la imagen de la montaña y el valle.' },
 
           { id: 'r-espejo', titulo: 'Lo que te enciende del otro habla de ti', gancho: 'La compañera que se iba a las cinco.',
             ensena: 'Lo que escondemos de nosotros lo vemos enseguida en los demás. Cuando algo de alguien te enciende más de la cuenta, suele traer un recado para ti.',
             texto: [
-              'A Marina la sacaba de quicio Rocío. A las cinco en punto cerraba el portátil y decía «hasta mañana», tan tranquila.',
-              '—Qué cara tiene —contaba Marina en la cena—. Los demás allí, hasta las siete.',
-              'Su hermana la dejó hablar tres noches seguidas. La cuarta le preguntó:',
+              'Marina no soportaba a Rocío, una compañera de la oficina. Todos los días, a las cinco en punto, Rocío cerraba el portátil, decía «hasta mañana» y se iba tan tranquila.',
+              '—¡Qué cara tiene! —le contaba Marina a su hermana mientras cenaban—. Los demás nos quedamos hasta las siete.',
+              'La hermana la dejó hablar tres noches seguidas. La cuarta noche le preguntó:',
               '—¿Rocío deja su trabajo sin hacer?',
-              '—No.',
-              '—¿Te lo carga a ti?',
+              '—No —dijo Marina.',
+              '—¿Te da a ti su trabajo?',
               '—Tampoco.',
-              '—Entonces, ¿qué es lo que te hace?',
-              'Marina abrió la boca y no encontró nada. Se acordó de su madre, de pie en la cocina a las once de la noche. «En esta casa se descansa cuando está todo hecho», decía. Nunca estaba todo hecho.',
-              'El jueves, a las cinco, Marina cerró el portátil. Le temblaban un poco las manos. En el ascensor se encontró con Rocío.',
-              '—¿Tú, a esta hora?',
+              '—Entonces, ¿a ti qué te hace? —preguntó la hermana.',
+              'Marina fue a contestar y no supo qué decir. Se acordó de su madre, que a las once de la noche seguía de pie en la cocina. «En esta casa se descansa cuando está todo hecho», decía su madre. Y nunca estaba todo hecho.',
+              'El jueves, a las cinco en punto, Marina también cerró el portátil. Le temblaban un poco las manos. En el ascensor se encontró con Rocío.',
+              '—¿Tú, saliendo a esta hora? —le preguntó Rocío.',
               '—Estoy probando —dijo Marina.'
             ],
             idea: 'A veces el otro hace daño de verdad, y entonces toca hablarlo o pararlo. Cuando el enfado es mucho más grande que el motivo, prueba a mirar qué te estás prohibiendo tú.',
@@ -2440,15 +2458,15 @@
           { id: 'r-razon', titulo: 'El bien a la fuerza también hace daño', gancho: 'La lista de la nevera.',
             ensena: 'Quien está muy seguro de tener el bien de su lado puede dejar de ver a quién aplasta. Ha pasado en guerras enteras, y pasa en las cocinas.',
             texto: [
-              'Tomás decidió que en su casa se iba a vivir bien. Hizo una lista y la pegó en la nevera: sin azúcar, sin pantallas, sin gritos. Tenía razón en casi todo, y eso lo ponía más difícil.',
-              'Al segundo mes ya revisaba la basura. Una tarde encontró el envoltorio de un bollo y reunió a la familia en el salón para hablar de la confianza. Habló cuarenta minutos, sin levantar la voz.',
-              'Su hija Irene, de nueve años, empezó a comer galletas en el cuarto de baño, con el grifo abierto.',
-              'Se lo contó a Tomás su madre, un domingo, mientras fregaban.',
-              '—Tu padre era igual con los zapatos —añadió—. Todos en fila. ¿Te acuerdas de cómo andabas tú por el pasillo?',
-              'Tomás se acordaba. De puntillas.',
-              'Esa noche quitó la lista. Al día siguiente compró un paquete de galletas y lo dejó en la mesa, a la vista. Irene miró el paquete, miró a su padre y cogió dos.',
-              '—¿Quieres una?',
-              'Siguen cenando verdura casi todos los días.'
+              'Tomás decidió que su familia iba a llevar una vida sana. Escribió una lista de normas y la pegó en la nevera: sin azúcar, sin pantallas, sin gritos. Tenía razón en casi todo, y eso lo ponía más difícil.',
+              'Al segundo mes ya revisaba la basura. Una tarde encontró el envoltorio de un bollo y reunió a la familia en el salón para hablar de la confianza. Habló él solo, durante cuarenta minutos, sin levantar la voz.',
+              'Su hija Irene, de nueve años, empezó a comer galletas a escondidas, en el cuarto de baño, con el grifo abierto para que nadie la oyera.',
+              'Un domingo, mientras fregaban los platos, la abuela de Irene, que era la madre de Tomás, le contó a su hijo lo de las galletas.',
+              '—Tu padre era igual que tú, pero con los zapatos —añadió la abuela—. Teníamos que ponerlos todos en fila. ¿Te acuerdas de cómo andabas tú por el pasillo, de niño?',
+              'Tomás se acordaba. Andaba de puntillas, para que su padre no lo oyera.',
+              'Esa noche, Tomás quitó la lista de la nevera. Al día siguiente compró un paquete de galletas y lo dejó en la mesa, a la vista. Irene miró el paquete, miró a su padre y cogió dos galletas.',
+              '—¿Quieres una, papá?',
+              'En esa casa siguen cenando verdura casi todos los días. Pero ya nadie come a escondidas.'
             ],
             idea: 'Tu idea puede ser buena. Fíjate en la gente a la que quieres ayudar: si empieza a esconderse de ti, algo se ha torcido.',
             pregunta: '¿En qué tienes tanta razón que ya no escuchas?',
@@ -2458,38 +2476,38 @@
             ensena: 'Puedes frenar el daño y, a la vez, seguir viendo a la persona entera. Son dos cosas distintas, y caben juntas.',
             texto: [
               'Pilar y su hermano Julián tenían un taller de bicicletas. Un invierno, Pilar descubrió que faltaban seis mil euros. Los había cogido Julián, para pagar deudas de juego.',
-              'Pilar cambió la cerradura, lo sacó de las cuentas y puso por escrito lo que debía. Después pasó dos años contando la historia. En cada versión, Julián era un poco peor. Al final ya no tenía un hermano: tenía un ladrón.',
-              'Un día, buscando una factura, encontró una foto. Era la tarde en que ella aprendió a montar. Detrás de la bicicleta corría Julián, con doce años y la mano en el sillín. También era él.',
-              'Lo llamó. Quedaron en un bar, sin abrazos.',
-              '—Voy a un grupo —dijo Julián—. Llevo once meses sin jugar. No te pido las llaves.',
-              '—No te las iba a dar.',
+              'Pilar cambió la cerradura del taller, le quitó el acceso al dinero y puso por escrito lo que él le debía. Después pasó dos años contando la historia a todo el mundo. Cada vez que la contaba, Julián era un poco peor. Al final, para ella ya no era su hermano: era un ladrón.',
+              'Un día, buscando una factura, encontró una foto antigua. Era de la tarde en que ella aprendió a montar en bicicleta. Detrás corría Julián, con doce años, sujetándole el sillín para que no se cayera. Ese niño también era su hermano.',
+              'Pilar lo llamó por teléfono y quedaron en un bar. No se abrazaron.',
+              '—Voy a un grupo de ayuda —dijo Julián—. Llevo once meses sin jugar. No vengo a pedirte las llaves del taller.',
+              '—No te las iba a dar —contestó Pilar.',
               'Se rieron los dos, un poco.',
-              'Él le devuelve ciento cincuenta euros el día uno de cada mes. Ella sigue llevando las cuentas sola. Algunos sábados, Julián pasa por el taller y arregla frenos.'
+              'Ahora Julián le devuelve ciento cincuenta euros el día uno de cada mes. Pilar sigue llevando ella sola las cuentas del taller. Algunos sábados, su hermano pasa por allí y arregla frenos.'
             ],
-            idea: 'Pilar no olvidó el dinero ni devolvió las llaves. Dejó de necesitar un monstruo. Ver a alguien entero no te obliga a volver con él: si te hace daño, puedes verlo desde lejos.',
+            idea: 'Pilar no olvidó el dinero ni devolvió las llaves. Pero dejó de ver a su hermano como un monstruo. Ver a alguien entero no te obliga a volver con él: si te hace daño, puedes verlo desde lejos.',
             pregunta: '¿A quién has reducido a una sola cosa? ¿Qué más hay?',
             origen: 'Relato propio. La enseñanza viene de las historias de reconciliación, como la de Sudáfrica después del apartheid.' },
 
           { id: 'r-solo', titulo: 'La bondad sale cuando dejas de vigilarte', gancho: 'Un voluntario, una anciana y muchos calcetines.',
             ensena: 'Esforzarse por parecer bueno cansa y pone distancia. Cuando dejas de vigilarte, queda sitio para la otra persona, y ayudar sale casi solo.',
             texto: [
-              'Samuel quería ser un buen voluntario. Los miércoles iba a una residencia a acompañar a Amparo, de ochenta y ocho años. Llevaba preparados los temas de conversación, la voz alegre y unas cuantas frases de ánimo.',
-              'Amparo le contestaba con educación y miraba por la ventana. Él salía agotado. En el autobús repasaba qué había hecho mal.',
-              'Un miércoles llegó sin nada. Había discutido con su pareja y no tenía fuerzas.',
-              '—Hoy no traigo tema —dijo.',
-              '—Menos mal —dijo Amparo.',
-              'Se quedaron callados. En la mesa había un cesto de la lavandería, lleno de calcetines sueltos, y se pusieron a emparejarlos. Amparo habló de su marido, que nunca encontraba los suyos. Samuel contó lo de la discusión. Ella no le dio ningún consejo: le pasó un calcetín.',
+              'Samuel quería ser un buen voluntario. Todos los miércoles iba a una residencia de ancianos a hacer compañía a Amparo, una mujer de ochenta y ocho años. Llevaba preparados los temas de conversación, la voz alegre y unas cuantas frases de ánimo.',
+              'Amparo le contestaba con educación y miraba por la ventana. Samuel salía agotado. En el autobús, de vuelta a casa, repasaba qué había hecho mal.',
+              'Un miércoles llegó sin nada preparado. Había discutido con su pareja y no tenía fuerzas.',
+              '—Hoy no traigo ningún tema para hablar —dijo Samuel.',
+              '—Menos mal —contestó Amparo.',
+              'Se quedaron callados. En la mesa había un cesto de la lavandería, lleno de calcetines sueltos, y se pusieron a emparejarlos. Amparo habló de su marido, que nunca encontraba los suyos. Samuel le contó que había discutido con su pareja. Ella no le dio ningún consejo: le pasó un calcetín.',
               'Cuando miró la hora, se le había ido el autobús.',
               'Volvió a casa andando, y esa noche no repasó nada.'
             ],
-            idea: 'Los otros miércoles, Samuel iba a ser bueno. Aquel día fue a estar con Amparo.',
+            idea: 'Los otros miércoles, Samuel iba a la residencia a ser un buen voluntario. Aquel día fue, sencillamente, a estar con Amparo.',
             pregunta: '¿Dónde te esfuerzas por parecer bueno? ¿Qué pasaría si un día fueras sin nada preparado?',
             origen: 'Relato propio. La enseñanza viene del capítulo 38 del Tao Te Ching, de Lao Tsu.' }
         ]
     };
 
     // Voz grabada: segundo en que empieza cada trozo (.ap-voz) de audio/<id>.mp3. Lo genera graba.py
-    const AUDIOS = {"pintor":[0.25,3.25,18.39,22.08,23.11,27.35,48.86,56.27,59.22,70.31],"valle":[0.25,3.18,19.59,30.66,45.39,49.78,55.29,64.53,72.2],"caballo":[0.25,4.17,9.96,12.8,15.3,20.57,21.97,23.32,28.11,29.53,30.88,40.36,43.46,46.28,48.08,56.75],"sombra":[0.25,3.22,12.34,17.01,31.84,51.02,63.38,71.06],"sotano":[0.25,2.78,13.8,29.45,35.74,49.1,56.68,61.76,71.69,82.59],"rio":[0.25,2.7,6.07,13.87,29.35,37.33,42.78,49.14,59.27,70.18],"r-etiqueta":[0.25,3.37,13.09,29.53,33.11,36.29,37.93,57.57,76.07,83.94,92.92],"r-pelea":[0.25,3.57,12.23,22.01,41.48,51.56,60.34,67.18,75.05,80.75,91.69,105.0],"r-espejo":[0.25,3.37,13.28,21.52,27.85,33.58,36.0,36.85,38.22,39.3,41.97,56.89,66.9,68.61,71.8,82.9],"r-razon":[0.25,3.58,13.13,27.1,40.77,47.65,51.91,60.71,64.63,76.95,78.41,82.3,91.55],"r-entero":[0.25,3.45,12.5,25.02,41.74,56.52,61.05,68.6,70.52,73.11,85.45,98.58],"r-solo":[0.25,3.96,14.76,30.04,39.91,46.41,48.56,50.99,71.64,75.24,79.62,86.65],"aplaudir":[0.25,2.97,21.09,30.21,34.93,48.19,54.37],"todovale":[0.25,2.5,17.1,20.3,32.53,43.33,50.13],"huida":[0.25,2.59,11.33,15.34,22.3,33.41,39.04,51.25,56.74]};
+    const AUDIOS = {"pintor":[0.25,3.25,18.39,22.08,24.18,28.66,50.6,60.17,63.29,74.37],"valle":[0.25,3.18,19.59,30.66,45.39,50.24,55.7,64.94,72.61],"caballo":[0.25,4.17,9.96,12.96,15.42,20.7,22.15,23.58,28.36,29.82,31.25,40.72,44.0,46.82,48.7,57.36],"sombra":[0.25,3.22,12.34,17.01,31.84,54.75,67.27,74.95],"sotano":[0.25,2.78,13.8,29.98,37.02,53.87,60.7,65.79,75.72,86.62],"rio":[0.25,2.7,6.07,14.23,29.71,38.11,44.1,49.99,60.11,71.02],"r-etiqueta":[0.25,3.37,13.09,35.47,41.0,43.99,48.82,51.44,72.54,95.62,104.19,113.16],"r-pelea":[0.25,3.57,12.23,25.47,47.17,57.25,66.03,72.78,80.65,84.64,97.28,111.25],"r-espejo":[0.25,3.37,13.28,25.34,31.9,37.86,40.39,42.38,44.23,45.35,49.29,65.14,75.99,79.37,82.67,93.78],"r-razon":[0.25,3.58,13.13,28.32,43.11,52.44,60.82,73.3,79.33,93.24,95.12,102.75,112.0],"r-entero":[0.25,3.45,12.5,25.02,44.6,62.31,67.75,75.56,78.62,81.2,94.97,108.77],"r-solo":[0.25,3.96,14.76,32.14,43.73,50.74,54.28,57.27,78.86,82.47,86.85,96.65],"aplaudir":[0.25,2.97,21.09,30.21,34.89,48.16,54.34],"todovale":[0.25,2.5,17.1,20.3,36.33,47.14,53.94],"huida":[0.25,2.59,11.33,15.23,24.96,36.08,43.27,55.49,60.98]};
 
     // =========================================================================
     // IMÁGENES TIPO CINEMAGRAPH: todo quieto menos una cosa (llama, niebla, agua…)
@@ -2721,8 +2739,8 @@
       gota: linea('<path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/>'),
       ojo: linea('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>'),
       semana: linea('<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4M8.500 15l2.500 2.500 4.500-4.500"/>'),
-      altavoz: linea('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8.500 8.500 0 0 1 0 11"/>'),
-      parar: linea('<rect x="6.500" y="6.500" width="11" height="11" rx="2"/>'),
+      play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.86l11-6.800a1 1 0 0 0 0-1.720l-11-6.800A1 1 0 0 0 8 5.200z"/></svg>',
+      pausa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.200" height="14" rx="1.200"/><rect x="13.800" y="5" width="4.200" height="14" rx="1.200"/></svg>',
       micro: linea('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>'),
       hecho: linea('<path d="M5 12.500l4.500 4.500L19 7.500"/>')
     };
@@ -2732,7 +2750,7 @@
 
     function tituloApartado(p) {
       const { sec, n } = partes(p);
-      return n === null ? sec.nav : `${sec.unidad} ${n + 1} de ${sec.items.length}`;
+      return n === null ? sec.nav : sec.items[n].titulo;
     }
 
     function abrirApartado(p, sustituye) {
@@ -2802,7 +2820,6 @@
         ${it.escena ? `<div class="ap-portada">${pintaEscena(it.escena, it.video)}</div>` : ''}
         <div class="px-5 pt-5">
           <h2 class="ap-voz font-serif text-[26px] font-semibold leading-tight text-warmCharcoal" data-voz="${it.titulo}">${conNumero(s, n, it)}</h2>
-          <button type="button" class="ap-b2 mt-3" id="btnLeer" onclick="leerCuento('${p}')">${ICONOS.altavoz}<span>Escuchar</span></button>
           ${it.ensena ? `<div class="ap-ensena"><p class="ap-voz">${it.ensena}</p></div>` : ''}
           <div class="ap-texto" id="apTexto">${it.texto.map(t => `<p class="ap-voz">${t}</p>`).join('')}</div>
           <div class="ap-idea" id="apIdea"><p class="ap-voz">${it.idea}</p></div>
@@ -2881,30 +2898,42 @@
     }
 
     // ---- Escuchar: voz grabada (audio/<id>.mp3) con el párrafo marcado; si no carga, la voz del móvil ----
-    let leyendo = 0; // número de la lectura en marcha (0 = ninguna)
+    const conVoz = (p) => typeof p === 'string' && /^s[124]-\d+$/.test(p); // pantallas con la segunda barra (voz y música)
+    let leyendo = 0;    // número de la lectura que suena ahora (0 = ninguna)
     let lecturaN = 0;
+    let lectura = null; // { id, sigue() } mientras suena o está en pausa
     let vozAudio = null; // <audio> con la voz grabada
-    function pararLectura() {
-      if (!leyendo) return;
-      leyendo = 0;
-      if (vozAudio) vozAudio.pause();
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+    function pintaVoz() {
+      const b = document.getElementById('btnLeer');
+      b.innerHTML = leyendo ? ICONOS.pausa + '<span>Pausa</span>' : ICONOS.play + `<span>${lectura ? 'Seguir' : 'Escuchar'}</span>`;
+      ajustaMusica();
+    }
+    function callaVoz() { leyendo = 0; if (vozAudio) vozAudio.pause(); try { window.speechSynthesis.cancel(); } catch (e) {} }
+    function pausarLectura() { if (leyendo) { callaVoz(); pintaVoz(); } } // se queda en el sitio
+    function pararLectura() {                                             // vuelve al principio
+      if (!lectura) return;
+      lectura = null; callaVoz();
       document.querySelectorAll('.ap-leyendo').forEach(x => x.classList.remove('ap-leyendo'));
-      const b = document.getElementById('btnLeer'); if (b) b.innerHTML = ICONOS.altavoz + '<span>Escuchar</span>';
+      pintaVoz();
     }
     function leerCuento(p) {
-      if (leyendo) return pararLectura();
+      if (leyendo) return pausarLectura();
+      if (lectura) return lectura.sigue();
       const { sec, n } = partes(p), it = sec.items[n];
-      const mia = leyendo = ++lecturaN;
-      document.getElementById('btnLeer').innerHTML = ICONOS.parar + '<span>Parar</span>';
+      const L = lectura = { id: it.id };
       const trozos = [...document.querySelectorAll('#apartadoArea .ap-voz')];
+      let va = -1; // trozo que suena
       const marca = (i) => {
+        va = i;
         trozos.forEach((x, k) => x.classList.toggle('ap-leyendo', k === i));
-        const r = trozos[i].getBoundingClientRect();
-        if (r.top < 70 || r.bottom > innerHeight - 20) trozos[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
+        const r = trozos[i].getBoundingClientRect(), barra = document.getElementById('navbar').offsetHeight;
+        if (r.top < barra + 10 || r.bottom > innerHeight - 20) trozos[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
       };
       const acaba = () => { pararLectura(); marcaLeido(it.id); };
-      const sigue = (i) => {
+      const arranca = () => { const mia = leyendo = ++lecturaN; pintaVoz(); return mia; };
+
+      // Voz del móvil: si se pausa, sigue desde el principio del mismo párrafo
+      const dice = (i, mia) => {
         if (leyendo !== mia) return;
         if (i >= trozos.length) return acaba();
         marca(i);
@@ -2914,32 +2943,71 @@
         const falla = () => { if (leyendo === mia) { pararLectura(); notifyToast('La voz no suena en este navegador. Prueba otra vez o en otro.', 4000); } };
         const t0 = performance.now(); let empezo = false;
         u.onstart = () => { empezo = true; };
-        u.onend = () => { if (!empezo && performance.now() - t0 < 150) falla(); else setTimeout(() => sigue(i + 1), 350); };
+        u.onend = () => { if (!empezo && performance.now() - t0 < 150) falla(); else setTimeout(() => dice(i + 1, mia), 350); };
         u.onerror = falla;
         speechSynthesis.speak(u);
       };
       const vozDelMovil = () => {
-        if (leyendo !== mia) return;
+        if (lectura !== L) return;
         if (!('speechSynthesis' in window)) { pararLectura(); notifyToast('Ahora no se puede escuchar. Prueba con conexión a internet.', 4000); return; }
-        try { speechSynthesis.cancel(); } catch (e) {}
-        sigue(0);
+        L.sigue = () => { try { speechSynthesis.cancel(); } catch (e) {} dice(Math.max(0, va), arranca()); };
+        L.sigue();
       };
+
       const inicios = AUDIOS[it.id];
       if (!inicios) return vozDelMovil();
       if (!vozAudio) vozAudio = new Audio();
-      const a = vozAudio; let va = -1, fallo = false;
-      const falla = () => { if (!fallo && leyendo === mia) { fallo = true; if (va < 1) vozDelMovil(); else { pararLectura(); notifyToast('Se ha cortado la conexión. Vuelve a tocar Escuchar.', 4000); } } };
-      a.ontimeupdate = () => {
-        if (leyendo !== mia) return;
-        let i = 0; while (i + 1 < inicios.length && a.currentTime >= inicios[i + 1] - .15) i++;
-        if (i !== va) { va = i; marca(i); }
+      const a = vozAudio, url = `audio/${it.id}.mp3?v=${VERSION}`; let cortado = -1, seg = 0; // segundo en que se cortó la conexión y último segundo oído
+      const falla = () => {
+        if (lectura !== L || !leyendo) return;
+        if (va < 1) return vozDelMovil();
+        cortado = seg; pausarLectura(); notifyToast('Se ha cortado la conexión. Toca Seguir cuando vuelva.', 4000);
       };
-      a.onended = () => { if (leyendo === mia) acaba(); };
-      a.onpause = () => { if (leyendo === mia && !a.ended) pararLectura(); }; // pausado desde el móvil o por una llamada
+      a.ontimeupdate = () => {
+        if (lectura !== L || !leyendo || !a.readyState) return;
+        seg = a.currentTime;
+        let i = 0; while (i + 1 < inicios.length && a.currentTime >= inicios[i + 1] - .15) i++;
+        if (i !== va) marca(i);
+      };
+      a.onended = () => { if (lectura === L) acaba(); };
+      a.onpause = () => { if (lectura === L && leyendo && a.paused && !a.ended && !a.error) pausarLectura(); }; // pausado desde el móvil o por una llamada
+      a.onplay = () => { if (lectura === L && !leyendo) arranca(); };                                            // reanudado desde la pantalla de bloqueo
       a.onerror = falla;
-      a.src = `audio/${it.id}.mp3?v=${VERSION}`;
-      a.play().catch(e => { if (e.name !== 'AbortError') falla(); });
+      L.sigue = () => {
+        arranca();
+        if (cortado >= 0) { a.src = url; a.currentTime = cortado; cortado = -1; }
+        a.play().catch(e => { if (e.name !== 'AbortError') falla(); });
+      };
+      a.src = url;
+      L.sigue();
       if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: it.titulo, artist: 'Amable Mind', artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
+    }
+
+    // ---- Música de fondo (audio/musica.mp3, propia). El volumen bajo va en el archivo: el iPhone no deja cambiarlo desde la web ----
+    let musica = null, musicaSi = false; // musicaSi: la persona la ha encendido
+    function pintaMusica() { document.getElementById('btnMusica').setAttribute('aria-pressed', musicaSi); }
+    function alternaMusica() { musicaSi = !musicaSi; ajustaMusica(); }
+    function apagaMusica() { if (musicaSi) { musicaSi = false; ajustaMusica(); } }
+    const tocaMusica = () => musicaSi && conVoz(pantallaActual) && !(document.hidden && !leyendo);
+    function ajustaMusica() { // suena solo en los cuentos y relatos; con la pantalla apagada, solo si hay lectura
+      if (tocaMusica()) {
+        if (!musica) {
+          musica = new Audio(`audio/musica.mp3?v=${VERSION}`); musica.loop = true;
+          musica.onpause = () => { if (musica.paused && tocaMusica()) { musicaSi = false; pintaMusica(); } }; // pausada desde fuera
+        }
+        if (musica.paused) musica.play().catch(e => { if (e.name !== 'AbortError' && musicaSi) { musicaSi = false; pintaMusica(); musica = null; notifyToast('La música no carga. Prueba con conexión a internet.', 4000); } });
+      } else if (musica && !musica.paused) musica.pause();
+      pintaMusica();
+    }
+    document.addEventListener('visibilitychange', ajustaMusica);
+
+    // Segunda barra: solo en los cuentos, enseñanzas y desvíos
+    function pintaBarraVoz(p) {
+      const si = conVoz(p);
+      document.getElementById('barraVoz').classList.toggle('hidden', !si);
+      document.body.classList.toggle('has-voz', si);
+      document.getElementById('navTitle').classList.toggle('largo', typeof p === 'string' && p.includes('-'));
+      pintaVoz();
     }
     function marcaLeido(id) { if (!notas.hechos[id]) { notas.hechos[id] = true; guardaNotas(); } }
     // Leído también si llega al final de la página
@@ -2991,7 +3059,7 @@
     }
     // No recargar en mitad de algo: manos libres en marcha o dictando
     function ocupado() {
-      return hfRunning || !!singleFieldRec || !!leyendo || respTimers.length > 0 || document.activeElement?.tagName === 'TEXTAREA' || !document.getElementById('handsFreeOverlay').classList.contains('hidden');
+      return hfRunning || !!singleFieldRec || !!lectura || !!(musica && !musica.paused) || respTimers.length > 0 || document.activeElement?.tagName === 'TEXTAREA' || !document.getElementById('handsFreeOverlay').classList.contains('hidden');
     }
     let ultMira = 0;
     async function miraVersion() {
