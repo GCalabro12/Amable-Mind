@@ -2047,7 +2047,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.04'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.05'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2631,6 +2631,7 @@
           <button type="button" onclick="manosLibresDesdeInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg><span>Manos libres</span></button>
           <button type="button" onclick="toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>Historial <span id="historyBadge" class="hidden bg-egoNeutral-100 text-egoNeutral-700 px-1.5 rounded-full text-[11px]"></span></span></button>
         </div>`;
+    const conNumero = (s, i, it) => (s === 's1' ? (i + 1) + '. ' : '') + it.titulo; // los cuentos van numerados
     const marcaHecho = (id, txt) => notas.hechos[id] ? `<span class="ap-hecho">${ICONOS.hecho}${txt}</span>` : '';
 
     function htmlLista(p, sec) {
@@ -2640,7 +2641,7 @@
             <span class="min-w-0 flex-1"><span class="block font-serif text-base font-semibold text-warmCharcoal">${it.titulo}</span>
             <span class="block text-[13px] text-stone-500 mt-0.5">${it.cuando} · ${it.tiempo}</span>${marcaHecho(it.id, 'Hecha')}</span></button>`
         : (it, i) => `<button type="button" class="ap-carta" onclick="abrirApartado('${p}-${i}')">${pintaEscena(it.escena, it.video)}
-            <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${it.titulo}</span>
+            <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${conNumero(p, i, it)}</span>
             <span class="block text-[13px] text-stone-500 mt-1">${it.gancho}</span>${marcaHecho(it.id, 'Leído')}</span></button>`;
       return `<div class="fade-view px-5 pt-5 pb-10">
         <h2 class="font-serif text-2xl font-semibold leading-tight text-warmCharcoal">${sec.titulo}</h2>
@@ -2661,7 +2662,7 @@
     function htmlPie(p, sec, n) {
       const s = p.split('-')[0], sig = sec.items[n + 1];
       return `<div class="ap-pie">${n > 0 ? `<button type="button" class="ap-b2" onclick="abrirApartado('${s}-${n - 1}', true)">Anterior</button>` : ''}
-        ${sig ? `<button type="button" class="ap-b1" onclick="abrirApartado('${s}-${n + 1}', true)">Siguiente: ${sig.titulo}</button>`
+        ${sig ? `<button type="button" class="ap-b1" onclick="abrirApartado('${s}-${n + 1}', true)">Siguiente: ${conNumero(s, n + 1, sig)}</button>`
               : `<button type="button" class="ap-b1" onclick="volverAtras()">Volver a la lista</button>`}</div>`;
     }
 
@@ -2672,7 +2673,7 @@
       return `<article class="fade-view pb-10">
         <div class="ap-portada">${pintaEscena(it.escena, it.video)}</div>
         <div class="px-5 pt-5">
-          <h2 class="font-serif text-[26px] font-semibold leading-tight text-warmCharcoal">${it.titulo}</h2>
+          <h2 class="font-serif text-[26px] font-semibold leading-tight text-warmCharcoal">${conNumero(s, n, it)}</h2>
           <button type="button" class="ap-b2 mt-3" id="btnLeer" onclick="leerCuento('${p}')">${ICONOS.altavoz}<span>Escuchar</span></button>
           <div class="ap-texto" id="apTexto">${it.texto.map(t => `<p>${t}</p>`).join('')}</div>
           <div class="ap-idea" id="apIdea"><p>${it.idea}</p></div>
