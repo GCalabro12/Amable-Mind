@@ -7,7 +7,7 @@
 1. **Qué es ir más allá del bien y del mal:** seis cuentos y seis enseñanzas, cada uno con su imagen en movimiento, para leer o escuchar.
 2. **Qué no es:** tres desvíos en el camino de trascender, cómo notarlos y cómo volver.
 3. **Prácticas para trascender polaridades:** ocho ejercicios. Uno de ellos es el diálogo de voces (método de Hal y Sidra Stone): nombras dos energías que conviven en ti, escuchas a cada una por turnos con preguntas abiertas y cierras desde el centro (Ego Consciente).
-4. **La ilusión del bien y del mal:** ensayo en dos partes, con la idea entera.
+4. **Explicando la conciencia testigo:** la idea entera en tres partes: qué es la conciencia testigo, por qué el bien y el mal nacen juntos, y las malinterpretaciones de trascender el bien y el mal.
 
 En español e inglés, con tema claro y oscuro. Cada relato termina con un aviso para no irse al otro extremo.
 
