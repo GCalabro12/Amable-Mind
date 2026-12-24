@@ -26,7 +26,7 @@
       'Lo que escribes se guarda en este dispositivo. Si entras en tu cuenta, puedes elegir que se guarde también allí.': 'What you write is saved on this device. If you sign in to your account, you can choose to save it there too.',
       'Mientras escuchas un relato, o en pausa, toca dos veces una frase para seguir desde ahí.': 'While you listen to a story, or when it is paused, tap a sentence twice to go on from there.',
       'Tema': 'Theme', 'Automático': 'Automatic', 'Claro': 'Light', 'Oscuro': 'Dark', 'Actualizar versión': 'Update version', 'Volver a la página anterior': 'Back to the previous page', 'Cerrar': 'Close', 'Tu cuenta: entrar o inscribirse': 'Your account: sign in or sign up',
-      'Escuchar': 'Listen', 'Pausa': 'Pause', 'Seguir': 'Resume',
+      'Escuchar': 'Listen', 'Avance del relato': 'Story progress', 'Pausa': 'Pause', 'Seguir': 'Resume',
       // Listas, cuentos y prácticas
       '6 cuentos': '6 stories', '6 enseñanzas': '6 teachings', 'Cuentos o enseñanzas': 'Stories or teachings', 'Hecha': 'Done', 'Leído': 'Read', 'Marcar como hecha': 'Mark as done',
       'Estas prácticas no sustituyen a un profesional. Si algo te desborda, para y pide ayuda.': 'These practices do not replace a professional. If something overwhelms you, stop and ask for help.',
@@ -94,7 +94,7 @@
       [/^Cambia ligeramente de postura hacia la voz (.*?)\. (¿.*)$/, 'Shift your posture slightly toward the voice $1. $2'], [/^Gira suavemente tu postura hacia la voz (.*?)\. (¿.*)$/, 'Gently turn your posture toward the voice $1. $2'], [/^Vuelve al centro, al Ego Consciente que sostiene ambas energías\. (.*)$/, 'Come back to the center, to the Aware Ego that holds both energies. $1'],
       [/^← Izquierda · (.*)$/, '← Left · $1'], [/^Derecha → · (.*)$/, 'Right → · $1'], [/^Coexistencia: (\d+\/10 · \d+\/10) \((\d+) turnos\)$/, 'Coexistence: $1 ($2 turns)'],
       [/^• Voz ([AB]): (.*?) \[(.*)\] — Escuchada: (.*)$/, '• Voice $1: $2 [$3] — Heard: $4'], [/^• Voz ([AB]): (.*?) +— Escuchada: (.*)$/, '• Voice $1: $2 — Heard: $3'], [/^Coexistencia \(Ego Consciente\): ([\s\S]*)$/, 'Coexistence (Aware Ego): $1'], [/^Ego Consciente: ([\s\S]*)$/, 'Aware Ego: $1'], [/^(.*?) \((Urgencia|Expansión|Pesadez|Calma|Chispa creativa|Nudo \/ Tensión)\): ([\s\S]*)$/, '$1 ($2): $3'],
-      [/^Siguiente: (.*)$/, 'Next: $1'], [/^Más sobre esto: (.*)$/, 'More about this: $1'], [/^Dictar: (.*)$/, 'Dictate: $1'], [/^Marcar el día (\d)$/, 'Mark day $1'], [/^Día (\d)$/, 'Day $1'],
+      [/^Velocidad: (.*)$/, 'Speed: $1'], [/^Siguiente: (.*)$/, 'Next: $1'], [/^Más sobre esto: (.*)$/, 'More about this: $1'], [/^Dictar: (.*)$/, 'Dictate: $1'], [/^Marcar el día (\d)$/, 'Mark day $1'], [/^Día (\d)$/, 'Day $1'],
       [/^Actualizando a la (.*)…$/, 'Updating to $1…'], [/^Se actualizó de la (.*) a la (.*)\.$/, 'Updated from $1 to $2.'], [/^Actualizada a la (.*)\.$/, 'Updated to $1.'], [/^Ya tienes la última versión, la (.*)\.$/, 'You already have the latest version, $1.'], [/^La (v[\d.]+) se está publicando\. Prueba en un minuto\.$/, '$1 is being published. Try again in a minute.'], [/^Actualizando de la (.*) a la (.*)…$/, 'Updating from $1 to $2…']
     ];
     function tr(t) { // traduce una frase; si no la conoce (lo que escribe la persona), la deja igual
@@ -316,12 +316,46 @@
     .ap-carta:active { transform: scale(.99); }
     .ap-carta .esc { height: auto; aspect-ratio: 2 / 1; }
     .ap-carta-txt { display: block; padding: 14px 16px 16px; }
+    .home-tit { padding-top: 14px; }
+    .home-tit h2 { font-family: 'Lora', serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #272522; }
+    .home-tit p { font-size: 15px; line-height: 22px; color: #6b645f; margin-top: 2px; }
+    .home-raya { border: 0; border-top: 1px solid #D6CFC2; margin: 30px 12px 10px; }
+    #homeApartados .ap-carta { content-visibility: auto; contain-intrinsic-size: auto 250px; } /* lo que no se ve no se dibuja ni se mueve */
+    .mv-papel { transform-origin: 50% 0; animation: mvPapel 4.800s ease-in-out infinite; }
+    @keyframes mvPapel { 0%,100% { transform: rotate(-1.300deg); } 50% { transform: rotate(1.800deg) skewX(-1.500deg); } }
+    .mv-rueda { transform-origin: center; animation: mvRueda 11s linear infinite; }
+    @keyframes mvRueda { to { transform: rotate(360deg); } }
+    .mv-cortina { transform-origin: 0 0; animation: mvCortina 6s ease-in-out infinite; }
+    @keyframes mvCortina { 0%,100% { transform: skewX(0) scaleX(1); } 50% { transform: skewX(-4deg) scaleX(1.120); } }
+    .mv-brillo { animation: mvBrillo 4s ease-in-out infinite; }
+    @keyframes mvBrillo { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+    .mv-deriva { animation: mvDeriva 38s ease-in-out infinite alternate; }
+    .mv-deriva2 { animation: mvDeriva 52s ease-in-out infinite alternate-reverse; }
+    @keyframes mvDeriva { from { transform: translateX(-24px); } to { transform: translateX(46px); } }
+    .mv-destello { transform-origin: center; animation: mvDestello 3s ease-in-out infinite; }
+    @keyframes mvDestello { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.55) translateX(5px); } }
+    .mv-ola { animation: mvOla 7s ease-in-out infinite alternate; }
+    @keyframes mvOla { from { transform: translate(-9px, 0); } to { transform: translate(11px, 2px); } }
+    .mv-barca { transform-origin: 50% 90%; animation: mvBarca 5.600s ease-in-out infinite; }
+    @keyframes mvBarca { 0%,100% { transform: translateY(0) rotate(-1.600deg); } 50% { transform: translateY(3px) rotate(1.800deg); } }
+    .mv-cartel { transform-origin: 50% 0; animation: mvCartel 4.400s ease-in-out infinite; }
+    @keyframes mvCartel { 0%,100% { transform: rotate(-2.600deg); } 50% { transform: rotate(2.600deg); } }
+    .mv-rama { transform-origin: 0 0; animation: mvCartel 7s ease-in-out infinite; }
+    .mv-luz { animation: mvLuz 9s ease-in-out infinite; }
+    @keyframes mvLuz { 0%,100% { transform: translate(0,0); opacity: .1; } 20% { opacity: 1; } 45% { transform: translate(14px,-16px); opacity: .25; } 65% { opacity: 1; } 85% { transform: translate(-9px,-7px); opacity: .5; } }
+    .mv-lluvia { animation: mvLluvia 1.400s linear infinite; }
+    @keyframes mvLluvia { from { transform: translate(6px,-10px); } to { transform: translate(-22px,150px); } }
+    .mv-mota { animation: mvMota 8s ease-out infinite; }
+    @keyframes mvMota { 0% { transform: translate(0,0); opacity: 0; } 18% { opacity: .95; } 60% { transform: translate(9px,-52px); opacity: .7; } 100% { transform: translate(-5px,-96px); opacity: 0; } }
+    .mv-pagina { transform-origin: 0 100%; animation: mvPagina 7s ease-in-out infinite; }
+    @keyframes mvPagina { 0%,55%,100% { transform: scaleX(1) skewY(0); } 72% { transform: scaleX(.72) skewY(-9deg); } 84% { transform: scaleX(.86) skewY(-4deg); } }
+    .mv-puente { transform-origin: 50% 0; animation: mvPuente 5s ease-in-out infinite; }
+    @keyframes mvPuente { 0%,100% { transform: translateY(0) skewX(-.8deg); } 50% { transform: translateY(2.500px) skewX(.8deg); } }
+    .mv-cascada { animation: mvCascada 2.600s linear infinite; }
+    @keyframes mvCascada { from { stroke-dashoffset: 170; } to { stroke-dashoffset: 0; } }
     .ap-portada { height: min(78vw, 390px); }
     .ap-hecho { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; font-weight: 600; color: #2E5E5D; }
     .ap-hecho svg { width: 14px; height: 14px; }
-    .ap-grupos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 18px; border-radius: 16px; background: #F1EAD9; }
-    .ap-grupos button { min-height: 44px; border-radius: 12px; font-size: 15px; font-weight: 600; color: #493A23; }
-    .ap-grupos button[aria-pressed="true"] { background: #493A23; color: #fff; }
     /* Segunda barra: voz y música */
     .nav-title.largo { font-size: clamp(16px, 4.700vw, 19px); line-height: 22px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
     .barra-voz { max-width: 32rem; margin: 0 auto; display: flex; gap: 10px; padding: 0 14px 8px; box-sizing: border-box; }
@@ -331,8 +365,22 @@
     #btnLeer { background: #3B7574; color: #fff; }
     #btnMusica { background: #FCFBF8; color: #493A23; border: 1px solid #D6CFC2; }
     #btnMusica[aria-pressed="true"] { background: #DCECEB; border-color: #3B7574; color: #224747; }
-    body.has-nav.has-voz { padding-top: 112px; }
-    body.has-voz #toastBanner { top: 122px; } /* que el aviso no tape los botones */
+    .barra-voz #btnVel { flex: none; width: 44px; height: 44px; border-radius: 99px; background: #FCFBF8; color: #493A23; border: 1px solid #D6CFC2; font-size: 14px; }
+    .barra-voz #btnVel.si { background: #DCECEB; border-color: #3B7574; color: #224747; }
+    /* Avance de la voz: línea y bolita */
+    .barra-avance { --lleno: #3B7574; --vacio: #D6CFC2; max-width: 32rem; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 0 16px 6px; box-sizing: border-box; font-size: 13px; line-height: 18px; color: #6b645f; font-variant-numeric: tabular-nums; }
+    html.oscuro .barra-avance { --lleno: #8FCBC8; --vacio: #57504A; }
+    .barra-voz.hidden + .barra-avance { display: none; }
+    #avance { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 28px; margin: 0; background: none; cursor: pointer; touch-action: none; }
+    #avance::-webkit-slider-runnable-track { height: 5px; border-radius: 9px; background: linear-gradient(var(--lleno), var(--lleno)) 0 / calc(8px + (100% - 16px) * var(--p, 0)) 100% no-repeat var(--vacio); }
+    #avance::-moz-range-track { height: 5px; border-radius: 9px; background: var(--vacio); }
+    #avance::-moz-range-progress { height: 5px; border-radius: 9px; background: var(--lleno); }
+    #avance::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5.5px; border-radius: 99px; background: var(--lleno); }
+    #avance::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 99px; background: var(--lleno); }
+    #avance:focus-visible { outline: 2px solid var(--lleno); outline-offset: 2px; border-radius: 9px; }
+    .ap-min { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: #6b645f; white-space: nowrap; }
+    body.has-nav.has-voz { padding-top: 146px; }
+    body.has-voz #toastBanner { top: 156px; } /* que el aviso no tape los botones */
     .ap-voz { touch-action: manipulation; } /* doble toque para seguir desde ahí, sin ampliar la página */
     .ap-ojo { margin-top: 14px; padding: 18px; border-radius: 16px; background: #F1EAD9; color: #272522; font-size: 17px; line-height: 27px; }
     .ap-ojo b { color: #863F22; }
@@ -376,6 +424,10 @@
     .ap-texto { margin-top: 18px; }
     .ap-texto p { font-family: 'Lora', serif; font-size: 18px; line-height: 30px; color: #272522; margin-bottom: 14px; border-radius: 8px; transition: background-color .3s, box-shadow .3s; }
     .ap-leyendo { background: #F9E4D6; box-shadow: 0 0 0 6px #F9E4D6; }
+    ::highlight(frase) { background-color: #F2B78F; color: #272522; }
+    .ap-idea ::highlight(frase) { background-color: #8CC4C0; }
+    html.oscuro ::highlight(frase) { background-color: #8A4526; color: #FFF6EA; }
+    html.oscuro .ap-idea ::highlight(frase) { background-color: #3F7F7C; }
     .ap-idea { margin-top: 22px; padding: 18px; border-radius: 16px; background: #DCECEB; color: #224747; font-size: 17px; line-height: 27px; }
     .ap-idea p { border-radius: 8px; }
     .ap-idea .ap-leyendo { background: #B8D8D6; box-shadow: 0 0 0 6px #B8D8D6; }
@@ -548,12 +600,16 @@
     html.oscuro .home-ver{color:#B9B1A7}
     html.oscuro .splash-ver{color:#B9B1A7}
     html.oscuro .ap-carta{background:#2A2622;border:1px solid #3D3833}
+    html.oscuro .home-tit h2{color:#EFE8DC}
+    html.oscuro .home-tit p{color:#B9B1A7}
+    html.oscuro .home-raya{border-top:1px solid #57504A}
     html.oscuro .ap-hecho{color:#8FCBC8}
-    html.oscuro .ap-grupos{background:#39332A}
-    html.oscuro .ap-grupos button{color:#E0CDA8}
-    html.oscuro .ap-grupos button[aria-pressed="true"]{background:#6B5535}
     html.oscuro #btnMusica{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
     html.oscuro #btnMusica[aria-pressed="true"]{background:#213A3A;border-color:#5A9E9C;color:#A9D6D3}
+    html.oscuro .barra-voz #btnVel{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
+    html.oscuro .barra-voz #btnVel.si{background:#213A3A;border-color:#5A9E9C;color:#A9D6D3}
+    html.oscuro .barra-avance{color:#B9B1A7}
+    html.oscuro .ap-min{color:#B9B1A7}
     html.oscuro .ap-ojo{background:#39332A;color:#EFE8DC}
     html.oscuro .ap-ojo b{color:#EDA886}
     html.oscuro .ap-ojo button{color:#E0CDA8}
@@ -575,6 +631,7 @@
     html.oscuro .ap-ensena{border-bottom:1px solid #3D3833;color:#A9D6D3}
     html.oscuro .ap-texto p{color:#EFE8DC}
     html.oscuro .ap-leyendo{background:#46291D;box-shadow:0 0 0 6px #46291D}
+    html.oscuro ::highlight(frase){color:#EFE8DC}
     html.oscuro .ap-idea{background:#213A3A;color:#A9D6D3}
     html.oscuro .ap-idea .ap-leyendo{background:#31504F;box-shadow:0 0 0 6px #31504F}
     html.oscuro .ap-aviso{color:#D9D1C6}
@@ -627,8 +684,10 @@
     </div>
     <div class="barra-voz hidden" id="barraVoz">
       <button type="button" id="btnLeer" onclick="leerCuento(pantallaActual)"></button>
+      <button type="button" id="btnVel" onclick="cambiaVelocidad()"></button>
       <button type="button" id="btnMusica" onclick="alternaMusica()" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span>Música</span></button>
     </div>
+    <div class="barra-avance"><span id="avanceVa">0:00</span><input type="range" id="avance" min="0" max="1" value="0" step="0.1" aria-label="Avance del relato" /><span id="avanceDe"></span></div>
   </div>
 
   <!-- MENÚ ☰ -->
@@ -2398,7 +2457,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.12'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.13'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2407,12 +2466,14 @@
     };
 
     const NOMBRE_PANTALLA = { 1: 'Polaridades', 2: 'Diálogo y voz', 3: 'Coexistencia' };
+    let yInicio = 0;
     let pantallaActual = null;   // 'inicio' | 1 | 2 | 3 | 's1' | 's1-0'…
     let desdeHistorial = false;  // true mientras se pinta una pantalla por el botón atrás
 
     // Muestra el Inicio o una pantalla del diálogo, con su barra fija, y lo apunta en el historial del navegador
     function mostrarPantalla(p, sustituye) {
       const esInicio = p === 'inicio', esAp = esApartado(p);
+      if (pantallaActual === 'inicio' && !esInicio) yInicio = scrollY;
       pararLectura();
       pararRespirar();
       document.getElementById('homeScreen').classList.toggle('hidden', !esInicio);
@@ -2430,7 +2491,7 @@
       stopSingleFieldMic();
       if (primeraVez) { try { history.replaceState({ p: 'inicio' }, ''); } catch (e) {} }
       mostrarPantalla('inicio');
-      window.scrollTo({ top: 0 });
+      window.scrollTo({ top: desdeHistorial ? yInicio : 0 });
     }
 
     // «<» de la barra: a la pantalla anterior (igual que el botón atrás del móvil)
@@ -2498,9 +2559,9 @@
 
     const APARTADOS = {
       s1: {
-        nav: 'Qué es', escena: 'valle',
+        nav: 'Qué es', escena: 'cielos',
         titulo: 'Qué es ir más allá del bien y del mal',
-        corto: '6 cuentos y 6 enseñanzas, para leer o escuchar.',
+        corto: '6 cuentos, para leer o escuchar.',
         intro: 'Seis cuentos cortos. Léelos o escúchalos, de uno en uno y sin prisa. Cada uno termina con una pregunta para ti.',
         unidad: 'Cuento',
         items: [
@@ -2600,7 +2661,7 @@
       },
 
       s2: {
-        nav: 'Qué no es', escena: 'globo', 
+        nav: 'Qué no es', escena: 'cruce', 
         titulo: 'Qué no es ir más allá del bien y del mal',
         corto: '3 desvíos en el camino de trascender.',
         intro: 'Esta idea se entiende mal con facilidad. Aquí tienes los tres desvíos más comunes, cómo notar que te has desviado y cómo volver.',
@@ -2731,13 +2792,13 @@
 
     // Las 6 enseñanzas: los puntos principales del libro, contados como relatos de hoy
     APARTADOS.s4 = {
-        nav: 'Qué es',
-        titulo: 'Qué es ir más allá del bien y del mal',
-        corto: '6 enseñanzas en forma de relato.',
+        nav: 'Enseñanzas',
+        titulo: '6 enseñanzas',
+        corto: 'Los puntos principales, contados con gente de hoy.',
         intro: 'Los seis puntos principales de esta filosofía. Cada uno empieza con la idea y sigue con un relato de gente de hoy.',
         unidad: 'Enseñanza',
         items: [
-          { id: 'r-etiqueta', titulo: 'Lo bueno y lo malo nacen juntos', gancho: 'La maestra que repartía una estrella.',
+          { id: 'r-etiqueta', escena: 'tablero', titulo: 'Lo bueno y lo malo nacen juntos', gancho: 'La maestra que repartía una estrella.',
             ensena: 'Cuando llamas «bueno» a algo, lo demás pasa a ser «menos bueno» en ese mismo momento. Los dos nombres los pones tú, y llegan a la vez.',
             texto: [
               'Nuria es maestra y da clase a niños de seis años. Un lunes colgó en la pared un tablero nuevo que se llamaba «El compañero de la semana». El primer elegido fue Leo, un niño que había recogido las pinturas sin que nadie se lo pidiera. Nuria puso su foto en el tablero, le pegó al lado una estrella dorada y pidió a los demás niños que le aplaudieran.',
@@ -2754,7 +2815,7 @@
             pregunta: '¿Qué llamas «bueno» en tu casa o en tu trabajo? ¿Quién se queda al otro lado?',
             origen: 'Relato propio. La enseñanza viene del capítulo 2 del Tao Te Ching, de Lao Tsu.' },
 
-          { id: 'r-pelea', titulo: 'Pelear con el dolor lo hace más grande', gancho: 'Las tres y diez de la madrugada.',
+          { id: 'r-pelea', escena: 'cocina', titulo: 'Pelear con el dolor lo hace más grande', gancho: 'Las tres y diez de la madrugada.',
             ensena: 'Las malas rachas vienen. Una parte del dolor es de la racha, y otra la ponemos nosotros al pelearnos con ella.',
             texto: [
               'Andrés se despertó a las tres y diez de la madrugada. Miró el reloj e hizo la cuenta: si se dormía enseguida, podía descansar tres horas y cincuenta minutos antes de que sonara el despertador.',
@@ -2771,7 +2832,7 @@
             pregunta: '¿Contra qué estás peleando que, de momento, ya está aquí?',
             origen: 'Relato propio. La enseñanza viene de la imagen de la montaña y el valle.' },
 
-          { id: 'r-espejo', titulo: 'Lo que te enciende del otro habla de ti', gancho: 'La compañera que se iba a las cinco.',
+          { id: 'r-espejo', escena: 'oficina', titulo: 'Lo que te enciende del otro habla de ti', gancho: 'La compañera que se iba a las cinco.',
             ensena: 'Lo que escondemos de nosotros lo vemos enseguida en los demás. Cuando algo de alguien te enciende más de la cuenta, suele traer un recado para ti.',
             texto: [
               'Marina no soportaba a Rocío, una compañera de la oficina. Todos los días, a las cinco en punto, Rocío cerraba el portátil, decía «hasta mañana» y se iba tan tranquila.',
@@ -2792,7 +2853,7 @@
             pregunta: '¿Quién te saca de quicio? ¿Qué se permite esa persona que tú no te permites?',
             origen: 'Relato propio. La enseñanza viene de la idea de la proyección de la sombra, de Carl Gustav Jung.' },
 
-          { id: 'r-razon', titulo: 'El bien a la fuerza también hace daño', gancho: 'La lista de la nevera.',
+          { id: 'r-razon', escena: 'nevera', titulo: 'El bien a la fuerza también hace daño', gancho: 'La lista de la nevera.',
             ensena: 'Quien está muy seguro de tener el bien de su lado puede dejar de ver a quién aplasta. Ha pasado en guerras enteras, y pasa en las cocinas.',
             texto: [
               'Tomás decidió que su familia iba a llevar una vida sana. Escribió una lista de normas y la pegó en la nevera: sin azúcar, sin pantallas, sin gritos. Tenía razón en casi todo, y eso lo ponía más difícil.',
@@ -2810,7 +2871,7 @@
             pregunta: '¿En qué tienes tanta razón que ya no escuchas?',
             origen: 'Relato propio. La enseñanza viene de lo que cuenta la historia sobre la búsqueda del bien puro.' },
 
-          { id: 'r-entero', titulo: 'Una persona es más que su peor día', gancho: 'Dos hermanos y un taller de bicicletas.',
+          { id: 'r-entero', escena: 'taller', titulo: 'Una persona es más que su peor día', gancho: 'Dos hermanos y un taller de bicicletas.',
             ensena: 'Puedes frenar el daño y, a la vez, seguir viendo a la persona entera. Son dos cosas distintas, y caben juntas.',
             texto: [
               'Pilar y su hermano Julián tenían un taller de bicicletas. Un invierno, Pilar descubrió que faltaban seis mil euros. Los había cogido Julián, para pagar deudas de juego.',
@@ -2827,7 +2888,7 @@
             pregunta: '¿A quién has reducido a una sola cosa? ¿Qué más hay?',
             origen: 'Relato propio. La enseñanza viene de las historias de reconciliación, como la de Sudáfrica después del apartheid.' },
 
-          { id: 'r-solo', titulo: 'La bondad sale cuando dejas de vigilarte', gancho: 'Un voluntario, una anciana y muchos calcetines.',
+          { id: 'r-solo', escena: 'calcetines', titulo: 'La bondad sale cuando dejas de vigilarte', gancho: 'Un voluntario, una anciana y muchos calcetines.',
             ensena: 'Esforzarse por parecer bueno cansa y pone distancia. Cuando dejas de vigilarte, queda sitio para la otra persona, y ayudar sale casi solo.',
             texto: [
               'Samuel quería ser un buen voluntario. Todos los miércoles iba a una residencia de ancianos a hacer compañía a Amparo, una mujer de ochenta y ocho años. Llevaba preparados los temas de conversación, la voz alegre y unas cuantas frases de ánimo.',
@@ -2846,14 +2907,14 @@
         ]
     };
 
-    // El relato completo: texto propio en dos partes («## » = título dentro del texto)
+    // El ensayo: texto propio en dos partes («## » = título dentro del texto)
     APARTADOS.s5 = {
-        nav: 'El relato completo', escena: 'rio',
+        nav: 'Ensayo', escena: 'libro',
         titulo: 'La ilusión del bien y del mal',
-        corto: 'El relato completo, en dos partes, para leer o escuchar.',
+        corto: 'Ensayo en dos partes, para leer o escuchar.',
         intro: 'La idea entera, contada con calma. La primera parte explica por qué lo bueno y lo malo nacen juntos. La segunda, en qué es fácil tropezar.',
         items: [
-          { id: 'bm-1', escena: 'valle', titulo: 'Parte 1: por qué el bien y el mal nacen juntos', gancho: 'Una guerra que no se ve, y cómo dejarla.',
+          { id: 'bm-1', escena: 'gemelos', titulo: 'Parte 1: por qué el bien y el mal nacen juntos', gancho: 'Una guerra que no se ve, y cómo dejarla.',
             texto: [
               '## Una guerra que no se ve',
               'Hay personas que se levantan por la mañana y, antes de poner un pie en el suelo, ya se han juzgado. He dormido demasiado. Ayer hablé de más. Hoy tengo que ser mejor. No hay nadie más en la habitación y, sin embargo, ya hay dos bandos: el que acusa y el que se defiende.',
@@ -2888,7 +2949,7 @@
             pregunta: '¿Qué parte de ti, o de tu vida, llevas tiempo tratando como a un enemigo?',
             origen: 'Texto propio, inspirado en el Tao Te Ching, de Lao Tsu, y en la idea de la sombra, de Carl Gustav Jung.' },
 
-          { id: 'bm-2', escena: 'arbol', titulo: 'Parte 2: en qué es fácil tropezar', gancho: 'Cinco tropiezos, y cómo saber si vas bien.',
+          { id: 'bm-2', escena: 'puente', titulo: 'Parte 2: en qué es fácil tropezar', gancho: 'Cinco tropiezos, y cómo saber si vas bien.',
             texto: [
               '## Una buena idea, mal usada',
               'Un cuchillo de cocina sirve para preparar la cena, y también puede cortarte un dedo. Con esta idea pasa algo parecido. Bien entendida, te acerca a la gente y a tu vida. Mal entendida, se convierte en una excusa. Estos son los tropiezos más comunes.',
@@ -2928,7 +2989,7 @@
       s1: {
         nav: 'What it is',
         titulo: 'What going beyond good and evil means',
-        corto: '6 stories and 6 teachings, to read or listen to.',
+        corto: '6 stories, to read or listen to.',
         intro: 'Six short stories. Read them or listen to them, one at a time and without hurry. Each one ends with a question for you.',
         items: {
           pintor: { titulo: 'The Painter Who Wanted No Shadows', gancho: 'We see the light because of the dark.',
@@ -3138,9 +3199,9 @@
       },
 
       s4: {
-        nav: 'What it is',
-        titulo: 'What going beyond good and evil means',
-        corto: '6 teachings told as stories.',
+        nav: 'Teachings',
+        titulo: '6 teachings',
+        corto: 'The main points, told through people of today.',
         intro: 'The six main points of this philosophy. Each one starts with the idea and goes on with a story about people of today.',
         items: {
           'r-etiqueta': { titulo: 'Good and Bad Are Born Together', gancho: 'The teacher who gave out a star.',
@@ -3248,9 +3309,9 @@
       },
 
       s5: {
-        nav: 'The full story',
+        nav: 'Essay',
         titulo: 'The illusion of good and evil',
-        corto: 'The full story, in two parts, to read or listen to.',
+        corto: 'An essay in two parts, to read or listen to.',
         intro: 'The whole idea, told without hurry. The first part explains why good and bad are born together. The second, where it is easy to trip.',
         items: {
           'bm-1': { titulo: 'Part 1: Why Good and Evil Are Born Together', gancho: 'A war no one sees, and how to leave it.',
@@ -3330,6 +3391,8 @@
     const AUDIOS_ES = {"pintor":[0.25,3.25,18.39,22.08,24.18,28.66,50.6,60.17,63.29,74.37,88.01],"valle":[0.25,3.18,19.59,30.66,45.39,50.24,55.7,64.94,72.61,84.31],"caballo":[0.25,4.17,9.96,12.96,15.42,20.7,22.15,23.58,28.36,29.82,31.25,40.72,44.0,46.82,48.7,57.36,71.54],"sombra":[0.25,3.22,12.34,17.01,31.84,54.75,67.27,74.95,89.73],"sotano":[0.25,2.78,13.8,29.98,37.02,53.87,60.7,65.79,75.72,86.62,100.22],"rio":[0.25,2.7,6.07,14.23,29.71,38.11,44.1,49.99,60.11,71.02,84.83],"r-etiqueta":[0.25,3.37,13.09,35.47,41.0,43.99,48.82,51.44,72.54,95.62,104.19,113.16,131.78],"r-pelea":[0.25,3.57,12.23,25.47,47.17,57.25,66.03,72.78,80.65,84.64,97.28,111.25,125.09],"r-espejo":[0.25,3.37,13.28,25.34,31.9,37.86,40.39,42.38,44.23,45.35,49.29,65.14,75.99,79.37,82.67,93.78,106.3],"r-razon":[0.25,3.58,13.13,28.32,43.11,52.44,60.82,73.3,79.33,93.24,95.12,102.75,112.0,126.91],"r-entero":[0.25,3.45,12.5,25.02,44.6,62.31,67.75,75.56,78.62,81.2,94.97,108.77,124.76],"r-solo":[0.25,3.96,14.76,32.14,43.73,50.74,54.28,57.27,78.86,82.47,86.85,96.65,111.86],"aplaudir":[0.25,2.97,21.09,30.21,34.89,48.16,54.34],"todovale":[0.25,2.5,17.1,20.3,36.33,47.14,53.94],"huida":[0.25,2.59,11.33,15.23,24.96,36.08,43.27,55.49,60.98],"bm-1":[0.25,4.67,6.84,26.85,43.26,58.05,60.7,75.22,98.24,114.65,126.69,128.8,138.31,164.18,176.71,189.39,191.87,214.08,225.86,241.77,257.75,260.52,281.61,311.56,321.46,324.05,340.05,353.79,371.34,383.75,400.11],"bm-2":[0.25,4.04,6.77,27.56,31.35,45.09,62.64,77.19,80.89,98.48,110.71,124.08,127.65,140.86,153.05,164.35,167.33,189.22,203.14,212.78,215.01,228.2,244.76,254.37,262.27,273.37]};
     // Voz grabada: segundo en que empieza cada trozo (.ap-voz) de audio/en/<id>.mp3. Lo genera graba.py
     const AUDIOS_EN = {"pintor":[0.25,3.56,18.11,22.25,24.83,29.29,51.84,61.1,64.33,75.96,90.45],"valle":[0.25,3.65,20.34,30.57,45.96,51.07,56.39,65.42,72.97,84.8],"caballo":[0.25,3.85,9.22,11.89,14.29,19.52,20.8,22.16,27.7,29.04,30.4,39.78,42.81,45.78,47.59,56.71,72.48],"sombra":[0.25,3.36,12.39,16.78,31.98,55.37,67.37,75.12,88.74],"sotano":[0.25,2.89,14.25,31.14,39.18,56.07,64.75,70.45,80.96,93.97,109.12],"rio":[0.25,2.75,6.19,14.25,28.49,36.25,41.28,47.76,58.02,70.22,84.57],"r-etiqueta":[0.25,3.26,13.31,36.16,40.95,44.61,49.16,52.24,73.31,96.78,105.43,114.0,134.09],"r-pelea":[0.25,3.08,11.07,24.04,44.14,53.18,61.31,67.0,73.95,78.1,91.0,103.92,117.43],"r-espejo":[0.25,3.68,14.53,27.09,33.25,40.38,42.49,44.43,46.24,48.1,51.37,68.35,79.57,82.85,85.99,98.45,111.3],"r-razon":[0.25,3.42,13.18,28.28,42.19,51.94,60.62,72.05,78.23,91.09,93.36,101.28,109.75,123.06],"r-entero":[0.25,3.5,13.39,25.58,45.59,63.26,69.27,76.98,80.5,82.99,97.28,112.3,128.25],"r-solo":[0.25,3.49,14.65,30.53,41.1,48.46,52.28,55.45,74.63,78.48,83.28,91.94,107.04],"aplaudir":[0.25,3.63,22.52,31.77,36.89,52.01,59.01],"todovale":[0.25,3.12,17.61,20.73,36.39,47.94,55.23],"huida":[0.25,2.74,12.08,16.71,25.65,37.73,44.32,59.75,66.56],"bm-1":[0.25,4.86,7.36,29.64,46.21,62.71,65.84,80.52,104.71,119.92,133.96,136.11,146.03,174.49,187.15,198.9,201.22,222.79,236.17,253.81,269.46,272.1,294.45,325.19,336.64,339.17,356.24,370.15,388.43,401.04,418.5],"bm-2":[0.25,4.3,7.12,26.05,30.24,45.03,62.73,76.15,80.29,98.51,110.43,122.17,125.87,139.92,151.44,163.41,166.2,184.66,196.05,205.41,207.68,219.51,237.6,247.19,254.27,264.98]};
+    // Segundos que dura cada grabación. Lo mide montar.py
+    const DURAS = {"es":{"aplaudir":59.6,"bm-1":405.0,"bm-2":276.9,"caballo":74.8,"huida":65.3,"pintor":91.0,"r-entero":129.1,"r-espejo":111.6,"r-etiqueta":137.0,"r-pelea":129.0,"r-razon":130.0,"r-solo":118.2,"rio":90.0,"sombra":92.0,"sotano":104.5,"todovale":58.0,"valle":88.3},"en":{"aplaudir":64.8,"bm-1":423.2,"bm-2":268.1,"caballo":76.2,"huida":71.9,"pintor":93.8,"r-entero":132.8,"r-espejo":117.2,"r-etiqueta":139.4,"r-pelea":120.8,"r-razon":125.9,"r-solo":112.2,"rio":88.9,"sombra":91.3,"sotano":113.5,"todovale":59.8,"valle":88.1}}[IDIOMA];
     // Dónde empieza cada frase, además de la primera, dentro de cada trozo: [letra, segundo]. Lo genera frases.py
     const FRASES = {"es":{"pintor":[[],[[64,8.1],[131,12.99]],[],[[11,22.88]],[[30,26.73]],[[21,30.95],[37,32.78],[91,36.93],[154,41.3],[233,46.83]],[[99,57.13]],[],[[137,71.75]],[[23,76.81],[73,80.54],[103,83.52]],[]],"valle":[[],[[52,7.15],[108,11.8],[165,16.14]],[[25,22.19],[86,26.97]],[[33,33.67],[121,39.79]],[],[[40,53.37]],[[88,61.58],[102,62.54]],[[48,68.77]],[[23,75.07],[62,78.24]],[[27,86.73]]],"caballo":[[[15,2.16]],[[46,7.98]],[[19,11.13]],[],[],[],[],[],[],[],[[87,36.96]],[[20,41.89]],[],[],[[56,52.4]],[[23,59.8],[106,65.4],[143,68.72]],[]],"sombra":[[],[[72,8.66]],[[23,14.78]],[[30,19.95],[40,21.68],[85,25.63]],[[75,37.39],[145,42.64],[217,47.62],[270,51.6]],[[49,58.63],[60,60.54],[69,62.31]],[[51,70.94]],[[23,77.42],[98,82.4],[132,85.4]],[]],"sotano":[[],[[46,6.3],[93,10.05]],[[33,16.88],[55,19.28],[119,23.91]],[[50,34.49]],[[30,39.75],[73,43.57],[105,46.35],[173,51.43]],[[39,56.77],[60,58.93]],[[26,63.27]],[[41,69.01],[73,71.86]],[[54,79.86],[86,82.58]],[[23,89.06],[75,92.96],[121,96.28]],[[30,102.79]]],"rio":[[],[],[[67,11.55]],[[22,16.76],[114,23.42]],[[48,33.4]],[[29,40.03],[51,41.48]],[[47,47.5]],[[26,52.61],[54,55.51]],[[93,66.47]],[[23,73.48],[89,78.04],[119,80.92]],[[38,87.86]]],"r-etiqueta":[[],[[86,9.08]],[[50,17.01],[138,22.24],[234,28.38]],[],[[27,42.62]],[[45,47.21]],[],[[35,54.33],[84,58.01],[165,63.23],[228,67.98]],[[72,78.0],[164,83.71],[211,87.41]],[[35,98.54]],[[35,107.14]],[[23,115.6],[64,118.91],[113,122.71],[192,128.17]],[[48,135.03]]],"r-pelea":[[],[[25,6.12]],[[54,16.15]],[[64,30.12],[138,35.74],[171,38.74],[187,40.79]],[[48,51.07],[81,54.45]],[[45,60.88]],[[41,69.11],[58,71.06]],[[25,75.56],[48,78.1]],[],[[35,87.79],[58,90.25]],[[48,101.21],[106,105.53]],[[23,113.7],[87,118.29]],[]],"r-espejo":[[],[[63,7.76]],[[58,17.89]],[[18,26.34],[69,29.17]],[[48,35.52]],[],[],[],[],[[30,47.43]],[[44,52.75],[122,57.82],[189,62.77]],[[67,70.24],[99,73.05]],[[28,77.68]],[],[[73,87.83]],[[23,96.21],[68,99.75]],[[26,108.62]]],"r-razon":[[],[[86,8.8]],[[57,17.39],[149,24.28]],[[38,31.58],[146,38.52]],[],[],[[69,65.5],[106,69.07]],[[19,75.52]],[[46,83.03],[127,88.69]],[],[[56,99.58]],[[25,105.31]],[[23,114.46],[63,117.79],[134,123.28]],[]],"r-entero":[[],[[70,8.54]],[[58,16.66],[116,21.18]],[[106,31.8],[166,36.21],[216,40.27]],[[57,49.47],[117,53.64],[199,59.75]],[[50,65.93]],[[40,70.43],[68,73.06]],[],[],[[72,86.23],[127,90.17]],[[50,98.65],[98,102.12]],[[23,111.23],[91,115.84],[143,119.97]],[[39,127.85]]],"r-solo":[[],[[53,8.31]],[[38,17.93],[152,26.06]],[[60,36.5],[82,39.08]],[[39,46.93]],[],[],[[22,59.6],[125,66.64],[184,71.03],[235,74.88]],[],[],[[74,92.22]],[[23,99.11],[65,102.52],[106,106.0]],[[39,114.96]]],"aplaudir":[[],[[41,6.11],[135,11.95],[149,13.06],[193,16.66],[199,17.4],[212,19.17]],[[35,24.22]],[],[[27,37.43],[115,44.11]],[],[]],"todovale":[[],[[82,8.09],[114,11.05]],[],[[45,23.51],[92,27.62],[118,30.18],[157,33.23]],[[62,40.77]],[],[]],"huida":[[],[[37,5.57]],[[26,12.74]],[[50,19.81]],[[38,28.07],[108,32.89]],[[54,40.28]],[[74,48.42]],[],[]],"bm-1":[[],[],[[100,13.45],[122,15.75],[141,17.92],[166,20.36]],[[32,29.74],[145,37.96],[174,40.76]],[[80,48.72],[145,53.4]],[],[[31,63.3],[81,67.02],[144,71.26]],[[62,79.58],[124,83.92],[155,86.65],[229,91.7],[271,95.02]],[[39,101.42],[76,104.58],[106,107.56]],[[104,120.95]],[],[[18,131.03],[66,134.66]],[[33,141.29],[127,148.04],[173,150.41],[247,157.43]],[[95,170.32]],[[48,180.38],[106,184.37]],[],[[73,196.72],[104,199.8],[184,206.15]],[[107,220.72],[135,223.4]],[[65,230.34],[172,237.9]],[[57,245.97],[149,252.62]],[],[[93,266.55],[168,271.49],[223,275.39]],[[38,284.56],[151,291.9],[222,296.92],[309,302.55],[360,306.55]],[[35,314.89]],[],[[39,327.29],[76,330.24],[148,335.56]],[[23,342.49],[117,348.8],[146,351.57]],[[42,357.26],[136,363.56]],[[62,375.85]],[[23,386.2],[108,391.98],[150,395.81]],[]],"bm-2":[[],[],[[85,12.66],[119,15.82],[169,19.93],[212,23.71]],[],[[73,36.43],[153,41.81]],[[23,47.6],[44,47.95],[64,48.95],[84,51.27],[109,53.63]],[[29,65.21],[61,67.99],[107,71.47]],[],[[107,88.38],[176,93.77]],[[60,102.85],[97,105.88]],[[53,114.28],[62,114.98],[109,118.35],[140,121.15]],[],[[34,130.73],[107,135.7]],[[96,147.53]],[[56,157.47]],[],[[34,170.3],[84,174.26],[142,178.52],[191,182.51],[263,187.61]],[[49,193.14],[150,199.86]],[[18,205.51],[55,209.01]],[],[[30,217.91],[69,221.42],[102,224.63]],[[106,235.71],[134,238.43]],[[96,251.33]],[[42,257.78]],[[45,266.04]],[]]},"en":{"pintor":[[],[[64,7.65],[122,12.58]],[],[],[[35,27.68]],[[23,31.6],[51,34.19],[97,38.12],[157,42.57],[239,48.23]],[[97,58.0]],[],[[52,68.33],[126,73.32]],[[36,78.79],[93,82.66],[128,85.65]],[]],"valle":[[],[[59,7.69],[139,12.5],[203,16.63]],[[23,22.1],[101,26.73]],[[42,33.38],[148,39.85]],[],[[52,54.24]],[[91,62.39]],[[49,68.83]],[[36,75.22],[88,78.09]],[[29,86.5]]],"caballo":[[[11,1.86]],[[32,6.84]],[],[],[],[],[],[],[],[],[[88,35.95]],[],[],[],[[54,51.65]],[[36,59.52],[128,65.71],[167,68.81]],[]],"sombra":[[],[[74,8.16]],[[27,14.43]],[[36,19.42],[48,20.79],[104,24.61]],[[83,37.77],[152,43.41],[219,47.84],[275,51.02]],[[47,58.57],[61,60.03],[74,61.48]],[[64,70.99]],[[36,77.36],[122,82.11],[157,84.32]],[]],"sotano":[[],[[43,6.04],[96,10.01]],[[35,16.94],[62,19.52],[121,23.86]],[[22,33.42],[55,36.55]],[[32,41.79],[81,45.88],[113,48.71],[181,53.6]],[[57,59.98],[85,62.83]],[[27,67.57]],[[29,73.18],[63,76.11]],[[76,86.19],[110,88.9]],[[36,96.78],[95,100.7],[152,104.52]],[[33,111.54]]],"rio":[[],[],[[49,8.97],[78,11.64]],[[26,16.03],[118,21.59]],[[46,31.52]],[[48,39.01]],[[55,44.24]],[[22,49.35],[53,51.92]],[[62,62.09],[105,64.9]],[[36,72.48],[129,77.93],[154,79.87]],[[48,87.2]]],"r-etiqueta":[[],[[89,8.57]],[[55,17.68],[133,22.88],[218,28.98]],[],[],[[55,47.95]],[],[[33,55.03],[86,58.71],[164,63.24],[233,68.16]],[[75,78.87],[169,84.53],[213,87.9]],[[29,99.55]],[[30,108.38]],[[36,116.83],[78,120.15],[126,123.86],[221,130.24]],[[44,137.18]]],"r-pelea":[[],[[17,4.67]],[[49,14.41]],[[66,28.5],[145,33.64],[172,35.55],[195,37.34]],[[57,47.59],[100,50.53]],[[39,55.74]],[[49,64.53],[61,65.53]],[[32,69.63],[51,71.33]],[],[[34,80.6],[68,82.79]],[[51,94.46],[101,97.48]],[[36,106.18],[88,109.7]],[]],"r-espejo":[[],[[60,8.31]],[[56,19.17]],[[22,28.27],[64,30.72]],[[51,36.99]],[],[],[],[],[],[[55,55.32],[135,60.54],[209,65.94]],[[66,73.96],[99,76.65]],[[29,81.27]],[],[[96,92.05]],[[36,101.26],[103,105.5]],[[28,113.69]]],"r-razon":[[],[[88,8.74]],[[65,17.44],[153,23.8]],[[47,31.0],[158,37.4]],[],[],[[72,65.35],[101,68.02]],[[19,73.77]],[[49,81.37],[132,86.19]],[],[[70,97.79]],[[29,103.26]],[[36,112.0],[84,114.87],[155,119.68]],[]],"r-entero":[[],[[75,9.14]],[[49,17.22],[116,22.18]],[[106,32.45],[159,36.32],[209,40.46]],[[63,50.65],[122,54.39],[216,60.79]],[[55,67.44]],[[45,72.13],[83,74.3]],[],[],[[82,88.44],[132,92.2]],[[54,101.31],[103,104.91]],[[36,115.11],[109,119.86],[162,123.96]],[[40,131.28]]],"r-solo":[[],[[52,7.18]],[[38,17.08],[129,23.26]],[[56,34.33],[79,36.32]],[[48,44.54]],[],[],[[21,57.35],[112,62.71],[171,67.17],[224,70.55]],[],[],[[81,88.29]],[[36,94.19],[85,97.47],[120,100.08]],[[36,108.95]]],"aplaudir":[[],[[43,7.37],[136,12.92],[188,17.63],[217,20.43]],[[36,25.74]],[],[[35,39.75],[147,47.33]],[],[]],"todovale":[[],[[79,8.31],[115,10.79]],[],[[48,23.96],[92,27.43],[125,30.39],[166,33.36]],[[86,41.86]],[],[]],"huida":[[],[[40,6.01]],[],[[55,20.75]],[[38,28.86],[119,33.83]],[[32,40.96]],[[96,50.65]],[],[]],"bm-1":[[[8,1.1]],[],[[111,14.47],[129,16.79],[158,19.45],[185,21.96]],[[28,32.22],[141,40.9],[164,43.45]],[[80,51.76],[150,57.0]],[],[[24,67.88],[76,71.51],[157,76.82]],[[64,85.13],[119,89.29],[162,92.64],[241,98.2],[277,101.28]],[[41,107.78],[74,110.91],[101,113.53]],[[115,127.11]],[],[[20,138.08],[74,141.94]],[[26,148.62],[129,155.45],[191,158.42],[273,162.95]],[[112,181.17]],[[46,190.43],[103,194.19]],[],[[78,206.23],[107,209.04],[176,214.97]],[[122,230.08],[157,232.91]],[[70,240.84],[197,249.61]],[[55,257.65],[149,263.87]],[],[[86,278.23],[169,283.63],[226,287.62]],[[40,297.57],[156,305.57],[222,310.5],[297,315.74],[349,319.92]],[[50,329.25]],[],[[35,342.33],[74,345.39],[163,351.08]],[[33,358.93],[147,365.46],[170,367.78]],[[41,373.59],[138,380.75]],[[70,393.22]],[[36,403.84],[131,409.96],[172,413.91]],[]],"bm-2":[[[8,1.28]],[],[[76,11.71],[118,14.17],[184,19.02],[227,22.55]],[],[[89,35.59],[183,41.53]],[[30,47.05],[81,50.54],[108,52.43],[135,54.67]],[[39,65.07],[76,67.41],[123,70.11]],[],[[105,87.32],[195,93.52]],[[59,102.06],[110,105.24]],[[53,113.21],[69,114.26],[111,116.86],[148,119.17]],[],[[34,128.4],[121,133.86]],[[71,145.31]],[[74,155.95]],[],[[28,168.54],[81,171.94],[132,174.96],[187,178.8],[267,183.14]],[[44,187.56],[133,192.76]],[[25,198.1],[72,201.02]],[],[[33,209.54],[87,212.65],[140,215.65]],[[126,227.91],[162,230.19]],[[93,243.66]],[[54,250.16]],[[46,256.97]],[]]}}[IDIOMA];
 
@@ -3543,6 +3606,313 @@
       if (video) return `<div class="esc"><video src="${video}" autoplay muted loop playsinline></video></div>`;
       return `<div class="esc" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${ESCENAS[nombre]('_e' + (++escenaN))}</svg></div>`;
     }
+    // Un dibujo por enseñanza, con la misma regla: todo quieto menos una cosa
+    Object.assign(ESCENAS, {
+      // Lo bueno y lo malo nacen juntos: el tablero de la clase, con una sola estrella
+      tablero: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0DDB6"/><stop offset="1" stop-color="#CFA873"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C98F57"/><stop offset="1" stop-color="#A46C3A"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A6A3C"/><stop offset="1" stop-color="#5E3B1E"/></linearGradient>
+          <radialGradient id="d${u}"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".95"/><stop offset=".45" stop-color="#FFE08A" stop-opacity=".4"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><path d="M0 0H120L-20 260H0Z" fill="#FFF6DD" opacity=".35"/>
+        <rect x="66" y="42" width="276" height="164" rx="6" fill="#3B2415" opacity=".22"/>
+        <rect x="60" y="36" width="276" height="164" rx="6" fill="#6B4322"/><rect x="69" y="45" width="258" height="146" rx="2" fill="url(#b${u})"/>
+        ${varias(46, i => `<circle cx="${(74 + azar(i) * 248).toFixed(1)}" cy="${(50 + azar(i + 60) * 136).toFixed(1)}" r="1.200" fill="#7C4D26" opacity=".45"/>`)}
+        ${[[88, 66, -4], [88, 130, 3], [262, 64, 4], [264, 130, -3]].map(([x, y, r]) => `<g transform="rotate(${r} ${x + 22} ${y + 24})"><g class="mv-papel" style="animation-delay:-${(x + y) % 5}s"><rect x="${x + 2}" y="${y + 3}" width="44" height="48" fill="#3B2415" opacity=".25"/><rect x="${x}" y="${y}" width="44" height="48" fill="#E9DCC2"/><rect x="${x + 5}" y="${y + 5}" width="34" height="32" fill="#C9B48E"/><circle cx="${x + 22}" cy="${y + 18}" r="7" fill="#A98F6C"/><path d="M${x + 9} ${y + 37}C${x + 11} ${y + 25} ${x + 33} ${y + 25} ${x + 35} ${y + 37}Z" fill="#A98F6C"/><circle cx="${x + 22}" cy="${y}" r="3" fill="#8A5930"/></g></g>`).join('')}
+        <rect x="156" y="62" width="84" height="108" fill="#3B2415" opacity=".28"/><rect x="152" y="58" width="84" height="108" fill="#FFFDF6"/>
+        <rect x="160" y="66" width="68" height="76" fill="#8FBDB8"/><path d="M168 142C170 116 218 116 220 142Z" fill="#C4683F"/><circle cx="194" cy="100" r="19" fill="#EBC09A"/><path d="M174 98C172 76 216 74 214 98C206 90 198 88 192 90C186 90 180 92 174 98Z" fill="#5B3A22"/><circle cx="187" cy="102" r="1.800" fill="#33261C"/><circle cx="201" cy="102" r="1.800" fill="#33261C"/><path d="M187 109C191 113 197 113 201 109" stroke="#8A4A2C" stroke-width="1.800" fill="none" stroke-linecap="round"/>
+        <path d="M172 154H216" stroke="#CDBB99" stroke-width="4" stroke-linecap="round"/><circle cx="194" cy="58" r="4" fill="#A95330"/>
+        <circle class="mv-halo" cx="236" cy="68" r="44" fill="url(#d${u})"/>
+        <path d="M236 46L242.500 59.500L257 61.500L246.500 72L249 86.500L236 79.500L223 86.500L225.500 72L215 61.500L229.500 59.500Z" fill="#F0B73E" stroke="#C98A1E" stroke-width="1.500" stroke-linejoin="round"/><path d="M236 52L240 62L236 70Z" fill="#FFE59C"/>
+        ${varias(12, i => `<circle class="mv-mota" style="animation-delay:-${(azar(i + 3) * 9).toFixed(1)}s;animation-duration:${(8 + azar(i) * 5).toFixed(1)}s" cx="${(8 + azar(i + 30) * 150).toFixed(0)}" cy="${(120 + azar(i + 61) * 110).toFixed(0)}" r="${(1 + azar(i + 9) * 1.300).toFixed(1)}" fill="#FFFBEA"/>`)}
+        <path d="M0 236H400V300H0Z" fill="url(#c${u})"/><path d="M0 236H400" stroke="#D9A566" stroke-width="2" opacity=".6"/>
+        <ellipse cx="92" cy="246" rx="34" ry="5" fill="#2A190D" opacity=".4"/><path d="M78 206L70 170M88 206V164M98 206L108 172" stroke-width="6" stroke-linecap="round" stroke="#C4683F"/><path d="M88 206V166" stroke="#3B7574" stroke-width="6" stroke-linecap="round"/><path d="M98 206L108 174" stroke="#E3B04B" stroke-width="6" stroke-linecap="round"/><path d="M70 202H108L104 244H74Z" fill="#E9DCC2"/><path d="M94 202H108L104 244H94Z" fill="#BFA67C"/>
+        <path d="M286 236C284 220 292 212 304 214C308 210 312 210 314 212C326 210 334 220 330 232C326 246 292 248 286 236Z" fill="#B4472F"/><path d="M308 214C308 206 312 202 318 200" stroke="#4A2D16" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M294 224C296 219 300 217 303 218" stroke="#F0A98C" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+
+      // Pelear con el dolor: la cocina a las tres y diez, y una infusión
+      cocina: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E4250"/><stop offset="1" stop-color="#141D26"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3550"/><stop offset="1" stop-color="#5D7F96"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F5138"/><stop offset="1" stop-color="#2B1C12"/></linearGradient>
+          <radialGradient id="d${u}"><stop offset="0" stop-color="#F6F1DC" stop-opacity=".6"/><stop offset="1" stop-color="#F6F1DC" stop-opacity="0"/></radialGradient>
+          <linearGradient id="e${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3E7CF"/><stop offset="1" stop-color="#9C8A70"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/>
+        <rect x="44" y="34" width="164" height="152" rx="3" fill="#C9BBA0"/><rect x="52" y="42" width="148" height="136" fill="url(#b${u})"/>
+        <circle cx="160" cy="80" r="46" fill="url(#d${u})"/><circle cx="160" cy="80" r="17" fill="#F8F2DC"/><circle cx="155" cy="76" r="3.500" fill="#DDD3B4"/><circle cx="165" cy="86" r="2.500" fill="#DDD3B4"/>
+        ${varias(12, i => `<circle cx="${(58 + azar(i + 5) * 84).toFixed(1)}" cy="${(48 + azar(i + 25) * 66).toFixed(1)}" r="${(.7 + azar(i) * .8).toFixed(1)}" fill="#FFF9E6" class="mv-brillo" style="animation-delay:-${(azar(i + 40) * 4).toFixed(1)}s"/>`)}
+        <clipPath id="f${u}"><rect x="52" y="42" width="148" height="136"/></clipPath><g clip-path="url(#f${u})"><g class="mv-deriva" fill="#8FA9B8" opacity=".45"><path d="M96 98C98 90 112 88 117 94C124 88 138 92 138 99H98C96 99 96 99 96 98ZM150 116C152 109 164 108 168 113C176 109 186 113 185 119H152C150 119 150 118 150 116Z"/></g></g>
+        <path d="M52 178V146H72V134H94V152H112V140H136V156H158V144H178V154H200V178Z" fill="#16242F"/><path d="M78 141H83V146H78ZM119 147H124V152H119Z" fill="#FFD27D"/><path class="mv-brillo" style="animation-duration:9s" d="M184 160H189V165H184Z" fill="#FFD27D"/>
+        <path d="M122 42V178M52 110H200" stroke="#C9BBA0" stroke-width="5"/><rect x="36" y="184" width="180" height="9" rx="2" fill="#A99A7E"/>
+        <path d="M52 193L20 300H190L208 193Z" fill="#9FBCCB" opacity=".09"/>
+        <circle cx="306" cy="88" r="38" fill="#0B1218" opacity=".5"/><circle cx="302" cy="84" r="38" fill="#7A5B3C"/><circle cx="302" cy="84" r="31" fill="#EFE5CE"/>
+        ${varias(12, i => `<path d="M302 57V${i % 3 ? 60 : 63}" stroke="#4A3A28" stroke-width="2" transform="rotate(${i * 30} 302 84)"/>`)}
+        <path d="M302 84L317.500 85.500" stroke="#33261C" stroke-width="4" stroke-linecap="round" transform="rotate(-1 302 84)"/><path d="M302 84L322 72.500" stroke="#33261C" stroke-width="2.600" stroke-linecap="round"/><circle cx="302" cy="84" r="3" fill="#A95330"/>
+        <path d="M0 222H400V300H0Z" fill="url(#c${u})"/><path d="M0 222H400" stroke="#A98660" stroke-width="2" opacity=".7"/>
+        <ellipse cx="286" cy="248" rx="62" ry="10" fill="#120B07" opacity=".5"/><ellipse cx="280" cy="243" rx="50" ry="9" fill="#CDBB99"/><ellipse cx="280" cy="241" rx="40" ry="6" fill="#A8956F"/>
+        <path d="M316 200C342 196 342 230 308 228" stroke="#C6B595" stroke-width="7" fill="none"/><path d="M244 188H318C318 220 308 240 296 241H266C254 240 244 220 244 188Z" fill="url(#e${u})"/><ellipse cx="281" cy="188" rx="37" ry="8" fill="#E9DCC2"/><ellipse cx="281" cy="189" rx="31" ry="5.500" fill="#8A4A22"/>
+        <path d="M262 190C258 204 252 210 254 220" stroke="#FFFDF6" stroke-width="1.500" fill="none"/><rect x="248" y="219" width="12" height="13" rx="1" fill="#3B7574"/>
+        <g fill="none" stroke="#F3EFE4" stroke-width="5" stroke-linecap="round">${[[268, 0], [282, 1.6], [296, 3.1]].map(([x, d]) => `<path class="mv-vapor" style="animation-delay:-${d}s" d="M${x} 178C${x - 9} 166 ${x + 9} 158 ${x} 144" opacity=".5"/>`).join('')}</g>`,
+
+      // Lo que te enciende del otro: la oficina a las cinco. Un portátil cerrado y otro encendido
+      oficina: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9B595"/><stop offset="1" stop-color="#8D7A62"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F93A0"/><stop offset=".55" stop-color="#EDB184"/><stop offset="1" stop-color="#F8DFAE"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94653A"/><stop offset="1" stop-color="#4F3019"/></linearGradient>
+          <radialGradient id="d${u}"><stop offset="0" stop-color="#DDF7F2" stop-opacity=".9"/><stop offset=".5" stop-color="#A5E0D8" stop-opacity=".35"/><stop offset="1" stop-color="#A5E0D8" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/>
+        <rect x="28" y="30" width="232" height="140" rx="2" fill="#5B4632"/><rect x="35" y="37" width="218" height="126" fill="url(#b${u})"/>
+        <circle cx="92" cy="122" r="17" fill="#FFF1C9"/>
+        <clipPath id="e${u}"><rect x="35" y="37" width="218" height="126"/></clipPath><g clip-path="url(#e${u})"><g class="mv-deriva" fill="#FFE9CC" opacity=".7"><path d="M60 68C62 58 80 56 86 64C94 56 114 60 114 70H62C60 70 60 69 60 68ZM150 82C152 74 166 72 171 78C180 72 196 76 196 84H152C150 84 150 83 150 82Z"/></g><g class="mv-vuelo2">${gaviota(200, 62, .4, .3)}${gaviota(222, 70, .32, 1.400)}</g></g>
+        <path d="M35 163V128H56V112H78V134H98V120H120V98H144V130H160V108H184V126H204V92H226V118H253V163Z" fill="#7A6470"/><path d="M35 163V146H66V136H88V150H128V140H150V152H192V138H214V148H253V163Z" fill="#4D4453"/>
+        <path d="M107 37V163M181 37V163" stroke="#5B4632" stroke-width="5"/><path d="M35 163L20 236H200L253 163Z" fill="#FFE2AE" opacity=".16"/>
+        <circle cx="323" cy="81" r="31" fill="#3B2A1A" opacity=".3"/><circle cx="320" cy="78" r="31" fill="#3F3024"/><circle cx="320" cy="78" r="25.500" fill="#F6EEDB"/>
+        ${varias(12, i => `<path d="M320 56V${i % 3 ? 58.5 : 61}" stroke="#4A3A28" stroke-width="1.800" transform="rotate(${i * 30} 320 78)"/>`)}
+        <path d="M320 78V64" stroke="#33261C" stroke-width="3.600" stroke-linecap="round" transform="rotate(150 320 78)"/><path d="M320 78V59" stroke="#33261C" stroke-width="2.400" stroke-linecap="round"/><circle cx="320" cy="78" r="2.600" fill="#A95330"/>
+        <path d="M0 226H400V300H0Z" fill="url(#c${u})"/><path d="M0 226H400" stroke="#DDA96B" stroke-width="2" opacity=".6"/>
+        <g><path d="M62 226V176C62 160 122 160 122 176V226Z" fill="#33524F"/><path d="M68 222V180C68 168 116 168 116 180V222Z" fill="#41706C"/></g>
+        <ellipse cx="96" cy="250" rx="62" ry="7" fill="#24150A" opacity=".45"/><path d="M42 238H146L154 248H34Z" fill="#B9B4AA"/><path d="M42 238H146L144 233H44Z" fill="#DAD5CA"/><path d="M34 248H154V251H34Z" fill="#817B70"/>
+        <circle class="mv-halo" cx="288" cy="204" r="84" fill="url(#d${u})"/>
+        <ellipse cx="288" cy="254" rx="70" ry="7" fill="#24150A" opacity=".45"/><path d="M236 170H340V238H236Z" fill="#3E3A36"/><path d="M241 175H335V233H241Z" fill="#E3F6F1"/><path d="M250 186H296M250 196H318M250 206H308M250 216H284" stroke="#6FA8A1" stroke-width="4" stroke-linecap="round"/><path class="mv-brillo" style="animation-duration:1.400s" d="M290 211V221" stroke="#2E5E5D" stroke-width="2.500"/><path d="M230 238H346L356 250H220Z" fill="#B9B4AA"/><path d="M220 250H356V254H220Z" fill="#817B70"/><path d="M240 242H336" stroke="#8C867B" stroke-width="2.500" stroke-dasharray="5 2"/>
+        <path d="M178 218H204V242C204 248 178 248 178 242Z" fill="#C4683F"/><path d="M204 222C216 220 216 238 203 237" stroke="#C4683F" stroke-width="4" fill="none"/><ellipse cx="191" cy="218" rx="13" ry="3.500" fill="#5B2E18"/><g fill="none" stroke="#FFF8EC" stroke-width="3.500" stroke-linecap="round">${[[186, 0], [196, 2]].map(([x, d]) => `<path class="mv-vapor" style="animation-delay:-${d}s" d="M${x} 212C${x - 6} 204 ${x + 6} 197 ${x} 187" opacity=".5"/>`).join('')}</g>`,
+
+      // El bien a la fuerza: la lista en la nevera y las galletas a la vista
+      nevera: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9BFB2"/><stop offset="1" stop-color="#6F8A7E"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FBF5E6"/><stop offset=".7" stop-color="#E6D9BE"/><stop offset="1" stop-color="#B9A682"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8703E"/><stop offset="1" stop-color="#5E3B1E"/></linearGradient>
+          <radialGradient id="d${u}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#E6B26E"/><stop offset="1" stop-color="#A9692E"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/>
+        <g stroke="#E8EFE6" stroke-width="1.500" opacity=".28">${varias(7, i => `<path d="M0 ${i * 38 + 14}H400"/>`)}${varias(11, i => `<path d="M${i * 40 + 8} 0V240"/>`)}</g>
+        <path d="M66 0H236V262H66Z" fill="#33261C" opacity=".25"/><path d="M54 -10H222V262H54Z" fill="url(#b${u})"/><path d="M54 46H222" stroke="#A8946E" stroke-width="3"/>
+        <rect x="64" y="10" width="7" height="26" rx="3.500" fill="#9C8A70"/><rect x="64" y="58" width="7" height="60" rx="3.500" fill="#9C8A70"/>
+        <g class="mv-papel"><path d="M98 72H188V186L176 194H98Z" fill="#33261C" opacity=".2" transform="translate(4 5)"/><path d="M98 70H188V182L176 192H98Z" fill="#FFFDF6"/><path d="M188 182H176V192Z" fill="#D9CBAE"/>
+        <path d="M112 92H172" stroke="#863F22" stroke-width="6" stroke-linecap="round"/>${[112, 132, 152, 172].map((y, i) => `<path d="M110 ${y - 4}L118 ${y + 4}M118 ${y - 4}L110 ${y + 4}" stroke="#B4472F" stroke-width="2.600" stroke-linecap="round"/><path d="M126 ${y}H${[174, 162, 170, 150][i]}" stroke="#A39A8A" stroke-width="4" stroke-linecap="round"/>`).join('')}</g>
+        <circle cx="143" cy="72" r="8" fill="#A95330"/><circle cx="140.500" cy="69.500" r="2.500" fill="#F0B595"/>
+        <path d="M0 240H400V300H0Z" fill="url(#c${u})"/><path d="M0 240H400" stroke="#E0AE70" stroke-width="2" opacity=".6"/>
+        <path class="mv-halo" d="M400 0V120L236 240H222V150L330 0Z" fill="#FFF6D6" fill-opacity=".2"/>
+        <path d="M250 104H392V111H250Z" fill="#8A5930"/><path d="M250 111H392V115H250Z" fill="#33261C" opacity=".25"/>
+        <g class="mv-copa">${[[-38, -30], [-20, -44], [2, -50], [22, -42], [38, -28]].map(([x, y], i) => `<path d="M352 84Q${352 + x * .3} ${84 + y * .8} ${352 + x} ${84 + y}Q${352 + x * .9} ${84 + y * .4} 352 84Z" fill="${i % 2 ? '#3F6B4E' : '#5C8A5E'}"/>`).join('')}</g><path d="M336 82H368L363 104H341Z" fill="#C4683F"/><path d="M356 82H368L363 104H354Z" fill="#8E4A2A"/>
+        <rect x="266" y="76" width="22" height="28" rx="3" fill="#F3E7CF"/><rect x="292" y="82" width="20" height="22" rx="3" fill="#E3B04B"/><path d="M266 76H288V70H266ZM292 82H312V77H292Z" fill="#6B4322"/>
+        ${varias(10, i => `<circle class="mv-mota" style="animation-delay:-${(azar(i + 3) * 9).toFixed(1)}s;animation-duration:${(8 + azar(i) * 5).toFixed(1)}s" cx="${(236 + azar(i + 30) * 150).toFixed(0)}" cy="${(130 + azar(i + 61) * 100).toFixed(0)}" r="${(1 + azar(i + 9) * 1.200).toFixed(1)}" fill="#FFFBEA"/>`)}
+        <ellipse cx="302" cy="256" rx="76" ry="9" fill="#2A190D" opacity=".45"/>
+        <path d="M262 156H338L342 164V246H258V164Z" fill="#3B7574"/><path d="M322 156H338L342 164V246H322Z" fill="#285352"/><path d="M262 156H338L334 148H266Z" fill="#DCECEB"/><rect x="268" y="178" width="46" height="34" rx="17" fill="#F3E7CF"/><circle cx="291" cy="195" r="12" fill="url(#d${u})"/><circle cx="287" cy="192" r="1.800" fill="#5B3A22"/><circle cx="295" cy="197" r="1.800" fill="#5B3A22"/><circle cx="291" cy="201" r="1.500" fill="#5B3A22"/>
+        ${[[238, 248, 17, 7], [240, 240, 17, 7], [364, 250, 17, 7]].map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y + 3}" rx="${a}" ry="${b}" fill="#7C4A1E"/><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#d${u})"/><circle cx="${x - 6}" cy="${y}" r="1.700" fill="#5B3A22"/><circle cx="${x + 2}" cy="${y - 3}" r="1.700" fill="#5B3A22"/><circle cx="${x + 7}" cy="${y + 2}" r="1.700" fill="#5B3A22"/>`).join('')}`,
+
+      // Una persona es más que su peor día: el taller, con una rueda que gira
+      taller: u => {
+        const rueda = (x, gira) => `<circle cx="${x}" cy="192" r="45" fill="none" stroke="#2B2420" stroke-width="7"/><circle cx="${x}" cy="192" r="39.500" fill="none" stroke="#C9C2B4" stroke-width="2.500"/><g ${gira ? 'class="mv-rueda"' : ''}><circle cx="${x}" cy="192" r="38" fill="none" stroke="none"/>${varias(8, i => `<path d="M${x} 154V230" stroke="#D8D1C2" stroke-width="1.300" transform="rotate(${i * 22.5} ${x} 192)"/>`)}<circle cx="${x}" cy="161" r="3" fill="#E3B04B"/></g><circle cx="${x}" cy="192" r="6" fill="#6F675B"/>`;
+        return `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9A878"/><stop offset="1" stop-color="#7C4D30"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B5644"/><stop offset="1" stop-color="#352820"/></linearGradient>
+          <radialGradient id="c${u}"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><g stroke="#5E3821" stroke-width="1.500" opacity=".3">${varias(8, i => `<path d="M${i * 54 + 12} 0V238"/>`)}</g>
+        <circle class="mv-halo" cx="200" cy="66" r="130" fill="url(#c${u})"/><g class="mv-cartel"><path d="M200 0V34" stroke="#33261C" stroke-width="2.500"/><path d="M176 52C178 36 222 36 224 52Z" fill="#2E5E5D"/><path d="M180 48C186 40 196 39 204 40" stroke="#8CC4C0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="200" cy="54" r="7" fill="#FFF3CF"/></g>
+        ${varias(12, i => `<circle class="mv-mota" style="animation-delay:-${(azar(i + 3) * 9).toFixed(1)}s;animation-duration:${(8 + azar(i) * 5).toFixed(1)}s" cx="${(130 + azar(i + 30) * 150).toFixed(0)}" cy="${(120 + azar(i + 61) * 90).toFixed(0)}" r="${(1 + azar(i + 9) * 1.200).toFixed(1)}" fill="#FFF3CF"/>`)}
+        <path d="M34 74H132" stroke="#4A2D16" stroke-width="6" stroke-linecap="round"/><g stroke-linecap="round" fill="none"><path d="M50 78V116" stroke="#8E9A9A" stroke-width="6"/><circle cx="50" cy="122" r="7" stroke="#8E9A9A" stroke-width="5"/><path d="M78 78V98" stroke="#C4683F" stroke-width="8"/><path d="M78 98V124" stroke="#A9A294" stroke-width="4"/><path d="M106 78V120" stroke="#6B4322" stroke-width="6"/><path d="M96 120H118" stroke="#77706A" stroke-width="11"/></g>
+        <g transform="rotate(5 330 100)"><g class="mv-papel"><rect x="301" y="71" width="62" height="54" fill="#33261C" opacity=".3"/><rect x="298" y="68" width="62" height="54" fill="#FBF3E0"/><rect x="303" y="73" width="52" height="38" fill="#C9A56B"/><path d="M303 100C318 94 340 96 355 100V111H303Z" fill="#7F8E5C"/><circle cx="322" cy="88" r="4.500" fill="#5B3A22"/><path d="M317 104C317 94 327 94 327 104Z" fill="#3B7574"/><circle cx="337" cy="84" r="5" fill="#5B3A22"/><path d="M331 104C331 90 343 90 343 104Z" fill="#A95330"/></g></g>
+        <path d="M0 236H400V300H0Z" fill="url(#b${u})"/><path d="M0 236H400" stroke="#C99467" stroke-width="2" opacity=".4"/><ellipse cx="202" cy="243" rx="142" ry="9" fill="#150E0A" opacity=".5"/>
+        ${rueda(122, false)}${rueda(284, true)}
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M122 192L166 130L250 126L190 192ZM166 130L190 192M122 192H190" stroke="#3B7574" stroke-width="7"/><path d="M284 192L248 112" stroke="#2E5E5D" stroke-width="7"/><path d="M162 124L158 112" stroke="#A9A294" stroke-width="5"/><path d="M248 112L246 98C256 92 268 94 274 104" stroke="#4A3A2C" stroke-width="5"/><path d="M190 192L206 210M200 212H216" stroke="#A9A294" stroke-width="4.500"/></g>
+        <path d="M138 110C146 104 168 104 180 110C174 116 150 118 138 110Z" fill="#5B2E18"/><circle cx="190" cy="192" r="12" fill="none" stroke="#C9C2B4" stroke-width="4"/>`; },
+
+      // La bondad sale cuando dejas de vigilarte: el cesto de los calcetines, junto a la ventana
+      calcetines: u => {
+        const calcetin = (x, y, r, c, d, s = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-9 -30H9V2C9 8 14 10 24 12C32 14 32 26 22 27H2C-6 27 -9 22 -9 14Z" fill="${c}"/><path d="M-9 -30H9V-22H-9Z" fill="${d}"/><path d="M-9 -14H9M-9 -5H9" stroke="${d}" stroke-width="3.500"/><path d="M24 12C32 14 32 26 22 27C18 22 19 15 24 12Z" fill="${d}"/></g>`;
+        return `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAD6B4"/><stop offset="1" stop-color="#BF9A72"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC2C6"/><stop offset="1" stop-color="#F4E6C4"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A56E40"/><stop offset="1" stop-color="#5E3B1E"/></linearGradient>
+          <linearGradient id="d${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9AE6E"/><stop offset="1" stop-color="#8C5F34"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/>
+        <rect x="112" y="22" width="188" height="150" rx="3" fill="#FBF3E0"/><rect x="120" y="30" width="172" height="134" fill="url(#b${u})"/>
+        <clipPath id="e${u}"><rect x="120" y="30" width="172" height="134"/></clipPath><g clip-path="url(#e${u})"><g class="mv-deriva" fill="#FFFDF4" opacity=".8"><path d="M150 62C152 53 168 51 174 58C182 51 200 55 200 64H152C150 64 150 63 150 62Z"/></g><g class="mv-vuelo">${gaviota(190, 82, .4, .5)}${gaviota(172, 90, .32, 1.700)}</g></g><path d="M120 140C150 122 190 132 220 126C250 120 272 126 292 122V164H120Z" fill="#8FA878"/><path d="M236 134V96" stroke="#6B4A2C" stroke-width="6"/><g class="mv-copa"><circle cx="236" cy="80" r="26" fill="#6F8F5B"/><circle cx="220" cy="92" r="16" fill="#7E9E68"/><circle cx="252" cy="92" r="17" fill="#5F7F4E"/><circle cx="228" cy="72" r="9" fill="#9AB882" opacity=".7"/></g>
+        <path d="M206 30V164M120 92H292" stroke="#FBF3E0" stroke-width="5"/><rect x="102" y="170" width="208" height="9" rx="2" fill="#E3D2AE"/>
+        <path d="M94 20H318" stroke="#6B4322" stroke-width="6" stroke-linecap="round"/>
+        <g class="mv-cortina"><path d="M96 22H150C146 70 154 110 136 172H94C100 120 92 70 96 22Z" fill="#F6E3CF" opacity=".95"/><path d="M110 24C108 74 114 120 106 170M126 24C126 74 132 112 120 170" stroke="#DDBE9E" stroke-width="2.500" fill="none"/></g>
+        <g class="mv-cortina" style="animation-duration:7.400s;animation-delay:-2s"><path d="M264 22H316C320 70 312 120 318 172H278C262 110 268 70 264 22Z" fill="#F6E3CF" opacity=".95"/><path d="M286 24C284 74 294 118 290 170M302 24C304 74 300 120 306 170" stroke="#DDBE9E" stroke-width="2.500" fill="none"/></g>
+        <path d="M0 214H400V300H0Z" fill="url(#c${u})"/><path d="M0 214H400" stroke="#E0AE70" stroke-width="2" opacity=".6"/>
+        <ellipse cx="150" cy="262" rx="84" ry="9" fill="#2A190D" opacity=".45"/>
+        ${calcetin(112, 188, -18, '#C4683F', '#F3E7CF')}${calcetin(146, 180, 6, '#3B7574', '#E3B04B')}${calcetin(180, 190, 24, '#7C5A7A', '#EBD9E4')}
+        <path d="M78 200H222L208 258C206 262 94 262 92 258Z" fill="url(#d${u})"/><g stroke="#7C4F28" stroke-width="2" opacity=".6">${varias(5, i => `<path d="M${84 + i * 2.6} ${212 + i * 10}H${216 - i * 2.6}"/>`)}${varias(9, i => `<path d="M${92 + i * 14.5} 202L${100 + i * 12.5} 260"/>`)}</g><rect x="74" y="194" width="152" height="12" rx="6" fill="#A9743F"/>
+        ${calcetin(268, 236, -84, '#E3B04B', '#863F22', .85)}${calcetin(340, 240, -76, '#E3B04B', '#863F22', .85)}`; }
+    });
+    // Cinco dibujos con varias cosas en movimiento, para que ninguna imagen se repita
+    const nube = (x, y, s, c, o = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 10C-52 -2 -36 -10 -27 -4C-22 -20 2 -22 8 -8C20 -16 38 -8 36 2C48 2 50 12 42 14H-40C-44 14 -46 12 -46 10Z" fill="${c}" opacity="${o}"/></g>`;
+    const mota = (x, y, r, c, d, t) => `<circle class="mv-mota" style="animation-delay:-${d}s;animation-duration:${t}s" cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+    Object.assign(ESCENAS, {
+      // Qué es: una barca entre el día y la noche, en el mismo mar
+      cielos: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F9CF94"/><stop offset=".3" stop-color="#EDA57C"/><stop offset=".56" stop-color="#9A7890"/><stop offset=".78" stop-color="#3D4C73"/><stop offset="1" stop-color="#16243F"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22365A" stop-opacity=".5"/><stop offset=".7" stop-color="#22365A" stop-opacity="0"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E39A6C"/><stop offset=".35" stop-color="#B0756F"/><stop offset=".6" stop-color="#5C587C"/><stop offset="1" stop-color="#122038"/></linearGradient>
+          <linearGradient id="d${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C4" stop-opacity=".25"/><stop offset=".3" stop-color="#0E1A2E" stop-opacity="0"/><stop offset="1" stop-color="#0E1A2E" stop-opacity=".72"/></linearGradient>
+          <radialGradient id="e${u}"><stop offset="0" stop-color="#FFF6DA"/><stop offset=".3" stop-color="#FFE2A2" stop-opacity=".7"/><stop offset="1" stop-color="#FFCB82" stop-opacity="0"/></radialGradient>
+          <radialGradient id="f${u}"><stop offset="0" stop-color="#EAF1FF" stop-opacity=".65"/><stop offset="1" stop-color="#B9CDF5" stop-opacity="0"/></radialGradient>
+          <linearGradient id="g${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C98550"/><stop offset=".5" stop-color="#8A5230"/><stop offset="1" stop-color="#33201A"/></linearGradient>
+          <radialGradient id="h${u}"><stop offset="0" stop-color="#FFE7A6" stop-opacity=".95"/><stop offset="1" stop-color="#FFC766" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="172" fill="url(#a${u})"/><rect width="400" height="172" fill="url(#b${u})"/>
+        ${varias(34, i => { const x = 205 + azar(i + 3) * 190, y = 8 + azar(i + 51) * 140; return `<circle ${i % 3 ? '' : `class="mv-brillo" style="animation-delay:-${(azar(i) * 4).toFixed(1)}s"`} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.6 + azar(i + 9) * 1.1).toFixed(1)}" fill="#FFF9E8" opacity="${Math.min(1, (x - 190) / 130).toFixed(2)}"/>`; })}
+        <circle class="mv-halo" cx="84" cy="146" r="98" fill="url(#e${u})"/><circle cx="84" cy="146" r="25" fill="#FFF7E0"/>
+        <circle cx="318" cy="88" r="56" fill="url(#f${u})"/><circle cx="318" cy="88" r="18" fill="#F5F2E4"/><circle cx="312" cy="83" r="4" fill="#D9D5C4"/><circle cx="324" cy="94" r="3" fill="#D9D5C4"/><circle cx="321" cy="80" r="2" fill="#D9D5C4"/>
+        <g class="mv-deriva">${nube(60, 80, .9, '#FFEBCB', .75)}${nube(150, 104, .7, '#FFD9B4', .6)}${nube(20, 116, .6, '#FFF0D6', .7)}</g><g class="mv-deriva2">${nube(256, 122, .85, '#6D6A92', .6)}${nube(362, 134, .7, '#33446B', .75)}</g>
+        <path d="M0 172C14 158 30 160 44 164C58 156 70 166 86 172ZM276 172C292 156 306 160 318 152C336 144 352 160 366 158C382 154 392 162 400 160V172Z" fill="#6A4A5C" opacity=".55"/><path d="M300 172C318 162 340 160 356 166C372 160 390 166 400 168V172Z" fill="#101B31"/>
+        <rect y="171" width="400" height="129" fill="url(#c${u})"/><rect y="171" width="400" height="129" fill="url(#d${u})"/>
+        ${varias(10, i => `<ellipse class="mv-destello" style="animation-delay:-${(i * .53 % 3).toFixed(2)}s" cx="${84 + (azar(i) - .5) * 10}" cy="${176 + i * 11}" rx="${17 + i * 3.4 + azar(i + 4) * 8}" ry="${1.4 + i * .16}" fill="#FFF0C4" opacity="${.85 - i * .05}"/>`)}
+        ${varias(9, i => `<ellipse class="mv-destello" style="animation-delay:-${(i * .71 % 3).toFixed(2)}s" cx="${318 + (azar(i + 7) - .5) * 9}" cy="${178 + i * 11}" rx="${9 + i * 2.2 + azar(i + 14) * 6}" ry="${1.2 + i * .13}" fill="#DCE6FF" opacity="${.75 - i * .05}"/>`)}
+        <g class="mv-ola" fill="none" stroke="#FFF3DC" stroke-linecap="round" opacity=".3">${varias(15, i => `<path d="M${(azar(i + 20) * 420 - 20).toFixed(0)} ${184 + i * 7.600}q9 -3.500 18 0t18 0" stroke-width="${1 + i * .06}"/>`)}</g>
+        <g class="mv-vuelo">${gaviota(150, 62, .8, 0)}${gaviota(118, 78, .55, 1.1)}</g>
+        <ellipse cx="203" cy="225" rx="54" ry="6" fill="#0B1424" opacity=".45"/>
+        <g class="mv-barca"><circle cx="240" cy="186" r="30" fill="url(#h${u})"/>
+        <path d="M184 206C182 184 188 172 199 172C211 172 216 186 215 206Z" fill="#3B7574"/><path d="M200 172C211 172 216 186 215 206H203Z" fill="#234B4D"/><path d="M188 177C194 183 206 183 212 177L211 171H189Z" fill="#C4683F"/><path d="M190 178C184 186 178 190 174 196L180 199C186 192 192 188 196 182Z" fill="#C4683F"/>
+        <circle cx="200" cy="162" r="9.500" fill="#E3B48C"/><path d="M200 152.500A9.500 9.500 0 0 1 200 171.500C204 166 204 158 200 152.500Z" fill="#A8765A"/><path d="M190 161C188 148 212 148 210.500 161C204 155 196 155 190 161Z" fill="#4A2D20"/>
+        <path d="M150 178L188 232" stroke="#6B4322" stroke-width="3.500" stroke-linecap="round"/><path d="M184 224L196 241C190 243 184 238 181 230Z" fill="#8A5930"/>
+        <path d="M142 202C154 205 236 205 258 199C252 217 240 226 226 227H172C158 226 146 216 142 202Z" fill="url(#g${u})"/><path d="M142 202C154 205 236 205 258 199" stroke="#EDBE86" stroke-width="2.500" fill="none"/><path d="M150 213C176 217 226 216 250 211" stroke="#3A2212" stroke-width="1.500" fill="none" opacity=".6"/>
+        <path d="M240 203V172" stroke="#33201A" stroke-width="2.500"/><path d="M234 180H246L244 193H236Z" fill="#FFE39A"/><path d="M233 180H247L240 174ZM235 193H245V196H235Z" fill="#33201A"/></g>`,
+
+      // Qué no es: el cruce del bosque y un poste con tres flechas
+      cruce: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3C44"/><stop offset=".45" stop-color="#6E9389"/><stop offset=".72" stop-color="#F0D09A"/></linearGradient>
+          <radialGradient id="b${u}"><stop offset="0" stop-color="#FFF3CE" stop-opacity=".95"/><stop offset=".5" stop-color="#FFE0A0" stop-opacity=".4"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7D9460"/><stop offset="1" stop-color="#233826"/></linearGradient>
+          <linearGradient id="d${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DFAE"/><stop offset="1" stop-color="#A97B48"/></linearGradient>
+          <linearGradient id="e${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1A1410"/><stop offset=".6" stop-color="#4E382A"/><stop offset="1" stop-color="#2A1D15"/></linearGradient>
+          <linearGradient id="f${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D29C62"/><stop offset="1" stop-color="#8A5930"/></linearGradient>
+          <radialGradient id="g${u}"><stop offset="0" stop-color="#FFE59E" stop-opacity=".95"/><stop offset=".4" stop-color="#FFC45E" stop-opacity=".4"/><stop offset="1" stop-color="#FFC45E" stop-opacity="0"/></radialGradient>
+          <radialGradient id="h${u}"><stop offset="0" stop-color="#FFF8E6" stop-opacity=".75"/><stop offset="1" stop-color="#FFF8E6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><circle class="mv-halo" cx="190" cy="150" r="130" fill="url(#b${u})"/>
+        ${[[24, '#8FAA97', 126, 60, 1], [18, '#5F8074', 150, 74, 40], [13, '#38584F', 176, 96, 80]].map(([n, c, y, h, z]) => varias(n, i => { const x = (i + .5) * 400 / n + (azar(i + z) - .5) * 14, a = h * (.7 + azar(i + z + 9) * .5), w = a * .23, b = y + 24; return n < 14 && x > 120 && x < 250 ? '' : `<path d="M${x.toFixed(1)} ${(b - a).toFixed(1)}L${(x + w * .6).toFixed(1)} ${(b - a * .55).toFixed(1)}H${(x + w * .3).toFixed(1)}L${(x + w).toFixed(1)} ${b}H${(x - w).toFixed(1)}L${(x - w * .3).toFixed(1)} ${(b - a * .55).toFixed(1)}H${(x - w * .6).toFixed(1)}Z" fill="${c}"/>`; })).join('')}
+        <g class="mv-niebla"><ellipse cx="110" cy="166" rx="150" ry="18" fill="url(#h${u})"/><ellipse cx="320" cy="174" rx="140" ry="16" fill="url(#h${u})"/></g>
+        <path d="M0 186C60 172 130 176 200 172C280 170 340 178 400 184V300H0Z" fill="url(#c${u})"/>
+        <path d="M96 300C130 262 160 240 168 224C140 210 70 206 0 208V196C76 192 146 196 176 206C180 194 184 184 186 173H197C198 186 200 196 206 206C250 194 320 190 400 194V207C330 204 250 210 222 224C230 244 262 268 292 300Z" fill="url(#d${u})"/>
+        <path d="M150 292C172 262 184 244 190 226M240 292C222 262 208 244 202 228" stroke="#8A5F34" stroke-width="2" fill="none" opacity=".45"/>
+        ${[[132, 262, 7], [252, 254, 6], [156, 233, 4], [276, 284, 8], [112, 288, 6]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y + 2}" rx="${r}" ry="${r * .6}" fill="#1B2A1E" opacity=".4"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .62}" fill="#B9B09C"/><ellipse cx="${x - r * .25}" cy="${y - r * .2}" rx="${r * .5}" ry="${r * .25}" fill="#DDD6C4"/>`).join('')}
+        <ellipse cx="270" cy="236" rx="26" ry="5" fill="#14201A" opacity=".5"/>
+        <path d="M264 48L270 40L276 48V236H264Z" fill="url(#f${u})"/><path d="M271 44L276 48V236H271Z" fill="#5E3B1E" opacity=".7"/>
+        <g><path d="M286 62H206L190 74L206 86H286Z" fill="#5E3B1E" transform="translate(2 3)" opacity=".6"/><path d="M286 62H206L190 74L206 86H286Z" fill="#E4B77C"/><path d="M286 62H206L190 74H286Z" fill="#F2CD98" opacity=".6"/><path d="M212 74H270M216 80H252" stroke="#8A5930" stroke-width="2.500" stroke-linecap="round" opacity=".7"/></g>
+        <g><path d="M254 94H332L348 106L332 118H254Z" fill="#5E3B1E" transform="translate(2 3)" opacity=".6"/><path d="M254 94H332L348 106L332 118H254Z" fill="#C4683F"/><path d="M254 94H332L348 106H254Z" fill="#DD8860" opacity=".6"/><path d="M264 106H324M264 112H304" stroke="#6E3219" stroke-width="2.500" stroke-linecap="round" opacity=".7"/></g>
+        <path d="M232 128H304" stroke="#5E3B1E" stroke-width="4" stroke-linecap="round"/>
+        <g class="mv-cartel"><path d="M242 128V140M282 128V140" stroke="#33261C" stroke-width="2"/><path d="M296 140H222L206 152L222 164H296Z" fill="#3B7574"/><path d="M296 140H222L206 152H296Z" fill="#6BA5A2" opacity=".55"/><path d="M228 152H284M232 158H266" stroke="#17393A" stroke-width="2.500" stroke-linecap="round" opacity=".7"/></g>
+        <path d="M276 172H300V178" stroke="#33261C" stroke-width="3" fill="none"/>
+        <g class="mv-cartel" style="animation-duration:5.700s"><circle cx="300" cy="196" r="42" fill="url(#g${u})"/><path d="M293 186H307L310 208H290Z" fill="#FFE8A8"/><path d="M291 186H309L300 178ZM289 208H311V212H289Z" fill="#33261C"/><path d="M300 186V208" stroke="#33261C" stroke-width="1.500"/></g>
+        <path d="M-10 0H34C30 70 30 170 58 300H-10Z" fill="url(#e${u})"/><path d="M10 20C14 100 12 200 24 290M22 40C22 120 24 180 36 270" stroke="#120D09" stroke-width="2.500" fill="none" opacity=".6"/><path d="M34 74C58 62 74 40 92 34" stroke="#33251B" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M372 0H410V300H350C372 220 378 90 372 0Z" fill="url(#e${u})"/><path d="M388 20C390 120 386 200 372 292" stroke="#120D09" stroke-width="2.500" fill="none" opacity=".6"/>
+        <g class="mv-rama">${varias(30, i => { const x = 34 + azar(i + 2) * 104, y = 2 + azar(i + 44) * 46 - (x - 34) * .1; return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="5" transform="rotate(${(azar(i) * 160).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${['#C4683F', '#E0964E', '#8E4A2A', '#E8B65F'][i % 4]}"/>`; })}</g>
+        ${[[96, 60, 0, '#E0964E'], [150, 40, 3.1, '#C4683F'], [62, 90, 6.2, '#E8B65F'], [338, 66, 4.6, '#C4683F']].map(([x, y, d, c]) => `<g class="mv-hoja" style="animation-delay:-${d}s"><path d="M${x} ${y}q6 -7 13 0q-6 7 -13 0Z" fill="${c}"/></g>`).join('')}
+        ${[[70, 212, 0], [118, 196, 1.3], [156, 188, 2.4], [226, 200, 3.3], [326, 224, .7], [350, 246, 2.9], [92, 252, 1.9]].map(([x, y, d]) => `<g class="mv-luz" style="animation-delay:-${d * 1.7}s"><circle cx="${x}" cy="${y}" r="7" fill="url(#g${u})"/><circle cx="${x}" cy="${y}" r="1.600" fill="#FFF8D2"/></g>`).join('')}`,
+
+      // El ensayo: un libro abierto en una noche de lluvia
+      libro: u => `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3440"/><stop offset=".6" stop-color="#5A4034"/><stop offset="1" stop-color="#2A1C16"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13233C"/><stop offset=".6" stop-color="#3A5674"/><stop offset="1" stop-color="#7E8E98"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E5C35"/><stop offset="1" stop-color="#341E10"/></linearGradient>
+          <linearGradient id="d${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F9EED6"/><stop offset=".8" stop-color="#F3E2C0"/><stop offset="1" stop-color="#B99B70"/></linearGradient>
+          <linearGradient id="e${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C2A478"/><stop offset=".2" stop-color="#F8EACC"/><stop offset="1" stop-color="#FFF6E2"/></linearGradient>
+          <radialGradient id="f${u}"><stop offset="0" stop-color="#FFEBB8" stop-opacity=".9"/><stop offset=".45" stop-color="#FFD58A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="g${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9B4" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9B4" stop-opacity="0"/></linearGradient>
+          <linearGradient id="h${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A9A96"/><stop offset="1" stop-color="#1F4648"/></linearGradient>
+          <clipPath id="i${u}"><rect x="38" y="28" width="150" height="138"/></clipPath>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/>
+        <rect x="28" y="18" width="170" height="158" rx="3" fill="#7C5838"/><rect x="38" y="28" width="150" height="138" fill="url(#b${u})"/>
+        <g clip-path="url(#i${u})">${varias(16, i => `<circle ${i % 2 ? `class="mv-brillo" style="animation-delay:-${(azar(i) * 4).toFixed(1)}s"` : ''} cx="${(42 + azar(i + 11) * 142).toFixed(1)}" cy="${(112 + azar(i + 31) * 48).toFixed(1)}" r="${(3 + azar(i + 5) * 6).toFixed(1)}" fill="${['#FFD27D', '#F0A06A', '#A5D8D2', '#FFF0C8'][i % 4]}" opacity=".5"/>`)}
+        ${varias(18, i => `<path class="mv-lluvia" style="animation-delay:-${(azar(i + 8) * 1.6).toFixed(2)}s;animation-duration:${(1.1 + azar(i) * .7).toFixed(2)}s" d="M${(40 + azar(i + 70) * 150).toFixed(0)} 14l-3 16" stroke="#DCEBF2" stroke-width="1.300" stroke-linecap="round" opacity=".65"/>`)}
+        ${varias(12, i => `<ellipse cx="${(44 + azar(i + 90) * 138).toFixed(1)}" cy="${(34 + azar(i + 120) * 124).toFixed(1)}" rx="1.700" ry="2.500" fill="#EAF4F7" opacity=".6"/>`)}</g>
+        <path d="M113 28V166M38 92H188" stroke="#7C5838" stroke-width="5"/><rect x="20" y="172" width="186" height="9" rx="2" fill="#94693F"/>
+        <path d="M286 84L236 232H398V132Z" fill="url(#g${u})"/><circle class="mv-halo" cx="318" cy="98" r="92" fill="url(#f${u})"/>
+        <path d="M0 206H400V300H0Z" fill="url(#c${u})"/><path d="M0 206H400" stroke="#D9A066" stroke-width="2" opacity=".55"/><g stroke="#2A170B" stroke-width="1.300" opacity=".35" fill="none"><path d="M0 226C90 222 180 230 400 224M0 262C120 256 260 268 400 260M0 284C150 290 250 280 400 286"/></g>
+        <ellipse cx="348" cy="222" rx="38" ry="7" fill="#1A0E07" opacity=".5"/><path d="M322 214C322 206 374 206 374 214V219C374 226 322 226 322 219Z" fill="#234B4D"/><path d="M348 210C352 170 384 160 372 122C366 104 348 98 330 92" stroke="#2E5E5D" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M286 86C294 62 340 60 350 84L346 100C330 92 304 92 288 102Z" fill="url(#h${u})"/><ellipse cx="317" cy="97" rx="13" ry="7" fill="#FFF6D8"/>
+        <ellipse cx="206" cy="256" rx="132" ry="13" fill="#150B05" opacity=".55"/>
+        <path d="M206 256L76 250L92 190L206 198L320 190L336 250Z" fill="#863F22"/>
+        <path d="M206 250C176 236 124 236 84 245L98 187C132 178 180 182 206 197Z" fill="#CDB184"/><path d="M206 250C236 236 288 236 328 245L314 187C280 178 232 182 206 197Z" fill="#CDB184"/>
+        <path d="M206 246C176 231 126 231 88 240L101 183C134 174 180 178 206 193Z" fill="url(#d${u})"/><path d="M206 246C236 231 286 231 324 240L311 183C278 174 232 178 206 193Z" fill="url(#e${u})"/>
+        <g fill="none" stroke="#7A5F42" stroke-width="2" stroke-linecap="round" opacity=".55">${varias(6, i => `<path d="M${115 - i * 2.200} ${190 + i * 8}C${138 - i * 2} ${184.500 + i * 8} ${168} ${186 + i * 8.200} ${i === 5 ? 166 : 194} ${(i === 5 ? 188 : 196) + i * 8}"/>`)}${varias(6, i => i < 1 ? '' : `<path d="M${297 + i * 2.200} ${190 + i * 8}C${274 + i * 2} ${184.500 + i * 8} ${244} ${186 + i * 8.200} ${218} ${196 + i * 8}"/>`)}</g>
+        <path d="M226 192C246 184 272 183 292 187" stroke="#A95330" stroke-width="3.500" stroke-linecap="round" fill="none"/>
+        <g class="mv-pagina"><path d="M206 193C226 168 262 158 296 164C300 184 302 206 300 226C268 218 230 224 206 246Z" fill="#FFF9EA" opacity=".93"/><path d="M222 196C242 180 264 174 286 176M222 208C242 193 264 187 288 189M222 220C242 206 264 200 288 202" stroke="#B79F7C" stroke-width="1.800" fill="none" stroke-linecap="round"/></g>
+        <path d="M206 193V247" stroke="#8E7048" stroke-width="2"/><path d="M200 246C198 258 202 266 198 278L204 273L210 279C212 266 208 258 210 246Z" fill="#3B7574"/>
+        <circle class="mv-halo" cx="206" cy="180" r="82" fill="url(#f${u})" opacity=".7"/>
+        ${varias(14, i => mota((136 + azar(i + 2) * 140).toFixed(0), (196 + azar(i + 40) * 26).toFixed(0), (1.2 + azar(i + 6) * 1.700).toFixed(1), i % 3 ? '#FFE3A0' : '#A9E0DA', (azar(i + 12) * 8).toFixed(1), (6 + azar(i + 22) * 4).toFixed(1)))}
+        <ellipse cx="44" cy="244" rx="34" ry="6" fill="#150B05" opacity=".5"/><path d="M22 210H66C66 230 60 243 52 244H36C28 243 22 230 22 210Z" fill="#E3D2AE"/><path d="M50 210H66C66 230 60 243 52 244H46C50 234 51 222 50 210Z" fill="#AD9670"/><path d="M65 215C80 213 79 232 62 232" stroke="#CDB98F" stroke-width="4.500" fill="none"/><ellipse cx="44" cy="210" rx="22" ry="5" fill="#F6E9CC"/><ellipse cx="44" cy="210.500" rx="18" ry="3.500" fill="#6E3A1C"/>
+        <g fill="none" stroke="#F6EEDF" stroke-width="4" stroke-linecap="round">${[[36, 0], [46, 1.500], [55, 3]].map(([x, d]) => `<path class="mv-vapor" style="animation-delay:-${d}s" d="M${x} 204C${x - 7} 194 ${x + 7} 186 ${x} 174" opacity=".45"/>`).join('')}</g>`,
+
+      // Parte 1: dos copas distintas que nacen de la misma raíz
+      gemelos: u => {
+        const copa = (cx, cy, z, cs, g) => varias(26, i => { const an = azar(i + z) * 6.283, d = Math.sqrt(azar(i + z + 50)); return `<circle cx="${(cx + Math.cos(an) * d * 62).toFixed(1)}" cy="${(cy + Math.sin(an) * d * 38).toFixed(1)}" r="${(15 + azar(i + z + 80) * 11).toFixed(1)}" fill="${cs[i % 3]}"/>`; })
+          + varias(34, i => { const an = azar(i + z + 200) * 6.283, d = Math.sqrt(azar(i + z + 250)), x = cx + Math.cos(an) * d * 74, y = cy + Math.sin(an) * d * 48 - 4; return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="2.800" transform="rotate(${(azar(i + z) * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${g[i % 2]}" opacity=".85"/>`; });
+        return `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#FBE3B4"/><stop offset=".45" stop-color="#EBC3A0"/><stop offset=".75" stop-color="#8FA3AE"/><stop offset="1" stop-color="#4C6A80"/></linearGradient>
+          <radialGradient id="b${u}"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".22" stop-color="#FFF0C6" stop-opacity=".85"/><stop offset="1" stop-color="#FFE2A6" stop-opacity="0"/></radialGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9AE5E"/><stop offset=".5" stop-color="#7F8E55"/><stop offset="1" stop-color="#2C4D4C"/></linearGradient>
+          <linearGradient id="d${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A22" stop-opacity="0"/><stop offset="1" stop-color="#1B2A22" stop-opacity=".6"/></linearGradient>
+          <linearGradient id="e${u}" gradientUnits="userSpaceOnUse" x1="130" y1="0" x2="270" y2="0"><stop offset="0" stop-color="#B67A48"/><stop offset=".5" stop-color="#6E4528"/><stop offset="1" stop-color="#2B2430"/></linearGradient>
+          <linearGradient id="f${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4CF" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4CF" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><circle class="mv-halo" cx="200" cy="146" r="120" fill="url(#b${u})"/>
+        <g class="mv-deriva">${nube(52, 48, .8, '#FFF6E2', .85)}${nube(190, 34, .6, '#FFEFD8', .7)}</g><g class="mv-deriva2">${nube(352, 58, .9, '#A9BAC2', .7)}${nube(270, 30, .5, '#C9CFCE', .6)}</g>
+        <path d="M0 206C50 172 96 188 140 180C200 168 250 190 300 174C340 162 372 178 400 172V240H0Z" fill="#A7A58A" opacity=".55"/><path d="M0 222C70 196 130 210 200 204C280 196 340 206 400 196V250H0Z" fill="#7F9079" opacity=".7"/>
+        <g class="mv-vuelo2">${gaviota(262, 84, .5, .4)}${gaviota(290, 96, .4, 1.6)}</g>
+        <path d="M0 250C70 222 140 218 200 218C270 218 340 226 400 246V300H0Z" fill="url(#c${u})"/><path d="M0 250C70 222 140 218 200 218C270 218 340 226 400 246V300H0Z" fill="url(#d${u})"/>
+        <path d="M184 214L130 60L176 50L206 214Z" fill="url(#f${u})" opacity=".5"/>
+        <ellipse cx="204" cy="234" rx="92" ry="10" fill="#1B2A22" opacity=".35"/>
+        <path d="M186 236C190 210 180 190 160 166C148 152 138 140 132 122L142 118C150 134 162 146 174 156C172 140 170 128 166 114L175 112C180 130 184 148 190 166C196 180 200 188 201 194C203 186 208 174 214 162C220 148 224 130 226 112L235 114C233 130 230 144 228 156C240 146 250 134 258 118L268 122C262 142 250 154 240 168C222 192 212 212 216 236C228 238 246 242 262 252C240 250 226 248 216 248C214 254 218 262 226 270C212 266 204 258 200 250C196 260 186 268 172 272C182 262 186 254 186 248C172 248 154 250 136 256C152 244 172 238 186 236Z" fill="url(#e${u})"/>
+        <path d="M194 236C198 214 192 196 176 176M208 236C206 214 214 196 230 174" stroke="#1F1510" stroke-width="1.800" fill="none" opacity=".45"/>
+        <g class="mv-copa">${copa(128, 92, 1, ['#C4683F', '#DE8E4A', '#EBB35C'], ['#FFD98A', '#A84F2B'])}</g>
+        <g class="mv-copa" style="animation-duration:8.200s;animation-delay:-3s">${copa(272, 92, 300, ['#2E5E5D', '#3F7F7C', '#254A55'], ['#8CC4C0', '#1B3A42'])}</g>
+        ${varias(26, i => { const x = 6 + i * 15.500 + azar(i + 60) * 8, y = 250 + azar(i + 33) * 34, c = x < 170 ? '#E0C06A' : x < 240 ? '#9AA25E' : '#5F8C80'; return `<g class="mv-hierba" style="animation-delay:-${(azar(i + 17) * 5).toFixed(1)}s"><path d="M${x} ${y}q-5 -10 -9 -17M${x} ${y}q0 -12 1 -21M${x} ${y}q4 -9 10 -15" stroke="${c}" stroke-width="1.800" fill="none" stroke-linecap="round"/></g>`; })}
+        ${[[96, 118, 0, '#EBB35C'], [150, 124, 3.400, '#C4683F'], [116, 134, 6.100, '#DE8E4A'], [250, 122, 1.800, '#3F7F7C'], [300, 120, 5, '#8CC4C0'], [276, 136, 7.600, '#2E5E5D']].map(([x, y, d, c]) => `<g class="mv-hoja" style="animation-delay:-${d}s"><path d="M${x} ${y}q6 -7 13 0q-6 7 -13 0Z" fill="${c}"/></g>`).join('')}`; },
+
+      // Parte 2: el puente de tablas, al que le falta una
+      puente: u => {
+        const X = t => 62 + 276 * t, Y = t => 150 + 2 * t * (1 - t) * 58, Z = t => 116 + 2 * t * (1 - t) * 62;
+        return `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F9BA3"/><stop offset=".45" stop-color="#F0D3A8"/><stop offset=".8" stop-color="#DDE3D2"/></linearGradient>
+          <radialGradient id="b${u}"><stop offset="0" stop-color="#FFF9E4"/><stop offset=".25" stop-color="#FFEBBB" stop-opacity=".8"/><stop offset="1" stop-color="#FFEBBB" stop-opacity="0"/></radialGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A98A68"/><stop offset=".55" stop-color="#6B5140"/><stop offset="1" stop-color="#33292A"/></linearGradient>
+          <linearGradient id="d${u}" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7A66"/><stop offset=".5" stop-color="#594A44"/><stop offset="1" stop-color="#2B2628"/></linearGradient>
+          <linearGradient id="e${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2FAF8"/><stop offset="1" stop-color="#9CC6C6" stop-opacity=".75"/></linearGradient>
+          <radialGradient id="f${u}"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".6" stop-color="#F6FAF4" stop-opacity=".45"/><stop offset="1" stop-color="#F6FAF4" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g${u}"><stop offset="0" stop-color="#FFE59E" stop-opacity=".95"/><stop offset="1" stop-color="#FFC45E" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><circle class="mv-halo" cx="176" cy="92" r="96" fill="url(#b${u})"/>
+        <g class="mv-deriva">${nube(120, 54, .8, '#FFF7E6', .85)}${nube(226, 40, .55, '#FFF3DC', .75)}</g>
+        <path d="M20 300L60 230L112 128L140 158L176 104L214 160L246 126L320 230L360 300Z" fill="#A9B3A8" opacity=".7"/><path d="M176 104L162 125L174 121L184 130L193 129Z" fill="#FFFDF4" opacity=".85"/><path d="M50 300L80 262L132 178L166 206L206 168L244 204L276 176L330 262L350 300Z" fill="#7F9389" opacity=".75"/>
+        <g class="mv-vuelo">${gaviota(168, 78, .7, 0)}${gaviota(138, 92, .5, 1.200)}</g>
+        <path d="M400 34L352 46C338 60 336 84 322 98C312 110 326 128 338 146L326 176C312 196 322 222 304 250L290 300H400Z" fill="url(#d${u})"/>
+        <path d="M356 46C350 60 352 78 348 96C346 130 350 190 342 300H388C390 190 380 130 384 96C386 76 382 58 386 40Z" fill="url(#e${u})"/>
+        <g fill="none" stroke-linecap="round">${varias(8, i => `<path class="mv-cascada" style="animation-delay:-${(i * .37).toFixed(2)}s" d="M${358 + i * 3.400} ${46 - i * .7}C${354 + i * 4} 96 ${352 + i * 4.200} 170 ${350 + i * 4.300} 300" stroke="${i % 2 ? '#FFFFFF' : '#7FB3B5'}" stroke-width="${i % 2 ? 2.400 : 1.600}" stroke-dasharray="${14 + i * 3} ${9 + i % 3 * 5}" opacity=".8"/>`)}</g>
+        <path d="M0 40L36 46C50 60 48 84 60 100C74 116 62 134 66 150L80 184C92 206 82 226 100 252L112 300H0Z" fill="url(#c${u})"/>
+        <g fill="none" stroke="#2B211E" stroke-width="2" opacity=".35"><path d="M14 80C30 92 34 118 30 140M24 170C44 190 40 220 56 244M50 130C46 150 56 166 58 184M330 190C338 206 330 226 326 246M326 120C334 128 338 134 340 140"/></g>
+        <path d="M0 40L36 46C46 56 48 62 51 72C36 62 18 66 0 58ZM400 34L386 38C388 48 396 54 400 54ZM60 142C64 146 66 150 68 156C50 152 24 158 0 150V140C24 146 44 140 60 142ZM338 146L334 156C340 154 344 153 349 153V145C345 145 341 145 338 146ZM383 144V154C390 153 396 152 400 150V138C394 141 389 143 383 144Z" fill="#6F8F5B"/>
+        ${[[14, 44, 34], [30, 48, 26], [10, 144, 44], [32, 146, 34], [392, 144, 40]].map(([x, y, h], i) => `<g class="mv-copa" style="animation-delay:-${i * 1.300}s"><path d="M${x} ${y - h}L${x + h * .16} ${y - h * .55}H${x + h * .08}L${x + h * .24} ${y - h * .2}H${x + h * .1}V${y}H${x - h * .1}V${y - h * .2}H${x - h * .24}L${x - h * .08} ${y - h * .55}H${x - h * .16}Z" fill="${i % 2 ? '#2C4A3E' : '#3C6050'}"/></g>`).join('')}
+        <g class="mv-niebla"><ellipse cx="150" cy="262" rx="170" ry="30" fill="url(#f${u})"/><ellipse cx="320" cy="258" rx="120" ry="26" fill="url(#f${u})"/></g><g class="mv-niebla2"><ellipse cx="230" cy="282" rx="190" ry="30" fill="url(#f${u})"/><ellipse cx="60" cy="288" rx="130" ry="26" fill="url(#f${u})"/></g>
+        <path d="M58 104V158M66 106V158M342 104V158M334 106V158" stroke="#3A2618" stroke-width="5" stroke-linecap="round"/>
+        <g class="mv-puente">
+        <path d="M62 116Q200 178 338 116" stroke="#8A6A45" stroke-width="2" fill="none" opacity=".7" transform="translate(5 -5)"/>
+        ${varias(24, i => { const t = (i + .5) / 24; return i === 15 ? `<path d="M${X(t) - 3} ${Y(t) + 2}l3 15" stroke="#8A5930" stroke-width="5" stroke-linecap="round"/>` : `<path d="M${(X(t) - 4.500).toFixed(1)} ${(Y(t) - 3).toFixed(1)}h9l2 7h-9Z" fill="${['#B47B48', '#9A6436', '#C58F5A'][i % 3]}"/>`; })}
+        <path d="M62 151Q200 209 338 151" stroke="#4A3020" stroke-width="3" fill="none" transform="translate(1 4)"/>
+        ${varias(13, i => { const t = i / 12; return `<path d="M${X(t).toFixed(1)} ${Z(t).toFixed(1)}V${(Y(t) + 3).toFixed(1)}" stroke="#6B4A2E" stroke-width="1.500"/>`; })}
+        <g transform="translate(168 174)"><circle cx="21" cy="-20" r="24" fill="url(#g${u})"/><path d="M-4 0L-7 -17M5 1L6 -16" stroke="#33261C" stroke-width="5" stroke-linecap="round"/><path d="M-11 -14C-13 -36 -8 -46 0 -46C9 -46 13 -34 11 -14Z" fill="#C4683F"/><path d="M1 -46C9 -46 13 -34 11 -14H3Z" fill="#8E4A2A"/><path d="M-9 -40C-17 -36 -17 -22 -11 -19Z" fill="#3B7574"/><path d="M4 -36L20 -30" stroke="#8E4A2A" stroke-width="5" stroke-linecap="round"/><circle cx="1" cy="-52" r="7.500" fill="#E3B48C"/><path d="M-13 -54C-6 -58 8 -58 15 -54C9 -52 -7 -52 -13 -54ZM-6 -56C-5 -66 7 -66 8 -56Z" fill="#6B4322"/><path d="M20 -30V-25" stroke="#33261C" stroke-width="1.500"/><path d="M16 -25H26L25 -14H17Z" fill="#FFE8A8"/><path d="M15 -25H27M16 -14H26" stroke="#33261C" stroke-width="2"/></g>
+        <path d="M62 116Q200 178 338 116" stroke="#5E4028" stroke-width="3" fill="none"/></g>
+        ${varias(9, i => mota((336 + azar(i + 3) * 56).toFixed(0), (246 + azar(i + 13) * 16).toFixed(0), (1.500 + azar(i) * 2).toFixed(1), '#FFFFFF', (azar(i + 23) * 6).toFixed(1), (4 + azar(i + 33) * 3).toFixed(1)))}`; }
+    });
 
     // =========================================================================
     // PANTALLAS DE LOS APARTADOS: 's1' (lista) y 's1-0' (cuento, desvío o práctica)
@@ -3595,7 +3965,8 @@
           <button type="button" onclick="toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>Historial <span id="historyBadge" class="hidden bg-egoNeutral-100 text-egoNeutral-700 px-1.5 rounded-full text-[11px]"></span></span></button>
         </div>`;
     const conNumero = (s, i, it) => (s === 's1' || s === 's4' ? (i + 1) + '. ' : '') + it.titulo; // cuentos y enseñanzas van numerados
-    const GRUPOS = (p) => `<div class="ap-grupos" role="group" aria-label="Cuentos o enseñanzas">${[['s1', '6 cuentos'], ['s4', '6 enseñanzas']].map(([s, t]) => `<button type="button" aria-pressed="${p === s}" onclick="abrirApartado('${s}', true)">${t}</button>`).join('')}</div>`;
+    // Minutos que dura la grabación, de medio en medio: «(1,5 min)»
+    const minutos = (it) => DURAS[it.id] ? ` <span class="ap-min">(${(Math.round(DURAS[it.id] / 30) / 2).toLocaleString(LOCALE)} min)</span>` : '';
     const marcaHecho = (id, txt) => notas.hechos[id] ? `<span class="ap-hecho">${ICONOS.hecho}${txt}</span>` : '';
 
     function htmlLista(p, sec) {
@@ -3604,20 +3975,14 @@
             <span class="home-ico bg-tealVoice-100 text-tealVoice-700">${ICONOS[it.icono]}</span>
             <span class="min-w-0 flex-1"><span class="block font-serif text-base font-semibold text-warmCharcoal">${it.titulo}</span>
             <span class="block text-[13px] text-stone-500 mt-0.5">${it.cuando} · ${it.tiempo}</span>${marcaHecho(it.id, 'Hecha')}</span></button>`
-        : p === 's4'
-        ? (it, i) => `<button type="button" class="home-op" onclick="abrirApartado('${p}-${i}')">
-            <span class="home-ico ap-num bg-tealVoice-100 text-tealVoice-700">${i + 1}</span>
-            <span class="min-w-0 flex-1"><span class="block font-serif text-base font-semibold leading-snug text-warmCharcoal">${it.titulo}</span>
-            <span class="block text-[13px] text-stone-500 mt-0.5">${it.gancho}</span>${marcaHecho(it.id, 'Leído')}</span></button>`
         : (it, i) => `<button type="button" class="ap-carta" onclick="abrirApartado('${p}-${i}')">${pintaEscena(it.escena, it.video)}
-            <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${conNumero(p, i, it)}</span>
+            <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${conNumero(p, i, it)}${minutos(it)}</span>
             <span class="block text-[13px] text-stone-500 mt-1">${it.gancho}</span>${marcaHecho(it.id, 'Leído')}</span></button>`;
       return `<div class="fade-view px-5 pt-5 pb-10">
         <h2 class="font-serif text-2xl font-semibold leading-tight text-warmCharcoal">${sec.titulo}</h2>
-        ${p === 's1' || p === 's4' ? GRUPOS(p) : ''}
-        <p class="text-[15px] text-stone-600 ${p === 's1' || p === 's4' ? 'mt-4' : 'mt-2'} leading-relaxed">${sec.intro}</p>
+        <p class="text-[15px] text-stone-600 mt-2 leading-relaxed">${sec.intro}</p>
         ${p === 's3' ? MINI_DIALOGO : ''}
-        <div class="${p === 's3' || p === 's4' ? 'space-y-3' : 'space-y-5'} mt-5">${sec.items.map(tarjeta).join('')}</div>
+        <div class="${p === 's3' ? 'space-y-3' : 'space-y-5'} mt-5">${sec.items.map(tarjeta).join('')}</div>
         ${p === 's3' ? '<p class="text-[13px] text-stone-500 mt-6 leading-relaxed">Estas prácticas no sustituyen a un profesional. Si algo te desborda, para y pide ayuda.</p>' : ''}
       </div>`;
     }
@@ -3644,7 +4009,7 @@
       return `<article class="fade-view pb-10">
         ${it.escena ? `<div class="ap-portada">${pintaEscena(it.escena, it.video)}</div>` : ''}
         <div class="px-5 pt-5">
-          <h2 class="ap-voz font-serif text-[26px] font-semibold leading-tight text-warmCharcoal" data-voz="${it.titulo}">${conNumero(s, n, it)}</h2>
+          <h2 class="ap-voz font-serif text-[26px] font-semibold leading-tight text-warmCharcoal" data-voz="${it.titulo}">${conNumero(s, n, it)}${minutos(it)}</h2>
           ${it.ensena ? `<div class="ap-ensena"><p class="ap-voz">${it.ensena}</p></div>` : ''}
           <div class="ap-texto" id="apTexto">${it.texto.map(t => t.startsWith('## ') ? `<h3 class="ap-voz ap-sub">${t.slice(3)}</h3>` : `<p class="ap-voz">${t}</p>`).join('')}</div>
           <div class="ap-idea" id="apIdea"><p class="ap-voz">${it.idea}</p></div>
@@ -3735,19 +4100,63 @@
       b.innerHTML = leyendo ? ICONOS.pausa + '<span>Pausa</span>' : ICONOS.play + `<span>${lectura ? 'Seguir' : 'Escuchar'}</span>`;
       ajustaMusica();
     }
+    // Barra de avance: la bolita va con la voz y se puede arrastrar. Su sitio es también desde donde empieza «Escuchar»
+    const avance = document.getElementById('avance');
+    let arrastra = false;
+    const reloj = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    function pintaAvance(s) {
+      avance.value = s; s = +avance.value;
+      avance.style.setProperty('--p', s / avance.max);
+      const va = document.getElementById('avanceVa'), t = reloj(s);
+      if (va.textContent !== t) { va.textContent = t; avance.setAttribute('aria-valuetext', t); }
+    }
+    avance.addEventListener('input', () => { arrastra = true; pintaAvance(+avance.value); });
+    avance.addEventListener('change', () => { arrastra = false; if (lectura) lectura.irA(+avance.value); });
+
+    // Velocidad de la voz: 1 o 1,5. Se recuerda en este dispositivo
+    let velocidad = 1; try { if (localStorage.getItem('amablemind_velocidad') === '1.5') velocidad = 1.5; } catch (e) {}
+    function pintaVelocidad() {
+      const b = document.getElementById('btnVel'), n = velocidad.toLocaleString(LOCALE);
+      b.textContent = n + '×'; b.setAttribute('aria-label', 'Velocidad: ' + n); b.classList.toggle('si', velocidad !== 1);
+      if (vozAudio) vozAudio.defaultPlaybackRate = vozAudio.playbackRate = velocidad; // el «default» es para que no se pierda al cargar otro audio
+    }
+    function cambiaVelocidad() {
+      velocidad = velocidad === 1 ? 1.5 : 1;
+      try { localStorage.setItem('amablemind_velocidad', velocidad); } catch (e) {}
+      pintaVelocidad();
+      if (leyendo && lectura.movil) lectura.sigue(); // la voz del móvil no cambia a media frase: repite el párrafo
+    }
+
+    // Frase que suena, dentro del párrafo marcado. No toca el texto; en un navegador antiguo se queda solo el párrafo
+    function marcaFrase(p, de, a) {
+      if (!window.Highlight || !CSS.highlights) return;
+      if (!p) return CSS.highlights.delete('frase');
+      const voz = p.dataset.voz, base = voz ? p.textContent.indexOf(voz) : 0, r = document.createRange(); // el título lleva delante el número y detrás los minutos
+      const fin = a === undefined ? (voz ? base + voz.length : p.textContent.length) : base + a;
+      const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n = 0, puesto = false;
+      while (w.nextNode()) {
+        const t = w.currentNode, l = t.length;
+        if (!puesto && base + de < n + l) { r.setStart(t, base + de - n); puesto = true; }
+        if (puesto && fin <= n + l) { r.setEnd(t, fin - n); break; }
+        n += l;
+      }
+      CSS.highlights.set('frase', new Highlight(r));
+    }
     function callaVoz() { leyendo = 0; if (vozAudio) vozAudio.pause(); try { window.speechSynthesis.cancel(); } catch (e) {} }
     function pausarLectura() { if (leyendo) { callaVoz(); pintaVoz(); } } // se queda en el sitio
     function pararLectura() {                                             // vuelve al principio
       if (!lectura) return;
       lectura = null; callaVoz();
-      document.querySelectorAll('.ap-leyendo').forEach(x => x.classList.remove('ap-leyendo'));
+      document.querySelectorAll('.ap-leyendo').forEach(x => x.classList.remove('ap-leyendo')); marcaFrase(null);
       pintaVoz();
     }
     function leerCuento(p) {
       if (leyendo) return pausarLectura();
       if (lectura) return lectura.sigue();
       const { sec, n } = partes(p), it = sec.items[n];
-      const L = lectura = { id: it.id };
+      const L = lectura = { id: it.id }, inicios = AUDIOS[it.id];
+      const desde = +avance.value >= avance.max - 1 ? 0 : +avance.value; // si ya acabó, desde el principio
+      const trozoDe = (s) => { let i = 0; while (i + 1 < inicios.length && s >= inicios[i + 1] - .15) i++; return i; };
       const trozos = [...document.querySelectorAll('#apartadoArea .ap-voz')];
       let va = -1; // trozo que suena
       const marca = (i) => {
@@ -3756,17 +4165,17 @@
         const r = trozos[i].getBoundingClientRect(), barra = document.getElementById('navbar').offsetHeight;
         if (r.top < barra + 10 || r.bottom > innerHeight - 20) trozos[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
       };
-      const acaba = () => { finalMusica = setTimeout(desvaneceMusica, 5000); pararLectura(); marcaLeido(it.id); };
+      const acaba = () => { finalMusica = setTimeout(desvaneceMusica, 5000); pararLectura(); pintaAvance(+avance.max); marcaLeido(it.id); };
       const arranca = () => { dejaMusica(); const mia = leyendo = ++lecturaN; pintaVoz(); return mia; };
 
       // Voz del móvil: si se pausa, sigue desde el principio del mismo párrafo
       const dice = (i, mia) => {
         if (leyendo !== mia) return;
         if (i >= trozos.length) return acaba();
-        marca(i);
+        marca(i); if (!arrastra) pintaAvance(inicios[i]);
         const u = new SpeechSynthesisUtterance((trozos[i].dataset.voz || trozos[i].textContent).replace(/—/g, ' ').trim());
         const voz = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(IDIOMA));
-        u.lang = LOCALE; u.rate = 0.94; if (voz) u.voice = voz;
+        u.lang = LOCALE; u.rate = 0.94 * velocidad; if (voz) u.voice = voz;
         const falla = () => { if (leyendo === mia) { pararLectura(); notifyToast('La voz no suena en este navegador. Prueba otra vez o en otro.', 4000); } };
         const t0 = performance.now(); let empezo = false;
         u.onstart = () => { empezo = true; };
@@ -3779,11 +4188,11 @@
         if (!('speechSynthesis' in window)) { pararLectura(); notifyToast('Ahora no se puede escuchar. Prueba con conexión a internet.', 4000); return; }
         L.sigue = () => { try { speechSynthesis.cancel(); } catch (e) {} dice(Math.max(0, va), arranca()); };
         L.salta = (i) => { va = i; L.sigue(); };
+        L.irA = (s) => { marca(trozoDe(s)); if (leyendo) L.sigue(); };
+        L.movil = true; marcaFrase(null); if (va < 0) va = trozoDe(desde);
         L.sigue();
       };
 
-      const inicios = AUDIOS[it.id];
-      if (!inicios) return vozDelMovil();
       if (!vozAudio) vozAudio = new Audio();
       const a = vozAudio, url = `audio/${IDIOMA === 'en' ? 'en/' : ''}${it.id}.mp3?v=${VERSION}`; let cortado = -1, seg = 0; // segundo en que se cortó la conexión y último segundo oído
       const falla = () => {
@@ -3791,27 +4200,37 @@
         if (va < 1) return vozDelMovil();
         cortado = seg; pausarLectura(); notifyToast('Se ha cortado la conexión. Toca Seguir cuando vuelva.', 4000);
       };
+      let fr = ''; // «párrafo-frase» marcados
+      const sigueCon = (s) => {
+        const i = trozoDe(s), f = FRASES[it.id][i]; let k = -1; while (k + 1 < f.length && s >= f[k + 1][1] - .05) k++;
+        if (i !== va) marca(i);
+        if (fr === i + '-' + k) return;
+        fr = i + '-' + k; marcaFrase(trozos[i], k < 0 ? 0 : f[k][0], f[k + 1]?.[0]);
+      };
       a.ontimeupdate = () => {
         if (lectura !== L || !leyendo || !a.readyState) return;
-        seg = a.currentTime;
-        let i = 0; while (i + 1 < inicios.length && a.currentTime >= inicios[i + 1] - .15) i++;
-        if (i !== va) marca(i);
+        seg = a.currentTime; if (!arrastra) pintaAvance(seg);
+        sigueCon(seg);
       };
       a.onended = () => { if (lectura === L) acaba(); };
       a.onpause = () => { if (lectura === L && leyendo && a.paused && !a.ended && !a.error) pausarLectura(); }; // pausado desde el móvil o por una llamada
       a.onplay = () => { if (lectura === L && !leyendo) arranca(); };                                            // reanudado desde la pantalla de bloqueo
       a.onerror = falla;
+      const pon = (s) => { // lleva la voz a ese segundo; si el audio aún no ha cargado, en cuanto cargue
+        seg = s; if (cortado >= 0) { cortado = s; return; }
+        if (a.readyState) a.currentTime = s; else a.addEventListener('loadedmetadata', () => { if (lectura === L) a.currentTime = seg; }, { once: true });
+      };
+      L.irA = (s) => { pon(s); marca(trozoDe(s)); sigueCon(s); };
       L.sigue = () => {
         arranca();
-        if (cortado >= 0) { a.src = url; a.currentTime = cortado; cortado = -1; }
+        if (cortado >= 0) { const s = cortado; cortado = -1; a.src = url; pon(s); }
         a.play().catch(e => { if (e.name !== 'AbortError') falla(); });
       };
       L.salta = (i, letra) => { // doble toque: sigue desde el principio de la frase tocada
         let t = inicios[i]; for (const [c, s] of FRASES[it.id][i]) if (c <= letra) t = s;
-        if (cortado >= 0) cortado = t; else a.currentTime = t;
-        seg = t; marca(i); L.sigue();
+        pon(t); pintaAvance(t); marca(i); sigueCon(t); L.sigue();
       };
-      a.src = url;
+      a.src = url; pintaVelocidad(); if (desde) pon(desde);
       L.sigue();
       if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: it.titulo, artist: 'Amable Mind', artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
     }
@@ -3871,6 +4290,11 @@
       document.getElementById('barraVoz').classList.toggle('hidden', !si);
       document.body.classList.toggle('has-voz', si);
       document.getElementById('navTitle').classList.toggle('largo', typeof p === 'string' && p.includes('-'));
+      if (si) {
+        const { sec, n } = partes(p), dura = Math.round(DURAS[sec.items[n].id]);
+        avance.max = dura; arrastra = false; document.getElementById('avanceDe').textContent = reloj(dura);
+        pintaAvance(0); pintaVelocidad();
+      }
       pintaVoz();
     }
     function marcaLeido(id) { if (!notas.hechos[id]) { notas.hechos[id] = true; guardaNotas(); } }
@@ -3881,13 +4305,19 @@
       if (idea && idea.getBoundingClientRect().bottom < innerHeight) { const { sec, n } = partes(pantallaActual); marcaLeido(sec.items[n].id); }
     }, { passive: true });
 
-    // Portadas de los tres apartados en el Inicio
-    document.getElementById('homeApartados').innerHTML = ['s1', 's2', 's3', 's5'].map(s => {
+    // Inicio: portada de cada apartado y, detrás de los cuentos, las 6 enseñanzas una a una
+    const portadaDe = (s) => {
       const a = APARTADOS[s];
       return `<button type="button" class="ap-carta" onclick="abrirApartado('${s}')">${pintaEscena(a.escena)}
         <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${a.titulo}</span>
         <span class="block text-[13px] text-stone-500 mt-1">${a.corto}</span></span></button>`;
-    }).join('');
+    };
+    document.getElementById('homeApartados').innerHTML = portadaDe('s1')
+      + `<div class="home-tit"><h2>${APARTADOS.s4.titulo}</h2><p>${APARTADOS.s4.corto}</p></div>`
+      + APARTADOS.s4.items.map((it, i) => `<button type="button" class="ap-carta" onclick="abrirApartado('s4-${i}')">${pintaEscena(it.escena, it.video)}
+        <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${conNumero('s4', i, it)}${minutos(it)}</span>
+        <span class="block text-[13px] text-stone-500 mt-1">${it.gancho}</span></span></button>`).join('')
+      + '<hr class="home-raya">' + ['s2', 's3', 's5'].map(portadaDe).join('');
 
     // =========================================================================
     // CUENTA AMABLE: Google o correo + PIN (Firebase «equilibra-6aff8», la misma cuenta y el mismo PIN que Amable Life y Flow)
