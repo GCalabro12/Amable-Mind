@@ -15,4 +15,4 @@ Abrir: https://gcalabro12.github.io/Amable-Mind/
 
 Los datos (notas, diálogos e historial) se guardan en el navegador del usuario (localStorage). Si entra en su cuenta y lo marca, también en su cuenta (Firestore, solo la lee su dueño).
 
-`audio/`: cuentos, enseñanzas y desvíos grabados con voz sintética en español, y en inglés en `audio/en/` (un narrador por texto y otras voces en los diálogos). `audio/musica.mp3` es música de fondo propia, compuesta por programa (`musica.py`).
+`audio/`: cuentos, enseñanzas y desvíos grabados con voz sintética en español, y en inglés en `audio/en/` (un narrador por texto y otras voces en los diálogos). Un doble toque en una frase, leyendo o en pausa, sigue la lectura desde ahí. `audio/musica.mp3` es música de fondo propia, compuesta por programa (`musica.py`).

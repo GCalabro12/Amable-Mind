@@ -18,7 +18,7 @@
       'Amable Mind · Deja de pelear contigo y con el mundo': 'Amable Mind · Stop fighting yourself and the world',
       'Deja de pelear contigo y con el mundo': 'Stop fighting yourself and the world',
       'Música': 'Music', 'Menú': 'Menu', 'Inicio': 'Home', 'Qué es: cuentos y enseñanzas': 'What it is: stories and teachings', 'Qué no es': 'What it isn’t', 'Prácticas': 'Practices',
-      'El relato completo': 'The full story', 'Tu cuenta': 'Your account', 'Nuevo diálogo': 'New dialogue', 'Historial': 'History', 'Escuchar el cuenco': 'Hear the singing bowl', 'Instalar en el móvil': 'Install on your phone', 'Instalar': 'Install',
+      'El relato completo': 'The full story', 'Tu cuenta': 'Your account', 'Entrar o inscribirme': 'Sign in or sign up', 'Nuevo diálogo': 'New dialogue', 'Historial': 'History', 'Escuchar el cuenco': 'Hear the singing bowl', 'Instalar en el móvil': 'Install on your phone', 'Instalar': 'Install',
       'Cómo funciona': 'How it works',
       'Primero, qué es ir más allá del bien y del mal: seis cuentos y seis enseñanzas, para leer o escuchar. Después, tres desvíos en el camino. Y luego, ocho prácticas para llevarlo a tu vida.': 'First, what going beyond good and evil means: six stories and six teachings, to read or listen to. Then, three wrong turns on the path. And after that, eight practices to bring it into your life.',
       'Una de ellas es el diálogo de voces. Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…': 'One of them is Voice Dialogue. Inside you live voices that pull in different directions: duty and desire, order and creation…',
@@ -297,8 +297,14 @@
     .home-cab { position: relative; padding-top: 12px; }
     .home-dcha { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 6px; }
     @media (max-width: 345px) { .home-cab .home-logo { width: 48px; margin-left: -14px; } .home-dcha { right: 8px; gap: 4px; } }
-    #cuentaBtn b { font-size: 16px; line-height: 1; }
-    #cuentaBtn.dentro { background: #DCECEB; color: #224747; }
+    .menu-panel button.mi-cuenta { background: #FCFBF8; border: 1px solid #E2D9C8; gap: 12px; margin-bottom: 4px; }
+    .mi-letra { width: 40px; height: 40px; flex: none; border-radius: 99px; display: grid; place-items: center; background: #F1EAD9; color: #725A38; }
+    .mi-letra b { font-size: 17px; line-height: 1; }
+    .mi-letra.dentro { background: #DCECEB; color: #224747; }
+    .mi-txt { min-width: 0; }
+    .mi-txt b, .mi-txt small { display: block; }
+    .mi-txt b { font-size: 15px; }
+    .mi-txt small { font-size: 13px; line-height: 18px; font-weight: 400; color: #6b645f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .home-cab .inst-pill { position: absolute; left: 14px; top: 13px; }
     .home-logo { width: 74px; height: 50px; }
     .home-ver { font-size: 12px; line-height: 18px; font-weight: 600; color: #6b645f; }
@@ -337,6 +343,7 @@
     .mn-grupo > span { display: block; font-size: 13px; font-weight: 600; color: #6b645f; margin-bottom: 6px; }
     .mn-op { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #F1EAD9; }
     .mn-op button { flex: 1; min-height: 40px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #493A23; }
+    #menuTema button:first-child { flex: 1.35; }
     .mn-op button[aria-pressed="true"] { background: #493A23; color: #fff; }
     .mn-ver { margin-top: auto; padding: 18px 12px 6px; }
     .mn-ver #menuVer { font-size: 14px; font-weight: 600; color: #272522; }
@@ -534,7 +541,10 @@
     html.oscuro .menu-panel button.mi:hover{background:#39332A}
     html.oscuro .menu-panel button.mi svg{color:#CDB48D}
     html.oscuro .lema{color:#E0CDA8}
-    html.oscuro #cuentaBtn.dentro{background:#213A3A;color:#A9D6D3}
+    html.oscuro .menu-panel button.mi-cuenta{background:#2A2622;border:1px solid #3D3833}
+    html.oscuro .mi-letra{background:#39332A;color:#CDB48D}
+    html.oscuro .mi-letra.dentro{background:#213A3A;color:#A9D6D3}
+    html.oscuro .mi-txt small{color:#B9B1A7}
     html.oscuro .home-ver{color:#B9B1A7}
     html.oscuro .splash-ver{color:#B9B1A7}
     html.oscuro .ap-carta{background:#2A2622;border:1px solid #3D3833}
@@ -628,14 +638,7 @@
       <span class="font-serif text-lg font-semibold text-warmCharcoal">Menú</span>
       <button type="button" onclick="abrirMenu(false)" class="p-2 rounded-full hover:bg-stone-200/70 text-stone-600" aria-label="Cerrar">✕</button>
     </div>
-    <button type="button" class="mi" onclick="abrirMenu(false); irAlInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
-    <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s1')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Qué es: cuentos y enseñanzas</button>
-    <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.500 20h19zM12 10v4.500M12 17.500v.1"/></svg>Qué no es</button>
-    <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s3')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 8.500A8.500 8.500 0 1 0 20.500 12"/></svg>Prácticas</button>
-    <button type="button" class="mi" onclick="abrirMenu(false); abrirApartado('s5')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>El relato completo</button>
-    <button type="button" class="mi" onclick="abrirCuenta()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg>Tu cuenta</button>
-    <button type="button" class="mi" onclick="abrirMenu(false); requestNewDialogue()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nuevo diálogo</button>
-    <button type="button" class="mi" onclick="abrirMenu(false); toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Historial</button>
+    <button type="button" class="mi mi-cuenta" onclick="abrirCuenta()"><span class="mi-letra" id="cuentaBtn" translate="no"></span><span class="mi-txt"><b>Tu cuenta</b><small id="cuentaTxt"></small></span></button>
     <button type="button" class="mi" onclick="playTibetanBowl()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0zM9 21h6M12 9V4"/></svg>Escuchar el cuenco</button>
     <button type="button" class="mi" id="menuInstalar" onclick="abrirMenu(false); instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>Instalar en el móvil</button>
     <details class="mt-2 px-3 py-2 rounded-xl bg-creamCard border border-stone-200 text-xs text-stone-600 leading-relaxed">
@@ -658,7 +661,7 @@
     <section id="homeScreen" class="hidden flex-1 flex flex-col">
       <div class="home-cab flex flex-col items-center text-center">
         <button class="inst-pill" id="instPill" type="button" onclick="instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar</button>
-        <div class="home-dcha"><span class="home-ver" id="verPill"></span><button class="menu-btn" id="cuentaBtn" type="button" onclick="abrirCuenta()" aria-label="Tu cuenta: entrar o inscribirse"></button><button class="menu-btn" id="menuBtn" type="button" onclick="abrirMenu(true)" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.2h16M4 12h16M4 17.8h16"/></svg></button></div>
+        <div class="home-dcha"><span class="home-ver" id="verPill"></span><button class="menu-btn" id="menuBtn" type="button" onclick="abrirMenu(true)" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.2h16M4 12h16M4 17.8h16"/></svg></button></div>
         <svg class="home-logo" viewBox="14 28 92 64" aria-hidden="true"><circle cx="46" cy="60" r="30" fill="#C46841"/><circle cx="74" cy="60" r="30" fill="#3B7574"/><path d="M60 33.47A30 30 0 0 1 60 86.53A30 30 0 0 1 60 33.47Z" fill="#8E734B"/></svg>
         <h1 class="marca"><b>Amable</b> Mind</h1>
         <p class="lema">Deja de pelear contigo y con el mundo</p>
@@ -2395,7 +2398,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.11'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.12'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -4040,6 +4043,8 @@
     function pintaCuenta() {
       const b = document.getElementById('cuentaBtn'), ini = cuenta && (cuenta.nombre || cuenta.correo).trim()[0];
       b.classList.toggle('dentro', !!ini); b.innerHTML = ini ? `<b>${escCuenta(ini.toUpperCase())}</b>` : ICONOS.persona;
+      const ct = document.getElementById('cuentaTxt'); ct.translate = !cuenta; // el nombre de la persona no se traduce
+      ct.textContent = cuenta ? (cuenta.nombre || cuenta.correo) : 'Entrar o inscribirme';
       const h = document.getElementById('cuHoja'); if (!h) return;
       const google = `<button type="button" class="cu-google" onclick="entraGoogle()">${G_LOGO}<span>Continuar con Google (Gmail)</span></button>`;
       const campo = (id, txt, tipo, extra = '') => `<label for="${id}">${txt}</label><input id="${id}" type="${tipo}" ${extra} onkeydown="if (event.key === 'Enter') cuEnvia()">`;
