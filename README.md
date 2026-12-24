@@ -1,6 +1,8 @@
 # Amable Mind
 
-**Deja de pelear contigo y con el mundo.**
+**Desarrollando una conciencia testigo.**
+
+**La enseñanza principal: ¿qué es una mente amable?** Cuerpo, emoción y mente piden cada uno lo suyo. La mente amable es el cuarto elemento: la conciencia testigo que los observa, los reconoce y los respeta sin pelearse con ellos. Con gráfico, texto y voz.
 
 1. **Qué es ir más allá del bien y del mal:** seis cuentos y seis enseñanzas, cada uno con su imagen en movimiento, para leer o escuchar.
 2. **Qué no es:** tres desvíos en el camino de trascender, cómo notarlos y cómo volver.
