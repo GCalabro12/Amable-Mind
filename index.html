@@ -326,11 +326,9 @@
     .ap-carta:active { transform: scale(.99); }
     .ap-carta .esc { height: auto; aspect-ratio: 2 / 1; }
     .ap-carta-txt { display: block; padding: 14px 16px 16px; }
-    .home-tit { padding-top: 14px; }
-    .home-tit h2 { font-family: 'Lora', serif; font-size: 24px; line-height: 30px; font-weight: 600; color: #272522; }
-    .home-tit p { font-size: 15px; line-height: 22px; color: #6b645f; margin-top: 2px; }
-    .home-raya { border: 0; border-top: 1px solid #D6CFC2; margin: 30px 12px 10px; }
     #homeApartados .ap-carta { content-visibility: auto; contain-intrinsic-size: auto 250px; } /* lo que no se ve no se dibuja ni se mueve */
+    #homeApartados .ap-min { font-size: 13px; }
+    @media (max-width: 350px) { #homeApartados .ap-carta-txt { padding: 12px 12px 14px; } #homeApartados .ap-carta-txt > span + span, #homeApartados .ap-min { font-size: 12px; } }
     .mv-papel { transform-origin: 50% 0; animation: mvPapel 4.800s ease-in-out infinite; }
     @keyframes mvPapel { 0%,100% { transform: rotate(-1.300deg); } 50% { transform: rotate(1.800deg) skewX(-1.500deg); } }
     .mv-rueda { transform-origin: center; animation: mvRueda 11s linear infinite; }
@@ -628,9 +626,6 @@
     html.oscuro .home-ver{color:#B9B1A7}
     html.oscuro .splash-ver{color:#B9B1A7}
     html.oscuro .ap-carta{background:#2A2622;border:1px solid #3D3833}
-    html.oscuro .home-tit h2{color:#EFE8DC}
-    html.oscuro .home-tit p{color:#B9B1A7}
-    html.oscuro .home-raya{border-top:1px solid #57504A}
     html.oscuro .ap-hecho{color:#8FCBC8}
     html.oscuro #btnMusica{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
     html.oscuro #btnMusica[aria-pressed="true"]{background:#213A3A;border-color:#5A9E9C;color:#A9D6D3}
@@ -2489,7 +2484,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.17'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.18'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2591,9 +2586,9 @@
 
     const APARTADOS = {
       s1: {
-        nav: 'Qué es', escena: 'cielos',
-        titulo: 'Qué es ir más allá del bien y del mal',
-        corto: '6 cuentos, para leer o escuchar.',
+        nav: 'Cuentos', escena: 'cielos',
+        titulo: '6 cuentos para ir más allá del bien y del mal',
+        corto: 'Para leer o escuchar, de uno en uno.',
         intro: 'Seis cuentos cortos. Léelos o escúchalos, de uno en uno y sin prisa. Cada uno termina con una pregunta para ti.',
         unidad: 'Cuento',
         items: [
@@ -2694,7 +2689,7 @@
 
       s2: {
         nav: 'Qué no es', escena: 'cruce', 
-        titulo: 'Qué no es ir más allá del bien y del mal',
+        titulo: '¿Qué no es trascender el bien y el mal?',
         corto: '3 desvíos en el camino de trascender.',
         intro: 'Esta idea se entiende mal con facilidad. Aquí tienes los tres desvíos más comunes, cómo notar que te has desviado y cómo volver.',
         unidad: 'Desvío',
@@ -2738,8 +2733,8 @@
 
       s3: {
         nav: 'Prácticas', escena: 'estanque', 
-        titulo: 'Prácticas para trascender polaridades',
-        corto: '8 ejercicios, de un minuto a siete días.',
+        titulo: '8 prácticas para desarrollar la conciencia testigo',
+        corto: 'De un minuto a siete días.',
         intro: 'Van de lo más sencillo a lo más hondo. Empieza por algo que te moleste poco. Lo que escribas solo lo ves tú.',
         unidad: 'Práctica',
         items: [
@@ -2824,9 +2819,9 @@
 
     // Las 6 enseñanzas: los puntos principales del libro, contados como relatos de hoy
     APARTADOS.s4 = {
-        nav: 'Enseñanzas',
-        titulo: '6 enseñanzas',
-        corto: 'Los puntos principales, contados con gente de hoy.',
+        nav: 'Enseñanzas', escena: 'faroles',
+        titulo: '6 enseñanzas para trascender las polaridades',
+        corto: 'Los puntos principales, con gente de hoy.',
         intro: 'Los seis puntos principales de esta filosofía. Cada uno empieza con la idea y sigue con un relato de gente de hoy.',
         unidad: 'Enseñanza',
         items: [
@@ -3108,9 +3103,9 @@
     // =========================================================================
     const APARTADOS_EN = {
       s1: {
-        nav: 'What it is',
-        titulo: 'What going beyond good and evil means',
-        corto: '6 stories, to read or listen to.',
+        nav: 'Stories',
+        titulo: '6 stories for going beyond good and evil',
+        corto: 'To read or listen to, one at a time.',
         intro: 'Six short stories. Read them or listen to them, one at a time and without hurry. Each one ends with a question for you.',
         items: {
           pintor: { titulo: 'The Painter Who Wanted No Shadows', gancho: 'We see the light because of the dark.',
@@ -3205,7 +3200,7 @@
 
       s2: {
         nav: 'What it isn’t',
-        titulo: 'What going beyond good and evil is not',
+        titulo: 'What does going beyond good and evil not mean?',
         corto: '3 wrong turns on the path of transcending.',
         intro: 'This idea is easy to misunderstand. Here are the three most common wrong turns, how to notice you have taken one, and how to come back.',
         items: {
@@ -3246,8 +3241,8 @@
 
       s3: {
         nav: 'Practices',
-        titulo: 'Practices to go beyond opposites',
-        corto: '8 exercises, from one minute to seven days.',
+        titulo: '8 practices to develop a witnessing awareness',
+        corto: 'From one minute to seven days.',
         intro: 'They go from the simplest to the deepest. Start with something that bothers you only a little. Only you can see what you write.',
         items: {
           etiquetas: { titulo: 'The label inventory', tiempo: '10 min', cuando: 'To get started',
@@ -3321,8 +3316,8 @@
 
       s4: {
         nav: 'Teachings',
-        titulo: '6 teachings',
-        corto: 'The main points, told through people of today.',
+        titulo: '6 teachings for going beyond opposites',
+        corto: 'The main points, with people of today.',
         intro: 'The six main points of this philosophy. Each one starts with the idea and goes on with a story about people of today.',
         items: {
           'r-etiqueta': { titulo: 'Good and Bad Are Born Together', gancho: 'The teacher who gave out a star.',
@@ -3961,6 +3956,49 @@
     const nube = (x, y, s, c, o = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 10C-52 -2 -36 -10 -27 -4C-22 -20 2 -22 8 -8C20 -16 38 -8 36 2C48 2 50 12 42 14H-40C-44 14 -46 12 -46 10Z" fill="${c}" opacity="${o}"/></g>`;
     const mota = (x, y, r, c, d, t) => `<circle class="mv-mota" style="animation-delay:-${d}s;animation-duration:${t}s" cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
     Object.assign(ESCENAS, {
+      // Las 6 enseñanzas: seis farolillos en una misma cuerda, entre el árbol del otoño y el de la noche
+      faroles: u => {
+        const T = [.09, .255, .42, .58, .745, .91], TONO = ['#E2703F', '#EE9A4A', '#F3C25C', '#CFCB86', '#7FC0AE', '#4FA3A6'];
+        const sitio = t => [66 * (1 - t) ** 2 + 400 * t * (1 - t) + 334 * t * t, 82 * (1 - t) ** 2 + 2 * 140 * t * (1 - t) + 82 * t * t];
+        const farol = (t, i) => { const [x, y] = sitio(t).map(v => +v.toFixed(1)), l = [12, 20, 13, 21, 12, 18][i], c = y + l + 17;
+          return `<circle class="mv-halo" style="animation-delay:-${(i * .63).toFixed(2)}s" cx="${x}" cy="${c}" r="44" fill="url(#h${u})"/><circle cx="${x}" cy="${c}" r="34" fill="${TONO[i]}" opacity=".16"/>
+          <g class="mv-cartel" style="animation-duration:${(3.9 + azar(i + 5) * 1.8).toFixed(1)}s;animation-delay:-${(i * .87).toFixed(2)}s"><path d="M${x} ${y}V${y + l}" stroke="#3A2A20" stroke-width="1.200"/>
+          <path d="M${x - 7} ${y + l + 2}C${x - 21} ${y + l + 8} ${x - 21} ${y + l + 26} ${x - 7} ${y + l + 32}H${x + 7}C${x + 21} ${y + l + 26} ${x + 21} ${y + l + 8} ${x + 7} ${y + l + 2}Z" fill="${TONO[i]}"/><ellipse cx="${x}" cy="${c + 2}" rx="10.500" ry="12.500" fill="url(#i${u})"/>
+          <path d="M${x - 14.5} ${y + l + 9}Q${x} ${y + l + 13} ${x + 14.5} ${y + l + 9}M${x - 17.5} ${c}Q${x} ${c + 4.500} ${x + 17.5} ${c}M${x - 14.5} ${y + l + 25}Q${x} ${y + l + 29} ${x + 14.5} ${y + l + 25}" stroke="#5B2E18" stroke-width=".8" fill="none" opacity=".45"/>
+          <path d="M${x - 8} ${y + l}H${x + 8}V${y + l + 3.500}H${x - 8}ZM${x - 7} ${y + l + 30.500}H${x + 7}V${y + l + 33.500}H${x - 7}Z" fill="#3A2A20"/><path d="M${x} ${y + l + 33}V${y + l + 42}M${x - 2.500} ${y + l + 34}V${y + l + 40}M${x + 2.500} ${y + l + 34}V${y + l + 40}" stroke="${TONO[i]}" stroke-width="1.300"/></g>`; };
+        const copa = (x, y, C, z) => varias(26, i => { const a = azar(i + z) * 6.283, d = Math.sqrt(azar(i + z + 30)); return `<ellipse cx="${(x + Math.cos(a) * d * 66).toFixed(0)}" cy="${(y + Math.sin(a) * d * 34).toFixed(0)}" rx="${(15 + azar(i + z + 60) * 11).toFixed(0)}" ry="${(10 + azar(i + z + 90) * 7).toFixed(0)}" fill="${C[i % C.length]}"/>`; })
+          + varias(46, i => { const a = azar(i + z + 200) * 6.283, d = Math.sqrt(azar(i + z + 260)); return `<ellipse cx="${(x + Math.cos(a) * d * 78).toFixed(1)}" cy="${(y + Math.sin(a) * d * 42).toFixed(1)}" rx="3.400" ry="1.900" transform="rotate(${(azar(i + z) * 180).toFixed(0)} ${(x + Math.cos(a) * d * 78).toFixed(1)} ${(y + Math.sin(a) * d * 42).toFixed(1)})" fill="${C[(i + 1) % C.length]}"/>`; });
+        return `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#E79A63"/><stop offset=".3" stop-color="#C97F6C"/><stop offset=".55" stop-color="#7A6484"/><stop offset=".78" stop-color="#2F4A6B"/><stop offset="1" stop-color="#152C44"/></linearGradient>
+          <linearGradient id="b${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2340" stop-opacity=".55"/><stop offset=".6" stop-color="#1B2340" stop-opacity="0"/><stop offset="1" stop-color="#FFD9A0" stop-opacity=".35"/></linearGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A4E3A"/><stop offset=".5" stop-color="#4B4560"/><stop offset="1" stop-color="#12283C"/></linearGradient>
+          <linearGradient id="d${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3B0" stop-opacity=".28"/><stop offset="1" stop-color="#0A1524" stop-opacity=".6"/></linearGradient>
+          <linearGradient id="e${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E422B"/><stop offset="1" stop-color="#2C1A14"/></linearGradient>
+          <linearGradient id="g${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1F3440"/><stop offset="1" stop-color="#0B1822"/></linearGradient>
+          <radialGradient id="h${u}"><stop offset="0" stop-color="#FFE9AE" stop-opacity=".85"/><stop offset=".4" stop-color="#FFD27E" stop-opacity=".32"/><stop offset="1" stop-color="#FFC766" stop-opacity="0"/></radialGradient>
+          <radialGradient id="i${u}"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".55" stop-color="#FFE7A4" stop-opacity=".8"/><stop offset="1" stop-color="#FFDC8C" stop-opacity="0"/></radialGradient>
+          <linearGradient id="j${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B5236"/><stop offset="1" stop-color="#2A1A14"/></linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/><rect width="400" height="200" fill="url(#b${u})"/>
+        ${varias(30, i => `<circle class="mv-brillo" style="animation-delay:-${(azar(i + 11) * 4).toFixed(1)}s" cx="${(190 + azar(i + 3) * 205).toFixed(0)}" cy="${(8 + azar(i + 61) * 130).toFixed(0)}" r="${(.6 + azar(i + 8) * 1).toFixed(1)}" fill="#FFF9E8"/>`)}
+        <g class="mv-deriva">${nube(130, 70, .7, '#F6C9A0', .4)}</g><g class="mv-deriva2">${nube(262, 62, .6, '#8C8CB4', .3)}</g>
+        <path d="M0 184C40 158 74 170 108 160C146 148 170 172 206 166C246 156 270 166 304 154C340 144 370 160 400 152V200H0Z" fill="#5A4560" opacity=".55"/><path d="M0 194C50 176 96 188 140 180C190 172 232 190 280 178C324 170 360 182 400 174V204H0Z" fill="#2F2F48" opacity=".75"/>
+        <rect y="196" width="400" height="104" fill="url(#c${u})"/><rect y="196" width="400" height="104" fill="url(#d${u})"/>
+        <g class="mv-niebla"><ellipse cx="110" cy="197" rx="120" ry="7" fill="#FFE6C2" opacity=".28"/><ellipse cx="310" cy="198" rx="110" ry="6" fill="#BFD6E2" opacity=".2"/></g>
+        ${T.map((t, i) => varias(6, k => `<ellipse class="mv-destello" style="animation-delay:-${((i * .7 + k * .5) % 3).toFixed(1)}s" cx="${(sitio(t)[0] + (azar(i * 7 + k) - .5) * 7).toFixed(0)}" cy="${204 + k * 9}" rx="${8 + k * 1.8}" ry="1.700" fill="${k % 2 ? '#FFE9B4' : TONO[i]}" opacity="${(.85 - k * .1).toFixed(2)}"/>`)).join('')}
+        <g class="mv-ola" fill="none" stroke="#FFF3DC" stroke-linecap="round" opacity=".22">${varias(12, i => `<path d="M${(azar(i + 20) * 420 - 20).toFixed(0)} ${206 + i * 7}q9 -3 18 0t18 0"/>`)}</g>
+        <path d="M22 300C30 240 26 170 18 60L40 54C42 100 42 120 46 150C50 210 54 250 66 300Z" fill="url(#e${u})"/><path d="M40 112C50 100 60 90 76 78M30 96C20 84 8 78 -6 74" stroke="#4A2C1E" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M34 90C36 150 38 210 46 280M28 120C30 170 32 220 34 270" stroke="#2C1A14" stroke-width="1.500" fill="none" opacity=".5"/>
+        <path d="M378 300C370 240 374 170 382 60L360 54C358 100 358 120 354 150C350 210 346 250 334 300Z" fill="url(#g${u})"/><path d="M360 112C350 100 340 90 324 78M370 96C380 84 392 78 406 74" stroke="#132430" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M366 90C364 150 362 210 354 280" stroke="#3F6470" stroke-width="1.500" fill="none" opacity=".6"/>
+        <g class="mv-copa">${copa(26, 52, ['#8E3F22', '#B9552B', '#D9773A', '#E9A04C', '#C4683F'], 3)}</g><g class="mv-copa" style="animation-delay:-3s">${copa(374, 52, ['#0F2A36', '#17404A', '#235A5E', '#2F706F', '#1A4852'], 47)}</g>
+        <path d="M66 82Q200 140 334 82" stroke="#2A1D18" stroke-width="1.800" fill="none"/>
+        ${T.map(farol).join('')}
+        <path d="M168 300L184 232H216L232 300Z" fill="url(#j${u})"/><path d="M181 243H219M178 255H222M175 268H225M172 283H228" stroke="#1C110D" stroke-width="1.300" opacity=".7"/><path d="M184 232H216" stroke="#C08A58" stroke-width="2"/>
+        <ellipse cx="200" cy="237" rx="19" ry="3.500" fill="#120B0A" opacity=".5"/>
+        <path d="M184 237C181 214 188 203 200 203C212 203 219 214 216 237C206 240 194 240 184 237Z" fill="#3B7574"/><path d="M200 203C212 203 219 214 216 237C211 238.500 205 239 200 239Z" fill="#234B4D"/><path d="M190 207C195 212 205 212 210 207L208 202H192Z" fill="#D9794F"/><g class="mv-cortina"><path d="M206 206C212 212 216 222 215 231L209 230C210 221 207 214 203 210Z" fill="#C4683F"/></g>
+        <circle cx="200" cy="194" r="9.500" fill="#4A2D20"/><path d="M190.500 194C189 181 211 181 209.500 194C210 201 205 204 200 204C195 204 190 201 190.500 194Z" fill="#3A2218"/><path d="M193 187C196 183.500 203 183 207 187" stroke="#C98F5E" stroke-width="1.400" fill="none" opacity=".7"/><circle cx="200" cy="184" r="4" fill="#3A2218"/>
+        <g fill="#C4683F">${varias(7, i => `<path class="mv-hoja" style="animation-delay:-${(i * 1.4).toFixed(1)}s;animation-duration:${(8 + azar(i) * 4).toFixed(1)}s" d="M${(40 + azar(i + 4) * 90).toFixed(0)} ${(78 + azar(i + 9) * 30).toFixed(0)}q5 -5 10 0q-5 5 -10 0Z" fill="${['#E9A04C', '#C4683F', '#D9773A'][i % 3]}"/>`)}</g>
+        ${varias(9, i => `<circle class="mv-luz" style="animation-delay:-${(azar(i + 12) * 9).toFixed(1)}s" cx="${(225 + azar(i + 2) * 120).toFixed(0)}" cy="${(170 + azar(i + 40) * 66).toFixed(0)}" r="1.700" fill="#DFF7B0"/>`)}`; },
       // Mente amable: alguien en calma sobre las nubes y, abajo, tres luces (cuerpo, emoción y mente)
       testigo: u => {
         const luz = (x, y, c, d) => `<g class="mv-barca" style="animation-duration:${6 + d}s;animation-delay:-${d * 1.3}s"><circle cx="${x}" cy="${y}" r="34" fill="url(#${c}${u})"/><circle cx="${x}" cy="${y}" r="9" fill="#FFFBEF"/><circle cx="${x}" cy="${y}" r="9" fill="url(#${c}${u})"/></g>`;
@@ -4617,19 +4655,14 @@
       if (idea && idea.getBoundingClientRect().bottom < innerHeight) { const { sec, n } = partes(pantallaActual); marcaLeido(sec.items[n].id); }
     }, { passive: true });
 
-    // Inicio: portada de cada apartado y, detrás de los cuentos, las 6 enseñanzas una a una
+    // Inicio: una portada por apartado. Los minutos, si es un solo texto, van en el segundo renglón
     const portadaDe = (s) => {
       const a = APARTADOS[s];
       return `<button type="button" class="ap-carta" onclick="abrirApartado('${s}${a.items.length === 1 ? '-0' : ''}')">${pintaEscena(a.escena)}
-        <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${a.titulo}${a.items.length === 1 ? minutos(a.items[0]) : ''}</span>
-        <span class="block text-[13px] text-stone-500 mt-1">${a.corto}</span></span></button>`;
+        <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${a.titulo}</span>
+        <span class="block text-[13px] text-stone-500 mt-1">${a.corto}${a.items.length === 1 ? minutos(a.items[0]) : ''}</span></span></button>`;
     };
-    document.getElementById('homeApartados').innerHTML = portadaDe('s6') + portadaDe('s1')
-      + `<div class="home-tit"><h2>${APARTADOS.s4.titulo}</h2><p>${APARTADOS.s4.corto}</p></div>`
-      + APARTADOS.s4.items.map((it, i) => `<button type="button" class="ap-carta" onclick="abrirApartado('s4-${i}')">${pintaEscena(it.escena, it.video)}
-        <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${conNumero('s4', i, it)}${minutos(it)}</span>
-        <span class="block text-[13px] text-stone-500 mt-1">${it.gancho}</span></span></button>`).join('')
-      + '<hr class="home-raya">' + ['s2', 's3', 's5'].map(portadaDe).join('');
+    document.getElementById('homeApartados').innerHTML = ['s6', 's1', 's4', 's2', 's3', 's5'].map(portadaDe).join('');
 
     // =========================================================================
     // CUENTA AMABLE: Google o correo + PIN (Firebase «equilibra-6aff8», la misma cuenta y el mismo PIN que Amable Life y Flow)
