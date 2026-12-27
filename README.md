@@ -1,6 +1,6 @@
 # Amable Mind
 
-**Desarrollando una conciencia testigo.**
+**Desarrollando la conciencia testigo.**
 
 **La enseñanza principal: ¿qué es una mente amable?** Cuerpo, emoción y mente piden cada uno lo suyo. La mente amable es el cuarto elemento: la conciencia testigo que los observa, los reconoce y los respeta sin pelearse con ellos. Con gráfico, texto y voz.
 
