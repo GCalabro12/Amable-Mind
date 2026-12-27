@@ -33,7 +33,7 @@
       '6 cuentos': '6 stories', '6 enseñanzas': '6 teachings', 'Cuentos o enseñanzas': 'Stories or teachings', 'Hecha': 'Done', 'Leído': 'Read', 'Marcar como hecha': 'Mark as done',
       'Estas prácticas no sustituyen a un profesional. Si algo te desborda, para y pide ayuda.': 'These practices do not replace a professional. If something overwhelms you, stop and ask for help.',
       'Anterior': 'Previous', 'Seguir con las 6 enseñanzas': 'Go on to the 6 teachings', 'Seguir con «Explicando la conciencia testigo»': 'Go on to “Explaining witnessing awareness”', 'Seguir con lo que no es': 'Go on to what it isn’t', 'Seguir con las 8 prácticas': 'Go on to the 8 practices',
-      'Qué es la mente amable': 'What the kind mind is', '¿Qué es?': 'What is it?', '¿Qué no es?': 'What is it not?', 'Cómo se construye': 'How it is built', 'Siguiente': 'Next',
+      '¿Qué es?': 'What is it?', '¿Qué no es?': 'What is it not?', 'Cómo se construye': 'How it is built', 'Siguiente': 'Next',
       'Cuando acaba uno, a los tres segundos sigue solo con el siguiente. Para que no siga, toca Pausa.': 'When one ends, it goes on to the next by itself after three seconds. To stop it, tap Pause.', 'Volver a la lista': 'Back to the list',
       'Sin irte al otro lado.': 'Without going to the other extreme.', 'Te has desviado si…': 'You have taken a wrong turn if…', 'Para volver': 'To come back', 'Tu respuesta': 'Your answer', 'Escribe o dicta. Solo lo ves tú.': 'Write or dictate. Only you can see it.',
       'También es verdad que…': 'It is also true that…', 'Toca la que más se parezca.': 'Tap the one that is closest.', 'Empezar': 'Start', 'Coge aire': 'Breathe in', 'Es': 'It is', 'Otra vez': 'Again',
@@ -2509,7 +2509,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.20'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.21'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -4919,8 +4919,8 @@
       if (idea && idea.getBoundingClientRect().bottom < innerHeight) { const { sec, n } = partes(pantallaActual); marcaLeido(sec.items[n].id); }
     }, { passive: true });
 
-    // Inicio: cuatro partes, y dentro una portada por apartado, con su letra. Los minutos, si es un solo texto, van en el segundo renglón
-    const PARTES = [['Qué es la mente amable', ['s6']], ['¿Qué es?', ['s5', 's1', 's4']], ['¿Qué no es?', ['s2']], ['Cómo se construye', ['s3']]];
+    // Inicio: tres partes, y dentro una portada por apartado, con su letra. Los minutos, si es un solo texto, van en el segundo renglón
+    const PARTES = [['¿Qué es?', ['s6', 's5', 's1', 's4']], ['¿Qué no es?', ['s2']], ['Cómo se construye', ['s3']]];
     let letra = 0;
     const portadaDe = (s) => {
       const a = APARTADOS[s];
