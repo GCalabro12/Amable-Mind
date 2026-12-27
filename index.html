@@ -98,7 +98,7 @@
       [/^Cambia ligeramente de postura hacia la voz (.*?)\. (¿.*)$/, 'Shift your posture slightly toward the voice $1. $2'], [/^Gira suavemente tu postura hacia la voz (.*?)\. (¿.*)$/, 'Gently turn your posture toward the voice $1. $2'], [/^Vuelve al centro, al Ego Consciente que sostiene ambas energías\. (.*)$/, 'Come back to the center, to the Aware Ego that holds both energies. $1'],
       [/^← Izquierda · (.*)$/, '← Left · $1'], [/^Derecha → · (.*)$/, 'Right → · $1'], [/^Coexistencia: (\d+\/10 · \d+\/10) \((\d+) turnos\)$/, 'Coexistence: $1 ($2 turns)'],
       [/^• Voz ([AB]): (.*?) \[(.*)\] — Escuchada: (.*)$/, '• Voice $1: $2 [$3] — Heard: $4'], [/^• Voz ([AB]): (.*?) +— Escuchada: (.*)$/, '• Voice $1: $2 — Heard: $3'], [/^Coexistencia \(Ego Consciente\): ([\s\S]*)$/, 'Coexistence (Aware Ego): $1'], [/^Ego Consciente: ([\s\S]*)$/, 'Aware Ego: $1'], [/^(.*?) \((Urgencia|Expansión|Pesadez|Calma|Chispa creativa|Nudo \/ Tensión)\): ([\s\S]*)$/, '$1 ($2): $3'],
-      [/^Velocidad: (.*)$/, 'Speed: $1'], [/^Siguiente: (.*)$/, 'Next: $1'], [/^Más sobre esto: (.*)$/, 'More about this: $1'], [/^Dictar: (.*)$/, 'Dictate: $1'], [/^Marcar el día (\d)$/, 'Mark day $1'], [/^Día (\d)$/, 'Day $1'], [/^Cuento (\d)$/i, 'Story $1'], [/^Enseñanza (\d)$/i, 'Teaching $1'], [/^Desvío (\d)$/i, 'Wrong turn $1'], [/^Práctica (\d)$/i, 'Practice $1'], [/^Parte (\d)$/, 'Part $1'],
+      [/^Velocidad: (.*)$/, 'Speed: $1'], [/^Siguiente: (.*)$/, 'Next: $1'], [/^Más sobre esto: (.*)$/, 'More about this: $1'], [/^Dictar: (.*)$/, 'Dictate: $1'], [/^Marcar el día (\d)$/, 'Mark day $1'], [/^Día (\d)$/, 'Day $1'], [/^Cuento (\d)$/i, 'Story $1'], [/^Enseñanza (\d)$/i, 'Teaching $1'], [/^Desvío (\d)$/i, 'Wrong turn $1'], [/^Práctica (\d)$/i, 'Practice $1'], [/^Parte (\d)$/, 'Part $1'], [/^Parte (\d): (.*)$/, 'Part $1: $2'],
       [/^Actualizando a la (.*)…$/, 'Updating to $1…'], [/^Se actualizó de la (.*) a la (.*)\.$/, 'Updated from $1 to $2.'], [/^Actualizada a la (.*)\.$/, 'Updated to $1.'], [/^Ya tienes la última versión, la (.*)\.$/, 'You already have the latest version, $1.'], [/^La (v[\d.]+) se está publicando\. Prueba en un minuto\.$/, '$1 is being published. Try again in a minute.'], [/^Actualizando de la (.*) a la (.*)…$/, 'Updating from $1 to $2…']
     ];
     function tr(t) { // traduce una frase; si no la conoce (lo que escribe la persona), la deja igual
@@ -330,9 +330,8 @@
     .esc .esc-rot { position: absolute; top: 10px; right: 10px; z-index: 1; padding: 5px 12px; border-radius: 99px; background: rgba(33,24,16,.72); color: #FFF8E8; font-family: 'Inter', sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; }
     .ap-mini { flex: none; width: 84px; height: 84px; border-radius: 18px; overflow: hidden; }
     .home-op.op-prac { padding: 12px; }
-    .home-parte { display: flex; align-items: baseline; gap: 10px; margin: 0 2px 12px; font-family: 'Lora', serif; font-size: 21px; line-height: 28px; color: #272522; }
-    .home-parte b { font-weight: 600; }
-    .home-parte span { flex: none; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: #863F22; }
+    .home-parte { margin: 0 -20px 18px; padding: 11px 22px; background: #F5D8C8; color: #272522; font-family: 'Lora', serif; font-size: 21px; line-height: 28px; font-weight: 600; } /* barra de lado a lado, en el color de «Amable» muy claro */
+    html.oscuro .home-parte { background: #4F2E20; }
     #homeApartados section + section { margin-top: 34px; }
     .ap-num { display: inline-grid; place-items: center; min-width: 27px; height: 27px; padding: 0 9px; margin-right: 9px; border-radius: 99px; background: #F1EAD9; color: #493A23; font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1; vertical-align: 2px; }
     .ap-carta { display: block; width: 100%; text-align: left; border-radius: 20px; overflow: hidden; background: #FCFBF8; border: 1px solid #E2D9C8; transition: transform .15s; }
@@ -648,7 +647,6 @@
     html.oscuro .home-ver{color:#B9B1A7}
     html.oscuro .splash-ver{color:#B9B1A7}
     html.oscuro .home-parte{color:#EFE8DC}
-    html.oscuro .home-parte span{color:#EDA886}
     html.oscuro .ap-num{background:#39332A;color:#E0CDA8}
     html.oscuro .ap-carta{background:#2A2622;border:1px solid #3D3833}
     html.oscuro .ap-hecho{color:#8FCBC8}
@@ -2507,7 +2505,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.22'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.23'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -4925,7 +4923,7 @@
         <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal"><span class="ap-num">${num}</span>${a.titulo}</span>
         <span class="block text-[13px] text-stone-500 mt-1">${a.corto}${a.items.length === 1 ? minutos(a.items[0]) : ''}</span></span></button>`;
     };
-    document.getElementById('homeApartados').innerHTML = PARTES.map(([t, ss], i) => `<section><h2 class="home-parte"><span>Parte ${i + 1}</span><b>${t}</b></h2><div class="space-y-5">${ss.map((s, k) => portadaDe(s, `${i + 1}.${k + 1}`)).join('')}</div></section>`).join('');
+    document.getElementById('homeApartados').innerHTML = PARTES.map(([t, ss], i) => `<section><h2 class="home-parte">Parte ${i + 1}: ${t}</h2><div class="space-y-5">${ss.map((s, k) => portadaDe(s, `${i + 1}.${k + 1}`)).join('')}</div></section>`).join('');
 
     // =========================================================================
     // CUENTA AMABLE: Google o correo + PIN (Firebase «equilibra-6aff8», la misma cuenta y el mismo PIN que Amable Life y Flow)
