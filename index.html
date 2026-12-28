@@ -296,6 +296,28 @@
     /* Lema y sellos: siempre en una sola línea, también en móviles estrechos */
     .sellos { flex-wrap: nowrap; gap: clamp(5px, 1.800vw, 8px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     .sellos .pi-seal, .sellos .gp-seal { font-size: clamp(9.500px, 2.900vw, 12px); letter-spacing: .1px; gap: 6px; padding: 6px clamp(7px, 2.600vw, 12px); }
+    /* Un color pastel para cada texto: en su tarjeta y de fondo al abrirlo. El párrafo que suena se aclara y la frase va en naranja vivo */
+    [data-pastel="0"] { --past: #FAEFC6; }
+    [data-pastel="1"] { --past: #EAE3F5; }
+    [data-pastel="2"] { --past: #D8E8F2; }
+    [data-pastel="3"] { --past: #DDEBD8; }
+    [data-pastel="4"] { --past: #F8DFE5; }
+    [data-pastel="5"] { --past: #D3EBE7; }
+    html.oscuro [data-pastel="0"] { --past: #2E2817; }
+    html.oscuro [data-pastel="1"] { --past: #282335; }
+    html.oscuro [data-pastel="2"] { --past: #1A2A36; }
+    html.oscuro [data-pastel="3"] { --past: #1E2C1F; }
+    html.oscuro [data-pastel="4"] { --past: #35222A; }
+    html.oscuro [data-pastel="5"] { --past: #172D2B; }
+    html body[data-pastel], html body[data-pastel] .bg-sandBg, html body .ap-carta[data-pastel], html body .op-prac[data-pastel] { background-color: var(--past); }
+    body[data-pastel] { --claro: rgb(255 255 255 / .72); --caja: rgb(255 255 255 / .5); --raya: rgb(39 37 34 / .16); }
+    html.oscuro body[data-pastel] { --claro: rgb(255 255 255 / .1); --caja: rgb(255 255 255 / .06); --raya: rgb(255 255 255 / .16); }
+    html body[data-pastel] .ap-leyendo { background: var(--claro); box-shadow: 0 0 0 6px var(--claro); }
+    html body[data-pastel] .ap-idea, html body[data-pastel] .ap-ojo { background: var(--caja); }
+    html body[data-pastel] .ap-pasos li::before { background: var(--claro); }
+    html body[data-pastel] .ap-ensena { border-color: var(--raya); }
+    html:not(.oscuro) body[data-pastel] ::highlight(frase) { background-color: #F5A56B; }
+    html:not(.oscuro) body[data-pastel] .ap-idea ::highlight(frase) { background-color: #7CC0BA; }
     /* Fondo solo del Inicio: el color de «MIND», apagado y casi blanco */
     body.en-inicio, body.en-inicio .bg-sandBg { background-color: #D8E6E3; }
     html.oscuro body.en-inicio, html.oscuro body.en-inicio .bg-sandBg { background-color: #172423; }
@@ -2508,7 +2530,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.24'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.25'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2533,6 +2555,8 @@
       document.getElementById('navbar').classList.toggle('hidden', esInicio);
       document.body.classList.toggle('has-nav', !esInicio);
       document.body.classList.toggle('en-inicio', esInicio); aplicaTema();
+      const [sp, np] = String(p).split('-');
+      if (esAp && np !== undefined) document.body.dataset.pastel = pastel(sp, +np); else delete document.body.dataset.pastel;
       if (!esInicio) document.getElementById('navTitle').textContent = esAp ? tituloApartado(p) : (NOMBRE_PANTALLA[p] || 'Amable Mind');
       if (!desdeHistorial && pantallaActual !== null && pantallaActual !== p) history[sustituye ? 'replaceState' : 'pushState']({ p }, '');
       pantallaActual = p;
@@ -4531,6 +4555,8 @@
           <button type="button" onclick="manosLibresDesdeInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg><span>Manos libres</span></button>
           <button type="button" onclick="toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>Historial <span id="historyBadge" class="hidden bg-egoNeutral-100 text-egoNeutral-700 px-1.5 rounded-full text-[11px]"></span></span></button>
         </div>`;
+    // Color pastel de cada texto (0 a 5): los de una misma lista van seguidos y no se repiten hasta el séptimo
+    const pastel = (s, n) => ({ s1: 0, s2: 1, s3: 0, s4: 3, s5: 1, s6: 5 }[s] + n) % 6;
     const conNumero = (s, i, it) => (/^s[134]$/.test(s) ? (i + 1) + '. ' : '') + it.titulo; // cuentos, enseñanzas y prácticas van numerados
     const UNIDAD = { s1: 'Cuento', s2: 'Desvío', s3: 'Práctica', s4: 'Enseñanza', s5: 'Parte' };
     const rotulo = (s, i) => UNIDAD[s] ? UNIDAD[s] + ' ' + (i + 1) : ''; // arriba a la derecha de cada dibujo, menos en el Inicio
@@ -4540,11 +4566,11 @@
 
     function htmlLista(p, sec) {
       const tarjeta = p === 's3'
-        ? (it, i) => `<button type="button" class="home-op op-prac" onclick="abrirApartado('${p}-${i}')">
+        ? (it, i) => `<button type="button" class="home-op op-prac" data-pastel="${pastel(p, i)}" onclick="abrirApartado('${p}-${i}')">
             <span class="ap-mini">${pintaEscena(it.escena, null, '', it.foco)}</span>
             <span class="min-w-0 flex-1"><span class="block font-serif text-base font-semibold text-warmCharcoal">${conNumero(p, i, it)}</span>
             <span class="block text-[13px] text-stone-500 mt-0.5">${it.cuando} · <span class="whitespace-nowrap">${it.tiempo}</span></span>${marcaHecho(it.id, 'Hecha')}</span></button>`
-        : (it, i) => `<button type="button" class="ap-carta" onclick="abrirApartado('${p}-${i}')">${pintaEscena(it.escena, it.video, rotulo(p, i))}
+        : (it, i) => `<button type="button" class="ap-carta" data-pastel="${pastel(p, i)}" onclick="abrirApartado('${p}-${i}')">${pintaEscena(it.escena, it.video, rotulo(p, i))}
             <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${conNumero(p, i, it)}${minutos(it)}</span>
             <span class="block text-[13px] text-stone-500 mt-1">${it.gancho}</span>${marcaHecho(it.id, 'Leído')}</span></button>`;
       return `<div class="fade-view px-5 pt-5 pb-10">
