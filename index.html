@@ -137,7 +137,7 @@
       let t = 'auto'; try { t = localStorage.getItem('amablemind_tema') || 'auto'; } catch (e) {}
       const o = t === 'oscuro' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.classList.toggle('oscuro', o);
-      document.querySelector('meta[name="theme-color"]').content = o ? '#1E1B18' : '#F6F3EC';
+      document.querySelector('meta[name="theme-color"]').content = document.body?.classList.contains('en-inicio') ? (o ? '#172423' : '#D8E6E3') : (o ? '#1E1B18' : '#F6F3EC');
     }
     aplicaTema(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', aplicaTema);
   </script>
@@ -296,6 +296,9 @@
     /* Lema y sellos: siempre en una sola línea, también en móviles estrechos */
     .sellos { flex-wrap: nowrap; gap: clamp(5px, 1.800vw, 8px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     .sellos .pi-seal, .sellos .gp-seal { font-size: clamp(9.500px, 2.900vw, 12px); letter-spacing: .1px; gap: 6px; padding: 6px clamp(7px, 2.600vw, 12px); }
+    /* Fondo solo del Inicio: el color de «MIND», apagado y casi blanco */
+    body.en-inicio, body.en-inicio .bg-sandBg { background-color: #D8E6E3; }
+    html.oscuro body.en-inicio, html.oscuro body.en-inicio .bg-sandBg { background-color: #172423; }
     /* Cabecera del Inicio: el nombre, arriba del todo; ☰ e Instalar a los lados */
     .home-cab { position: relative; padding-top: 12px; }
     .home-dcha { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 6px; }
@@ -2505,7 +2508,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.23'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.24'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2529,6 +2532,7 @@
       document.getElementById('apartadoArea').classList.toggle('hidden', !esAp);
       document.getElementById('navbar').classList.toggle('hidden', esInicio);
       document.body.classList.toggle('has-nav', !esInicio);
+      document.body.classList.toggle('en-inicio', esInicio); aplicaTema();
       if (!esInicio) document.getElementById('navTitle').textContent = esAp ? tituloApartado(p) : (NOMBRE_PANTALLA[p] || 'Amable Mind');
       if (!desdeHistorial && pantallaActual !== null && pantallaActual !== p) history[sustituye ? 'replaceState' : 'pushState']({ p }, '');
       pantallaActual = p;
