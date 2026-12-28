@@ -35,5 +35,12 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://gcalabro12.github.io/Amable-Mind/manifest.json"
+    }
   ]
 }

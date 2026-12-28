@@ -100,7 +100,7 @@
       '¿Borrar la copia?': 'Delete the copy?', 'Se borrará lo guardado en tu cuenta. Lo de este dispositivo no se toca.': 'What is saved in your account will be deleted. What is on this device won’t be touched.', 'Copia borrada.': 'Copy deleted.', 'No se ha podido borrar la copia. Prueba otra vez.': 'The copy could not be deleted. Try again.',
       'Correo o PIN incorrectos.': 'Wrong email or PIN.', 'Ese correo ya tiene cuenta. Entra con tu PIN o con Google.': 'That email already has an account. Sign in with your PIN or with Google.', 'Ese correo no es válido.': 'That email isn’t valid.', 'Escribe tu correo.': 'Enter your email.', 'Demasiados intentos. Espera unos minutos.': 'Too many attempts. Wait a few minutes.', 'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes y prueba otra vez.': 'The browser blocked the Google window. Allow pop-ups and try again.', 'No se ha podido entrar. Prueba otra vez.': 'Couldn’t sign in. Try again.', 'Conectando… Prueba en un momento.': 'Connecting… Try in a moment.',
       'Escribe tu nombre.': 'Enter your name.', 'Escribe la contraseña que pusiste desde el correo.': 'Enter the password you set from the email.', 'El PIN son 4 números.': 'The PIN is 4 digits.', 'Sesión cerrada. Tus notas siguen en este dispositivo.': 'Signed out. Your notes are still on this device.',
-      'Continuar con Google (Gmail)': 'Continue with Google (Gmail)', 'Tu correo': 'Your email', 'Guardar mis notas y mi imagen en mi cuenta': 'Save my notes and my picture in my account', 'Así las tienes también en otros dispositivos. Si no lo marcas, se quedan solo en este.': 'That way you also have them on other devices. If you leave this off, they stay only on this one.', 'Cerrar sesión': 'Sign out', 'Se cierra solo en Amable Mind. En las demás apps Amable sigues dentro.': 'This only signs you out of Amable Mind. You stay signed in to the other Amable apps.', 'Entrar como': 'Sign in as', 'Borrar la copia de mi cuenta': 'Delete the copy in my account',
+      'Continuar con Google (Gmail)': 'Continue with Google (Gmail)', 'Tu correo': 'Your email', 'Guardar mis notas y mi imagen en mi cuenta': 'Save my notes and my picture in my account', 'Así las tienes también en otros dispositivos. Si no lo marcas, se quedan solo en este.': 'That way you also have them on other devices. If you leave this off, they stay only on this one.', 'Cerrar sesión': 'Sign out', 'Entrar como': 'Sign in as', 'Borrar la copia de mi cuenta': 'Delete the copy in my account',
       'Inscribirme': 'Sign up', 'Elige un PIN de 4 números. Te servirá también en Amable Life y Amable Flow.': 'Choose a 4-digit PIN. It will also work in Amable Life and Amable Flow.', 'Tu nombre': 'Your name', 'PIN nuevo (4 números)': 'New PIN (4 digits)', 'Crear cuenta': 'Create account', 'Ya tengo cuenta': 'I already have an account', 'Entrar': 'Sign in', 'Con el mismo correo y PIN que usas en Amable Life o Amable Flow.': 'With the same email and PIN you use in Amable Life or Amable Flow.', 'PIN (4 números)': 'PIN (4 digits)', 'He olvidado el PIN': 'I forgot my PIN', 'No tengo cuenta: inscribirme': 'I don’t have an account: sign up',
       'Recuperar el PIN': 'Recover your PIN', 'Te enviamos un correo para poner una contraseña nueva.': 'We’ll send you an email to set a new password.', 'Enviar correo': 'Send email', 'Volver': 'Back', 'Pon tu PIN nuevo': 'Set your new PIN', 'Abre el correo (mira también en spam) y escribe allí una contraseña. Después vuelve aquí y elige tu PIN.': 'Open the email (check spam too) and set a password there. Then come back here and choose your PIN.', 'La contraseña que has puesto': 'The password you set', 'Guardar PIN y entrar': 'Save PIN and sign in',
       'Ya has entrado en otra app Amable con esta cuenta:': 'You are already signed in to another Amable app with this account:', 'Usar esta cuenta': 'Use this account', 'Para usar otra, cierra antes la sesión en la otra app.': 'To use a different one, first sign out in the other app.', 'Inscríbete o entra. La misma cuenta vale para Amable Life y Amable Flow.': 'Sign up or sign in. The same account works for Amable Life and Amable Flow.', 'Inscribirme con mi correo': 'Sign up with my email', 'Ya tengo cuenta: entrar con correo y PIN': 'I have an account: sign in with email and PIN', 'Otras formas de entrar': 'Other ways to sign in'
@@ -2614,7 +2614,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.37'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.38'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -5407,7 +5407,7 @@
         ${htmlYo()}
         <label class="cu-copia"><input type="checkbox" ${cuenta.copia ? 'checked' : ''} onchange="cambiaCopia(this.checked)"><span><b>Guardar mis notas y mi imagen en mi cuenta</b><small>Así las tienes también en otros dispositivos. Si no lo marcas, se quedan solo en este.</small></span></label>
         <p class="cu-estado" aria-live="polite">${copiaTxt}</p>${err}
-        <button type="button" class="ap-b2 w-full" onclick="cierraSesion()">Cerrar sesión</button><p class="cu-nota">Se cierra solo en Amable Mind. En las demás apps Amable sigues dentro.</p>
+        <button type="button" class="ap-b2 w-full" onclick="cierraSesion()">Cerrar sesión</button>
         <button type="button" class="cu-enlace" onclick="borraCopia()">Borrar la copia de mi cuenta</button>`;
       else if (cuModo === 'crear') t = `<h2>Inscribirme</h2><p>Elige un PIN de 4 números. Te servirá también en Amable Life y Amable Flow.</p>${campo('cuNombre', 'Tu nombre', 'text', `autocomplete="name" value="${escCuenta(cuGuardado.nombre)}"`)}${correo}${pin('PIN nuevo (4 números)', 'new-password')}${err}${ok('Crear cuenta')}${enlace('entrar', 'Ya tengo cuenta')}`;
       else if (cuModo === 'entrar') t = `<h2>Entrar</h2><p>Con el mismo correo y PIN que usas en Amable Life o Amable Flow.</p>${correo}${pin('PIN (4 números)', 'current-password')}${err}${ok('Entrar')}${enlace('recuperar', 'He olvidado el PIN')}${enlace('crear', 'No tengo cuenta: inscribirme')}`;
@@ -5458,7 +5458,11 @@
 
     // ---- Instalar en el móvil (como el resto de apps Amable) ----
     let instEvt = null;
-    const yaInstalada = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const abiertaComoApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    let yaInstalada = abiertaComoApp; try { yaInstalada = yaInstalada || localStorage.getItem('amablemind_instalada') === '1'; } catch (e) {}
+    function quedaInstalada() { yaInstalada = true; instEvt = null; try { localStorage.setItem('amablemind_instalada', '1'); } catch (e) {} pintaInstalar(); }
+    if (abiertaComoApp) addEventListener('load', quedaInstalada);
+    else navigator.getInstalledRelatedApps?.().then(l => { if (l.length) quedaInstalada(); }).catch(() => {}); // instalada desde antes
     const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     function pintaInstalar() {
       document.getElementById('instPill').classList.toggle('ver', !yaInstalada && (!!instEvt || esIOS));
@@ -5466,16 +5470,15 @@
     }
     addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEvt = e; pintaInstalar(); });
     addEventListener('appinstalled', () => {
-      instEvt = null;
-      document.getElementById('instPill').classList.remove('ver');
+      quedaInstalada();
       notifyToast('Amable Mind instalada. Ya la tienes en tu pantalla de inicio.', 4000);
     });
     async function instalarApp() {
       if (instEvt) {
         instEvt.prompt();
-        await instEvt.userChoice.catch(() => {});
+        const r = await instEvt.userChoice.catch(() => null);
         instEvt = null;
-        pintaInstalar();
+        if (r?.outcome === 'accepted') quedaInstalada(); else pintaInstalar();
       } else if (esIOS) {
         notifyToast('En iPhone: toca Compartir (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio».', 7000);
       } else {
