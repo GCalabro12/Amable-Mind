@@ -8,7 +8,7 @@
 2. **6 enseñanzas para trascender las polaridades,** los puntos principales contados con gente de hoy.
 3. **¿Qué no es la conciencia testigo?** Tres desvíos en el camino de trascender, cómo notarlos y cómo volver.
 4. **8 prácticas para desarrollar la conciencia testigo.** Uno de ellos es el diálogo de voces (método de Hal y Sidra Stone): nombras dos energías que conviven en ti, escuchas a cada una por turnos con preguntas abiertas y cierras desde el centro (Ego Consciente).
-5. **La conciencia testigo, paso a paso:** la idea entera en tres pasos: qué es la conciencia testigo, por qué el bien y el mal nacen juntos, y las malinterpretaciones de trascender el bien y el mal.
+5. **Conciencia testigo: explicación detallada:** la idea entera en tres pasos: qué es la conciencia testigo, por qué el bien y el mal nacen juntos, y las malinterpretaciones de trascender el bien y el mal.
 
 En español e inglés, con tema claro y oscuro. Cada relato termina con un aviso para no irse al otro extremo.
 
