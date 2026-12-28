@@ -32,7 +32,7 @@
       'Música': 'Music', 'Menú': 'Menu', 'Inicio': 'Home', 'Qué es: cuentos y enseñanzas': 'What it is: stories and teachings', 'Qué no es': 'What it isn’t', 'Prácticas': 'Practices',
       'El relato completo': 'The full story', 'Tu cuenta': 'Your account', 'Entrar o inscribirme': 'Sign in or sign up', 'Nuevo diálogo': 'New dialogue', 'Historial': 'History', 'Instalar en el móvil': 'Install on your phone', 'Instalar': 'Install',
       'Cómo funciona': 'How it works', 'Idioma': 'Language',
-      'Compartir': 'Share', 'Compartir Amable Mind': 'Share Amable Mind', 'Puedes cambiar el texto antes de enviarlo.': 'You can change the text before you send it.', 'Texto para compartir': 'Text to share', 'Correo': 'Email', 'Copiar': 'Copy', 'Otras apps': 'Other apps', 'Compartir con la imagen': 'Share with the picture', 'Guardar imagen': 'Save picture', 'Logotipo de Amable Mind': 'Amable Mind logo', 'No se ha podido compartir. Prueba con WhatsApp o copia el texto.': 'It couldn’t be shared. Try WhatsApp or copy the text.', 'Texto copiado.': 'Text copied.',
+      'Compartir': 'Share', 'Compartir Amable Mind': 'Share Amable Mind', 'Puedes cambiar el texto.': 'You can change the text.', 'Texto para compartir': 'Text to share', 'Volver al texto original': 'Back to the original text', 'Correo': 'Email', 'Copiar': 'Copy', 'Otras apps': 'Other apps', 'Compartir con la imagen': 'Share with the picture', 'Guardar imagen': 'Save picture', 'Logotipo de Amable Mind': 'Amable Mind logo', 'No se ha podido compartir. Prueba con WhatsApp o copia el texto.': 'It couldn’t be shared. Try WhatsApp or copy the text.', 'Texto copiado.': 'Text copied.',
       'Estoy probando esta aplicación, Amable Mind, y me parece muy buena. Creo que te puede gustar. Es gratuita, y explica muy bien qué es la conciencia testigo y cómo dejar de estar todo el tiempo midiendo lo bueno y lo malo.': 'I’m trying out this app, Amable Mind, and I think it’s really good. I think you might like it. It’s free, and it explains very well what witnessing awareness is and how to stop measuring what is good and what is bad all the time.',
       'Una aplicación que te puede gustar: Amable Mind': 'An app you might like: Amable Mind',
       'Tu imagen': 'Your picture', 'Poner foto': 'Add photo', 'Quitar': 'Remove', 'Esa imagen no se puede abrir. Prueba con otra.': 'That picture can’t be opened. Try another one.', 'Loto': 'Lotus', 'Montaña': 'Mountain', 'Sol': 'Sun', 'Luna': 'Moon', 'Árbol': 'Tree', 'Mar': 'Sea', 'Ojo': 'Eye', 'Pájaro': 'Bird',
@@ -510,6 +510,7 @@
     .cu-hoja textarea { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 14px; border: 1px solid #D6CFC2; background: #F6F3EC; color: #272522; font-size: 16px; line-height: 23px; resize: vertical; }
     .co-img { display: block; width: 100%; height: auto; border-radius: 14px; margin: 0 0 10px; }
     .co-op button.co-todo { grid-column: 1 / -1; background: #493A23; border-color: #493A23; color: #fff; }
+    .co-orig { font-weight: 600; color: #725A38; text-decoration: underline; }
     .co-op { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 8px; }
     .co-op button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 14px; border: 1px solid #D6CFC2; background: #F6F3EC; color: #272522; font-size: 15px; font-weight: 600; }
     .co-op svg { width: 22px; height: 22px; flex: none; }
@@ -770,6 +771,7 @@
     html.oscuro .yo-iconos button[aria-pressed="true"]{border-color:#5A9E9C}
     html.oscuro .cu-hoja textarea{border:1px solid #57504A;background:#1E1B18;color:#EFE8DC}
     html.oscuro .co-op button.co-todo{background:#6B5535}
+    html.oscuro .co-orig{color:#CDB48D}
     html.oscuro .co-op button{border:1px solid #57504A;background:#1E1B18;color:#EFE8DC}
     html.oscuro .cu-hoja{background:#2A2622;color:#EFE8DC}
     html.oscuro .cu-hoja p{color:#D9D1C6}
@@ -2614,7 +2616,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.38'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.39'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -5211,13 +5213,28 @@
       const wa = '<svg viewBox="0 0 24 24" fill="#1FA855" aria-hidden="true"><path d="M12 2a9.900 9.900 0 0 0-8.500 15L2 22l5.200-1.400A9.900 9.900 0 1 0 12 2zm0 18.100c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.100zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.800-.8 1-.3.2-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.8.900-1 1.700-.9 2.700.2 1.200.9 2.400 1.100 2.600.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200s.2-1.100.1-1.200l-.5-.3z"/></svg>';
       document.body.insertAdjacentHTML('beforeend', `<div class="cu-velo" id="coVelo" onclick="if (event.target === this) cerrarCompartir()"><div class="cu-hoja" role="dialog" aria-modal="true" aria-label="Compartir Amable Mind">
         <button type="button" class="cu-cerrar" onclick="cerrarCompartir()" aria-label="Cerrar">✕</button>
-        <h2>Compartir</h2><p>Puedes cambiar el texto antes de enviarlo.</p>
+        <h2>Compartir</h2><p><span id="coPista">Puedes cambiar el texto.</span><button type="button" id="coOriginal" class="co-orig" onclick="textoOriginal()" hidden>Volver al texto original</button></p>
         <img class="co-img" src="img/compartir${IDIOMA === 'en' ? '-en' : ''}.jpg" width="1200" height="630" alt="Logotipo de Amable Mind">
         <textarea id="coTexto" rows="6" aria-label="Texto para compartir"></textarea>
         <div class="co-op">${conImagen() ? '<button type="button" class="co-todo" onclick="comparte(\'imagen\')">' + CO_ENVIAR + '<span>Compartir con la imagen</span></button>' : ''}${b('whatsapp', wa, 'WhatsApp')}${b('correo', linea('<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.800 7l8.200 6 8.200-6"/>'), 'Correo')}${b('copiar', linea('<rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6A2.500 2.500 0 0 0 3.500 6v7A2.500 2.500 0 0 0 6 15.500h2.500"/>'), 'Copiar')}${b('guardar', linea('<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 19.500h15"/>'), 'Guardar imagen')}${navigator.share && !conImagen() ? b('otras', linea('<circle cx="5.500" cy="12" r="1.400"/><circle cx="12" cy="12" r="1.400"/><circle cx="18.500" cy="12" r="1.400"/>'), 'Otras apps') : ''}</div></div></div>`);
-      document.getElementById('coTexto').value = tr(TEXTO_COMPARTIR) + '\n\n' + WEB_APP;
+      const c = document.getElementById('coTexto'); let mio = null;
+      try { mio = localStorage.getItem(coClave()); } catch (e) {}
+      c.value = mio || coDefecto(); c.addEventListener('input', guardaCompartir); pintaOriginal();
       if (!coFoto) cargaFoto();
     }
+    // El texto que la persona cambia se guarda con cada letra, uno por idioma; vacío o igual al original no se guarda
+    const coClave = () => 'amablemind_compartir_' + (IDIOMA === 'en' ? 'en' : 'es');
+    const coDefecto = () => tr(TEXTO_COMPARTIR) + '\n\n' + WEB_APP;
+    function guardaCompartir() {
+      const t = document.getElementById('coTexto').value;
+      try { if (t.trim() && t !== coDefecto()) localStorage.setItem(coClave(), t); else localStorage.removeItem(coClave()); } catch (e) {}
+      pintaOriginal();
+    }
+    function pintaOriginal() {
+      const otro = document.getElementById('coTexto').value !== coDefecto();
+      document.getElementById('coPista').hidden = otro; document.getElementById('coOriginal').hidden = !otro;
+    }
+    function textoOriginal() { document.getElementById('coTexto').value = coDefecto(); guardaCompartir(); }
     function cerrarCompartir() { document.getElementById('coVelo')?.remove(); }
     async function comparte(que) {
       const t = document.getElementById('coTexto').value.trim(); if (!t) return;
