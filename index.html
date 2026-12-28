@@ -296,13 +296,13 @@
     /* Lema y sellos: siempre en una sola línea, también en móviles estrechos */
     .sellos { flex-wrap: nowrap; gap: clamp(5px, 1.800vw, 8px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     .sellos .pi-seal, .sellos .gp-seal { font-size: clamp(9.500px, 2.900vw, 12px); letter-spacing: .1px; gap: 6px; padding: 6px clamp(7px, 2.600vw, 12px); }
-    /* Un color pastel para cada texto: en su tarjeta y de fondo al abrirlo. El párrafo que suena se aclara y la frase va en naranja vivo */
+    /* Un color pastel para cada apartado: en sus tarjetas y de fondo al abrirlo. El párrafo que suena se aclara y la frase va en naranja vivo */
     [data-pastel="0"] { --past: #FAEFC6; }
     [data-pastel="1"] { --past: #EAE3F5; }
     [data-pastel="2"] { --past: #D8E8F2; }
     [data-pastel="3"] { --past: #DDEBD8; }
     [data-pastel="4"] { --past: #F8DFE5; }
-    [data-pastel="5"] { --past: #D3EBE7; }
+    [data-pastel="5"] { --past: #E8F7F4; }
     html.oscuro [data-pastel="0"] { --past: #2E2817; }
     html.oscuro [data-pastel="1"] { --past: #282335; }
     html.oscuro [data-pastel="2"] { --past: #1A2A36; }
@@ -353,12 +353,12 @@
     .esc svg, .esc video { width: 100%; height: 100%; display: block; object-fit: cover; }
     .esc::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); }
     .esc .esc-rot { position: absolute; top: 10px; right: 10px; z-index: 1; padding: 5px 12px; border-radius: 99px; background: rgba(33,24,16,.72); color: #FFF8E8; font-family: 'Inter', sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; }
+    .esc .esc-rot.abajo { top: auto; right: auto; bottom: 10px; left: 10px; }
     .ap-mini { flex: none; width: 84px; height: 84px; border-radius: 18px; overflow: hidden; }
     .home-op.op-prac { padding: 12px; }
     .home-parte { margin: 0 -20px 18px; padding: 11px 22px; background: #F5D8C8; color: #272522; font-family: 'Lora', serif; font-size: 21px; line-height: 28px; font-weight: 600; } /* barra de lado a lado, en el color de «Amable» muy claro */
     html.oscuro .home-parte { background: #4F2E20; }
     #homeApartados section + section { margin-top: 34px; }
-    .ap-num { display: inline-grid; place-items: center; min-width: 27px; height: 27px; padding: 0 9px; margin-right: 9px; border-radius: 99px; background: #F1EAD9; color: #493A23; font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1; vertical-align: 2px; }
     .ap-carta { display: block; width: 100%; text-align: left; border-radius: 20px; overflow: hidden; background: #FCFBF8; border: 1px solid #E2D9C8; transition: transform .15s; }
     .ap-carta:active { transform: scale(.99); }
     .ap-carta .esc { height: auto; aspect-ratio: 2 / 1; }
@@ -676,7 +676,6 @@
     html.oscuro .home-ver{color:#B9B1A7}
     html.oscuro .splash-ver{color:#B9B1A7}
     html.oscuro .home-parte{color:#EFE8DC}
-    html.oscuro .ap-num{background:#39332A;color:#E0CDA8}
     html.oscuro .ap-carta{background:#2A2622;border:1px solid #3D3833}
     html.oscuro .ap-hecho{color:#8FCBC8}
     html.oscuro .salto{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
@@ -2537,7 +2536,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.30'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.31'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -2563,7 +2562,7 @@
       document.body.classList.toggle('has-nav', !esInicio);
       document.body.classList.toggle('en-inicio', esInicio); aplicaTema();
       const [sp, np] = String(p).split('-');
-      if (esAp && np !== undefined) document.body.dataset.pastel = pastel(sp, +np); else delete document.body.dataset.pastel;
+      if (esAp && np !== undefined) document.body.dataset.pastel = pastel(sp); else delete document.body.dataset.pastel;
       if (!esInicio) document.getElementById('navTitle').textContent = esAp ? tituloApartado(p) : (NOMBRE_PANTALLA[p] || 'Amable Mind');
       if (!desdeHistorial && pantallaActual !== null && pantallaActual !== p) history[sustituye ? 'replaceState' : 'pushState']({ p }, '');
       pantallaActual = p;
@@ -3914,8 +3913,8 @@
     };
 
     // Dibujo (o vídeo, si el cuento lo trae) dentro de su marco
-    function pintaEscena(nombre, video, rotulo, foco) {
-      const rot = rotulo ? `<span class="esc-rot">${rotulo}</span>` : '';
+    function pintaEscena(nombre, video, rotulo, foco, abajo) { // abajo: el rótulo, abajo a la izquierda
+      const rot = rotulo ? `<span class="esc-rot${abajo ? ' abajo' : ''}">${rotulo}</span>` : '';
       if (video) return `<div class="esc"><video src="${video}" autoplay muted loop playsinline></video>${rot}</div>`;
       return `<div class="esc"><svg viewBox="${foco || '0 0 400 300'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ESCENAS[nombre]('_e' + (++escenaN))}</svg>${rot}</div>`;
     }
@@ -4614,8 +4613,8 @@
           <button type="button" onclick="manosLibresDesdeInicio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg><span>Manos libres</span></button>
           <button type="button" onclick="toggleHistoryModal(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>Historial <span id="historyBadge" class="hidden bg-egoNeutral-100 text-egoNeutral-700 px-1.5 rounded-full text-[11px]"></span></span></button>
         </div>`;
-    // Color pastel de cada texto (0 a 5): los de una misma lista van seguidos y no se repiten hasta el séptimo
-    const pastel = (s, n) => ({ s1: 0, s2: 1, s3: 0, s4: 3, s5: 1, s6: 5 }[s] + n) % 6;
+    // Color pastel de cada apartado, el mismo en su portada del Inicio y en todos sus textos: 0 amarillo, 1 lila, 2 azul, 3 verde, 4 rosa, 5 agua
+    const pastel = (s) => ({ s1: 0, s2: 4, s3: 2, s4: 3, s5: 1, s6: 5 })[s];
     const conNumero = (s, i, it) => (/^s[134]$/.test(s) ? (i + 1) + '. ' : '') + it.titulo; // cuentos, enseñanzas y prácticas van numerados
     const UNIDAD = { s1: 'Cuento', s2: 'Desvío', s3: 'Práctica', s4: 'Enseñanza', s5: 'Paso' };
     const rotulo = (s, i) => UNIDAD[s] ? UNIDAD[s] + ' ' + (i + 1) : ''; // arriba a la derecha de cada dibujo, menos en el Inicio
@@ -4625,11 +4624,11 @@
 
     function htmlLista(p, sec) {
       const tarjeta = p === 's3'
-        ? (it, i) => `<button type="button" class="home-op op-prac" data-pastel="${pastel(p, i)}" onclick="abrirApartado('${p}-${i}')">
+        ? (it, i) => `<button type="button" class="home-op op-prac" data-pastel="${pastel(p)}" onclick="abrirApartado('${p}-${i}')">
             <span class="ap-mini">${pintaEscena(it.escena, null, '', it.foco)}</span>
             <span class="min-w-0 flex-1"><span class="block font-serif text-base font-semibold text-warmCharcoal">${conNumero(p, i, it)}</span>
             <span class="block text-[13px] text-stone-500 mt-0.5">${it.cuando} · <span class="whitespace-nowrap">${it.tiempo}</span></span>${marcaHecho(it.id, 'Hecha')}</span></button>`
-        : (it, i) => `<button type="button" class="ap-carta" data-pastel="${pastel(p, i)}" onclick="abrirApartado('${p}-${i}')">${pintaEscena(it.escena, it.video, rotulo(p, i))}
+        : (it, i) => `<button type="button" class="ap-carta" data-pastel="${pastel(p)}" onclick="abrirApartado('${p}-${i}')">${pintaEscena(it.escena, it.video, rotulo(p, i))}
             <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${conNumero(p, i, it)}${minutos(it)}</span>
             <span class="block text-[13px] text-stone-500 mt-1">${it.gancho}</span>${marcaHecho(it.id, 'Leído')}</span></button>`;
       return `<div class="fade-view px-5 pt-5 pb-10">
@@ -5012,15 +5011,15 @@
       if (idea && idea.getBoundingClientRect().bottom < innerHeight) { const { sec, n } = partes(pantallaActual); marcaLeido(sec.items[n].id); }
     }, { passive: true });
 
-    // Inicio: tres partes, y dentro una portada por apartado, con su número (1.1, 1.2…). Los minutos, si es un solo texto, van en el segundo renglón
+    // Inicio: tres partes, y dentro una portada por apartado, con su número (1.1, 1.2…) en el dibujo si hay más de una. Los minutos, si es un solo texto, van en el segundo renglón
     const PARTES = [['¿Qué es?', ['s6', 's5', 's1', 's4']], ['¿Qué no es?', ['s2']], ['Cómo se construye', ['s3']]];
     const portadaDe = (s, num) => {
       const a = APARTADOS[s];
-      return `<button type="button" class="ap-carta" onclick="abrirApartado('${s}${a.items.length === 1 ? '-0' : ''}')">${pintaEscena(a.escena)}
-        <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal"><span class="ap-num">${num}</span>${a.titulo}</span>
+      return `<button type="button" class="ap-carta" data-pastel="${pastel(s)}" onclick="abrirApartado('${s}${a.items.length === 1 ? '-0' : ''}')">${pintaEscena(a.escena, null, num, null, true)}
+        <span class="ap-carta-txt"><span class="block font-serif text-lg font-semibold leading-snug text-warmCharcoal">${a.titulo}</span>
         <span class="block text-[13px] text-stone-500 mt-1">${a.corto}${a.items.length === 1 ? minutos(a.items[0]) : ''}</span></span></button>`;
     };
-    document.getElementById('homeApartados').innerHTML = PARTES.map(([t, ss], i) => `<section><h2 class="home-parte">Parte ${i + 1}: ${t}</h2><div class="space-y-5">${ss.map((s, k) => portadaDe(s, `${i + 1}.${k + 1}`)).join('')}</div></section>`).join('');
+    document.getElementById('homeApartados').innerHTML = PARTES.map(([t, ss], i) => `<section><h2 class="home-parte">Parte ${i + 1}: ${t}</h2><div class="space-y-5">${ss.map((s, k) => portadaDe(s, ss.length > 1 ? `${i + 1}.${k + 1}` : '')).join('')}</div></section>`).join('');
 
     // =========================================================================
     // CUENTA AMABLE: Google o correo + PIN (Firebase «equilibra-6aff8», la misma cuenta y el mismo PIN que Amable Life y Flow)
