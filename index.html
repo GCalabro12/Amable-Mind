@@ -404,11 +404,15 @@
     .ap-hecho svg { width: 14px; height: 14px; }
     /* Segunda barra: voz y música */
     .nav-title.largo { font-size: clamp(16px, 4.700vw, 19px); line-height: 22px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-    .barra-voz { max-width: 32rem; margin: 0 auto; display: flex; gap: 10px; padding: 0 14px 8px; box-sizing: border-box; }
+    .barra-voz { max-width: 32rem; margin: 0 auto; display: flex; gap: 8px; padding: 0 14px 8px; box-sizing: border-box; }
     .barra-voz.hidden { display: none; }
     .barra-voz button { flex: 1; min-height: 44px; border-radius: 12px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .barra-voz svg { width: 20px; height: 20px; flex: none; }
     #btnLeer { background: #3B7574; color: #fff; }
+    .barra-voz #btnMusica, .barra-voz .salto { flex: none; width: 44px; }
+    .salto { background: #FCFBF8; color: #493A23; border: 1px solid #D6CFC2; }
+    .salto:disabled { opacity: .35; }
+    @media (max-width: 350px) { .barra-voz { gap: 6px; } .barra-voz #btnMusica, .barra-voz .salto, .barra-voz #btnVel { width: 40px; } .barra-voz #btnLeer { font-size: 14px; gap: 5px; } }
     #btnMusica { background: #FCFBF8; color: #493A23; border: 1px solid #D6CFC2; }
     #btnMusica[aria-pressed="true"] { background: #DCECEB; border-color: #3B7574; color: #224747; }
     .barra-voz #btnVel { flex: none; width: 44px; height: 44px; border-radius: 99px; background: #FCFBF8; color: #493A23; border: 1px solid #D6CFC2; font-size: 14px; }
@@ -675,6 +679,7 @@
     html.oscuro .ap-num{background:#39332A;color:#E0CDA8}
     html.oscuro .ap-carta{background:#2A2622;border:1px solid #3D3833}
     html.oscuro .ap-hecho{color:#8FCBC8}
+    html.oscuro .salto{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
     html.oscuro #btnMusica{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
     html.oscuro #btnMusica[aria-pressed="true"]{background:#213A3A;border-color:#5A9E9C;color:#A9D6D3}
     html.oscuro .barra-voz #btnVel{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
@@ -758,7 +763,9 @@
     <div class="barra-voz hidden" id="barraVoz">
       <button type="button" id="btnLeer" onclick="leerCuento(pantallaActual)"></button>
       <button type="button" id="btnVel" onclick="cambiaVelocidad()"></button>
-      <button type="button" id="btnMusica" onclick="alternaMusica()" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span>Música</span></button>
+      <button type="button" id="btnMusica" onclick="alternaMusica()" aria-label="Música" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg></button>
+      <button type="button" class="salto" id="btnAnterior" onclick="saltaA(-1)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="salto" id="btnSiguiente" onclick="saltaA(1)" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
     </div>
     <div class="barra-avance"><span id="avanceVa">0:00</span><input type="range" id="avance" min="0" max="1" value="0" step="0.1" aria-label="Avance del relato" /><span id="avanceDe"></span></div>
   </div>
@@ -2530,7 +2537,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.25'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.26'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -4924,6 +4931,13 @@
     }
     document.addEventListener('visibilitychange', ajustaMusica);
 
+    // Botones − y +: al texto anterior o al siguiente de la misma lista. Si estaba sonando, el nuevo empieza a sonar
+    function saltaA(d) {
+      const { s, sec, n } = partes(pantallaActual), va = `${s}-${n + d}`, sonaba = leyendo;
+      if (!sec.items[n + d]) return;
+      pasando = !!sonaba; try { abrirApartado(va, true); if (sonaba) leerCuento(va); } finally { pasando = false; }
+    }
+
     // Segunda barra: solo en los cuentos, enseñanzas y desvíos
     function pintaBarraVoz(p) {
       const si = conVoz(p);
@@ -4932,6 +4946,7 @@
       document.getElementById('navTitle').classList.toggle('largo', typeof p === 'string' && p.includes('-'));
       if (si) {
         const { sec, n } = partes(p), dura = Math.round(DURAS[sec.items[n].id]);
+        document.getElementById('btnAnterior').disabled = !sec.items[n - 1]; document.getElementById('btnSiguiente').disabled = !sec.items[n + 1];
         avance.max = dura; arrastra = false; document.getElementById('avanceDe').textContent = reloj(dura);
         pintaAvance(0); pintaVelocidad();
       }
