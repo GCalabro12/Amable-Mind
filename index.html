@@ -93,6 +93,11 @@
       'Sin intervenciones aún.': 'Nothing said yet.', 'Turno abierto para escuchar un poco más a esta voz.': 'It’s this voice’s turn again, to listen to it a little more.', '✓ Guardado en Historial': '✓ Saved to History', 'Diálogo guardado en tu historial.': 'Dialogue saved to your history.', '☯ DIÁLOGO DE VOCES (Hal & Sidra Stone)': '☯ VOICE DIALOGUE (Hal & Sidra Stone)', 'Resumen copiado al portapapeles.': 'Summary copied to the clipboard.', 'No se pudo copiar automáticamente.': 'It could not be copied automatically.',
       'Aún no hay diálogos guardados.': 'No saved dialogues yet.', 'Borrar': 'Delete', 'Retomar': 'Resume', 'Ver cierre': 'See closing', 'Sesión recuperada.': 'Session restored.', '¿Vaciar historial?': 'Clear history?', 'Se borrarán todos los diálogos guardados.': 'All saved dialogues will be deleted.', 'Historial borrado.': 'History cleared.', '¿Empezar un nuevo diálogo?': 'Start a new dialogue?', 'Se limpiará el diálogo actual no guardado.': 'The current unsaved dialogue will be cleared.', 'Listo para un nuevo diálogo.': 'Ready for a new dialogue.',
       // Instalar y actualizar
+      'Instalar en la pantalla de inicio': 'Install on your home screen', 'Seguir sin instalar': 'Continue without installing', 'Instalar Amable Mind': 'Install Amable Mind', 'Son 3 pasos': 'Just 3 steps', 'Ya la he instalado': 'I’ve installed it',
+      'Toca Compartir, el cuadrado con la flecha hacia arriba.': 'Tap Share, the square with the arrow pointing up.', 'Si no lo ves, toca antes los tres puntos (···).': 'If you don’t see it, tap the three dots (···) first.', 'Baja por la lista y toca «Añadir a pantalla de inicio».': 'Scroll down the list and tap “Add to Home Screen.”', 'Si ves «Ver más», con una flecha hacia abajo, tócalo primero.': 'If you see “View More,” with an arrow pointing down, tap it first.', 'Deja encendido «Abrir como app web», si aparece.': 'Leave “Open as Web App” on, if it appears.', '¿No sale «Añadir a pantalla de inicio»?': 'Can’t see “Add to Home Screen”?', 'Baja hasta el final de esa lista.': 'Scroll to the bottom of that list.', 'Toca «Editar acciones».': 'Tap “Edit Actions.”', 'Toca el + de «Añadir a pantalla de inicio».': 'Tap the + next to “Add to Home Screen.”', 'Vuelve a la lista: ya aparece.': 'Go back to the list: it’s there now.', 'Toca «Añadir», arriba a la derecha.': 'Tap “Add,” at the top right.',
+      'Toca los tres puntos del navegador.': 'Tap the browser’s three dots.', 'Toca «Instalar aplicación» o «Añadir a pantalla de inicio».': 'Tap “Install app” or “Add to Home screen.”', 'Toca «Instalar».': 'Tap “Install.”', 'Si no te sale, copia el enlace y ábrelo en Chrome.': 'If you don’t see it, copy the link and open it in Chrome.',
+      'Primero, ábrela en Safari': 'First, open it in Safari', 'En el iPhone se instala desde Safari. Dentro de otra aplicación, como WhatsApp, puede no salir «Añadir a pantalla de inicio».': 'On iPhone, you install it from Safari. Inside another app, such as WhatsApp, “Add to Home Screen” may not appear.', 'Abrir en Safari': 'Open in Safari', 'Copiar el enlace': 'Copy the link', 'Si no se abre, copia el enlace, entra en Safari y pégalo arriba.': 'If it doesn’t open, copy the link, go to Safari and paste it in the address bar.', 'Después, en Safari': 'Then, in Safari',
+      '¿En la lista pone «Abrir en Safari»?': 'Does the list say “Open in Safari”?', 'Entonces estás dentro de otra aplicación, como WhatsApp. Toca «Abrir en Safari» y repite allí los pasos.': 'Then you are inside another app, such as WhatsApp. Tap “Open in Safari” and repeat the steps there.', 'Copia este enlace:': 'Copy this link:', 'Enlace copiado.': 'Link copied.',
       'Amable Mind instalada. Ya la tienes en tu pantalla de inicio.': 'Amable Mind is installed. You’ll find it on your home screen.', 'En iPhone: toca Compartir (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio».': 'On iPhone: tap Share (the square with the arrow) and then “Add to Home Screen.”', 'Abre el menú del navegador (⋮) y toca «Instalar aplicación» o «Añadir a pantalla de inicio».': 'Open the browser menu (⋮) and tap “Install app” or “Add to Home screen.”',
       'Buscando…': 'Checking…', 'No hay conexión. Prueba otra vez.': 'No connection. Try again.',
       // Cuenta
@@ -331,6 +336,23 @@
     html body[data-pastel] .ap-ensena { border-color: var(--raya); }
     html:not(.oscuro) body[data-pastel] ::highlight(frase) { background-color: #F5A56B; }
     html:not(.oscuro) body[data-pastel] .ap-idea ::highlight(frase) { background-color: #7CC0BA; }
+    /* Instalar: la pantalla de la primera vez, el botón del Inicio y la hoja con los pasos */
+    .ip-grande { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; padding: 12px 16px; border-radius: 18px; background: #2E5E5D; color: #fff; font-size: 17px; line-height: 22px; font-weight: 700; }
+    .ip-grande.hidden { display: none; } .ip-grande:disabled { opacity: .6; } .ip-grande svg { width: 24px; height: 24px; flex: none; }
+    #instBarra { margin-top: 18px; } .ip-grande span { text-wrap: balance; } #toastBanner { z-index: 90; }
+    #instPrimera { position: fixed; inset: 0; z-index: 60; overflow: auto; display: flex; padding: 24px 22px; background: #D8E6E3; }
+    .ip-dentro { width: 100%; max-width: 400px; margin: auto; text-align: center; } .ip-logo { width: 132px; height: 132px; margin: 0 auto; } .ip-dentro .ip-grande { margin-top: 34px; min-height: 64px; font-size: 18px; }
+    .ip-seguir { margin-top: 14px; padding: 12px; font-size: 16px; color: #493A23; text-decoration: underline; }
+    #instGuia { position: fixed; inset: 0; z-index: 70; overflow: auto; display: flex; padding: 16px; background: rgba(0,0,0,.6); }
+    .ig-hoja { width: 100%; max-width: 420px; margin: auto; padding: 20px 18px; border-radius: 22px; background: #FCFBF8; color: #272522; font-size: 16px; line-height: 23px; }
+    .ig-hoja h2 { font: 600 23px/29px 'Lora', serif; margin-bottom: 8px; } .ig-hoja h3 { font: 600 19px/25px 'Lora', serif; margin: 16px 0 0; } .ig-hoja .ip-grande { margin-top: 14px; } .ig-peq { margin-top: 8px; font-size: 14px; line-height: 20px; color: #6b645f; }
+    .ig-pasos li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #E2D9C8; } .ig-pasos li > b { width: 14px; flex: none; font-size: 18px; } .ig-pasos li:last-child { border-bottom: 0; }
+    .ig-dib { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 13px; background: #DCECEB; color: #224747; } .ig-dib svg { width: 27px; height: 27px; } .ig-pasos small { display: block; margin-top: 2px; font-size: 14px; line-height: 19px; color: #6b645f; }
+    .ig-aviso { margin-top: 6px; padding: 14px; border-radius: 16px; background: #F9E4D6; } .ig-aviso p { margin-top: 4px; font-size: 15px; line-height: 21px; }
+    .ig-aviso ol { list-style: decimal; margin: 6px 0 0 20px; font-size: 15px; line-height: 23px; } .ig-aviso + .ig-aviso { margin-top: 10px; background: #F1EAD9; }
+    .ig-claro, .ig-ok { min-height: 48px; padding: 8px 12px; border-radius: 14px; font-size: 15px; font-weight: 600; } .ig-claro { border: 1px solid #D6CFC2; background: #F6F3EC; color: #272522; } .ig-hoja > .ig-claro, .ig-aviso .ig-claro { width: 100%; margin-top: 10px; }
+    .ig-ok { background: #493A23; color: #fff; } .ig-pie { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+    html.oscuro #instPrimera { background: #172423; }
     /* Fondo solo del Inicio: el color de «MIND», apagado y casi blanco */
     body.en-inicio, body.en-inicio .bg-sandBg { background-color: #D8E6E3; }
     html.oscuro body.en-inicio, html.oscuro body.en-inicio .bg-sandBg { background-color: #172423; }
@@ -738,6 +760,16 @@
     html.oscuro .menu-panel button.mi{color:#EFE8DC}
     html.oscuro .menu-panel button.mi:hover{background:#39332A}
     html.oscuro .menu-panel button.mi svg{color:#CDB48D}
+    html.oscuro .ip-seguir{color:#E0CDA8}
+    html.oscuro .ig-hoja{background:#2A2622;color:#EFE8DC}
+    html.oscuro .ig-peq{color:#B9B1A7}
+    html.oscuro .ig-pasos li{border-bottom:1px solid #3D3833}
+    html.oscuro .ig-dib{background:#213A3A;color:#A9D6D3}
+    html.oscuro .ig-pasos small{color:#B9B1A7}
+    html.oscuro .ig-aviso{background:#46291D}
+    html.oscuro .ig-aviso + .ig-aviso{background:#39332A}
+    html.oscuro .ig-claro{border:1px solid #57504A;background:#1E1B18;color:#EFE8DC}
+    html.oscuro .ig-ok{background:#6B5535}
     html.oscuro .menu-panel button.mi-cuenta{background:#2A2622;border:1px solid #3D3833}
     html.oscuro .mi-letra{background:#39332A;color:#CDB48D}
     html.oscuro .mi-letra.dentro{background:#213A3A;color:#A9D6D3}
@@ -886,6 +918,7 @@
       </div>
 
       <div class="flex-1 flex flex-col px-5 pb-6">
+        <button type="button" class="ip-grande hidden" id="instBarra" onclick="instalarApp(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Instalar en la pantalla de inicio</span></button>
         <div class="space-y-5 mt-5" id="homeApartados"></div>
 
         <div class="sellos mt-auto pt-8">
@@ -2617,7 +2650,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.43'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.44'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -5539,29 +5572,78 @@
     function quedaInstalada() { yaInstalada = true; instEvt = null; try { localStorage.setItem('amablemind_instalada', '1'); } catch (e) {} pintaInstalar(); }
     if (abiertaComoApp) addEventListener('load', quedaInstalada);
     else navigator.getInstalledRelatedApps?.().then(l => { if (l.length) quedaInstalada(); }).catch(() => {}); // instalada desde antes
-    const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const esMovil = esIOS || /Android/i.test(navigator.userAgent);
+    // En iPhone solo es seguro «Añadir a pantalla de inicio» en Safari. Dentro de otra aplicación (WhatsApp, Instagram…) puede no salir
+    const enSafari = esIOS && /Version\/[\d.]+.*Safari\//.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|OPX\/|DuckDuckGo|Ddg\/|GSA\/|YaBrowser|Brave|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent) && !navigator.brave;
+    const ENLACE_APP = 'gcalabro12.github.io/Amable-Mind/';
     function pintaInstalar() {
-      document.getElementById('instPill').classList.toggle('ver', !yaInstalada && (!!instEvt || esIOS));
+      document.getElementById('instPill').classList.toggle('ver', !yaInstalada && !esMovil && !!instEvt); // en el ordenador, el botón pequeño
+      document.getElementById('instBarra').classList.toggle('hidden', yaInstalada || !esMovil);           // en el móvil, el grande, en el Inicio
       document.getElementById('menuInstalar').classList.toggle('hidden', yaInstalada);
+      if (yaInstalada) { cierraPrimera(); cierraGuia(); }
     }
     addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEvt = e; pintaInstalar(); });
     addEventListener('appinstalled', () => {
       quedaInstalada();
       notifyToast('Amable Mind instalada. Ya la tienes en tu pantalla de inicio.', 4000);
     });
-    async function instalarApp() {
-      if (instEvt) {
-        instEvt.prompt();
-        const r = await instEvt.userChoice.catch(() => null);
-        instEvt = null;
-        if (r?.outcome === 'accepted') quedaInstalada(); else pintaInstalar();
-      } else if (esIOS) {
-        notifyToast('En iPhone: toca Compartir (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio».', 7000);
-      } else {
-        notifyToast('Abre el menú del navegador (⋮) y toca «Instalar aplicación» o «Añadir a pantalla de inicio».', 7000);
+    async function instalarApp(boton) {
+      if (!instEvt && !esIOS && esMovil && boton) { // el navegador puede tardar un momento en ofrecerlo
+        boton.disabled = true; for (let i = 0; i < 10 && !instEvt; i++) await new Promise(r => setTimeout(r, 200)); boton.disabled = false;
       }
+      if (!instEvt) return abreGuia();
+      const e = instEvt; instEvt = null;
+      try { e.prompt(); } catch (x) { return abreGuia(); }
+      const r = await e.userChoice.catch(() => null);
+      if (r?.outcome === 'accepted') quedaInstalada(); else pintaInstalar();
+    }
+
+    // ---- La primera vez que se abre en el móvil: un botón grande para instalarla ----
+    function cierraPrimera() { document.getElementById('instPrimera')?.remove(); }
+    function seguirSinInstalar() { try { localStorage.setItem('amablemind_sin_instalar', '1'); } catch (e) {} cierraPrimera(); }
+    function abrePrimera() {
+      document.body.insertAdjacentHTML('beforeend', `<div id="instPrimera" role="dialog" aria-modal="true" aria-label="Instalar Amable Mind"><div class="ip-dentro">
+        <span class="logo-img ip-logo" aria-hidden="true"></span>
+        <div class="nombre"><div class="letras" role="img" aria-label="Amable Mind" translate="no"></div><span class="flecha" aria-hidden="true"></span><p class="lema">${document.querySelector('.home-cab .lema').innerHTML}</p></div>
+        <button type="button" class="ip-grande" onclick="instalarApp(this)">${linea('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}<span>Instalar en la pantalla de inicio</span></button>
+        <button type="button" class="ip-seguir" onclick="seguirSinInstalar()">Seguir sin instalar</button></div></div>`);
+    }
+
+    // ---- Los pasos a mano, con dibujos ----
+    function cierraGuia() { document.getElementById('instGuia')?.remove(); }
+    function abreSafari() { location.href = 'x-safari-https://' + ENLACE_APP + '?instalar=1'; }
+    async function copiaEnlaceApp() {
+      try { await navigator.clipboard.writeText('https://' + ENLACE_APP); notifyToast('Enlace copiado.', 2500); } catch (e) { prompt(tr('Copia este enlace:'), 'https://' + ENLACE_APP); }
+    }
+    function abreGuia() {
+      cierraGuia();
+      const D = {
+        compartir: linea('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'), mas: linea('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'),
+        puntos: linea('<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/>'), hecho: ICONOS.hecho
+      };
+      const pasos = esIOS
+        ? [[D.compartir, 'Toca Compartir, el cuadrado con la flecha hacia arriba.', 'Si no lo ves, toca antes los tres puntos (···).'], [D.mas, 'Baja por la lista y toca «Añadir a pantalla de inicio».', 'Si ves «Ver más», con una flecha hacia abajo, tócalo primero.'], [D.hecho, 'Toca «Añadir», arriba a la derecha.', 'Deja encendido «Abrir como app web», si aparece.']]
+        : [[D.puntos, 'Toca los tres puntos del navegador.'], [D.mas, 'Toca «Instalar aplicación» o «Añadir a pantalla de inicio».'], [D.hecho, 'Toca «Instalar».']];
+      const lista = `<ol class="ig-pasos">${pasos.map(([d, x, y], n) => `<li><b>${n + 1}</b><span class="ig-dib">${d}</span><span><span>${x}</span>${y ? `<small>${y}</small>` : ''}</span></li>`).join('')}</ol>`;
+      const copiar = '<button type="button" class="ig-claro" onclick="copiaEnlaceApp()">Copiar el enlace</button>';
+      const falta = `<div class="ig-aviso"><b>¿No sale «Añadir a pantalla de inicio»?</b><ol><li>Baja hasta el final de esa lista.</li><li>Toca «Editar acciones».</li><li>Toca el + de «Añadir a pantalla de inicio».</li><li>Vuelve a la lista: ya aparece.</li></ol></div>`;
+      const cuerpo = esIOS && !enSafari
+        ? `<h2>Primero, ábrela en Safari</h2><p>En el iPhone se instala desde Safari. Dentro de otra aplicación, como WhatsApp, puede no salir «Añadir a pantalla de inicio».</p>
+          <button type="button" class="ip-grande" onclick="abreSafari()">Abrir en Safari</button>${copiar}<p class="ig-peq">Si no se abre, copia el enlace, entra en Safari y pégalo arriba.</p><h3>Después, en Safari</h3>${lista}${falta}`
+        : `<h2>Son 3 pasos</h2>${lista}` + (esIOS
+          ? `${falta}<div class="ig-aviso"><b>¿En la lista pone «Abrir en Safari»?</b><p>Entonces estás dentro de otra aplicación, como WhatsApp. Toca «Abrir en Safari» y repite allí los pasos.</p>${copiar}</div>`
+          : `<p class="ig-peq">Si no te sale, copia el enlace y ábrelo en Chrome.</p>${copiar}`);
+      document.body.insertAdjacentHTML('beforeend', `<div id="instGuia" role="dialog" aria-modal="true" aria-label="Instalar Amable Mind" onclick="if (event.target === this) cierraGuia()"><div class="ig-hoja">${cuerpo}
+        <div class="ig-pie"><button type="button" class="ig-claro" onclick="quedaInstalada()">Ya la he instalado</button><button type="button" class="ig-ok" onclick="cierraGuia()">Cerrar</button></div></div></div>`);
     }
     pintaInstalar();
+    {
+      const viene = new URLSearchParams(location.search).has('instalar'); // desde «Abrir en Safari»: directa a los pasos
+      if (viene) history.replaceState(history.state, '', location.pathname);
+      let sin = false; try { sin = localStorage.getItem('amablemind_sin_instalar') === '1'; } catch (e) {}
+      if (esMovil && !yaInstalada) { if (viene) abreGuia(); else if (!sin) abrePrimera(); }
+    }
 
     // ---- Autoactualización (receta de Amable Sleep) ----
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
