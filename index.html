@@ -92,6 +92,8 @@
       'En pausa': 'Paused', 'Toca «Iniciar Manos Libres» para comenzar el Ping-Pong por voz.': 'Tap “Start Hands-Free” to begin the voice Ping-Pong.', 'Facilitador': 'Facilitator', 'Escuchando la pregunta de Hal y Sidra Stone...': 'Listening to the question by Hal and Sidra Stone...', '⏸ Pausar Manos Libres': '⏸ Pause Hands-Free', 'Tu turno': 'Your turn', 'Habla libremente. Tras una pausa sonará el cuenco y cambiará de voz.': 'Speak freely. After a pause the bowl will sound and the voice will change.', 'Cuenco · 3s': 'Bowl · 3s', 'Suelta la voz anterior... cambiando de postura y de energía.': 'Let go of the previous voice... changing posture and energy.', '⏸ Pausar transición': '⏸ Pause transition',
       'Sin intervenciones aún.': 'Nothing said yet.', 'Turno abierto para escuchar un poco más a esta voz.': 'It’s this voice’s turn again, to listen to it a little more.', '✓ Guardado en Historial': '✓ Saved to History', 'Diálogo guardado en tu historial.': 'Dialogue saved to your history.', '☯ DIÁLOGO DE VOCES (Hal & Sidra Stone)': '☯ VOICE DIALOGUE (Hal & Sidra Stone)', 'Resumen copiado al portapapeles.': 'Summary copied to the clipboard.', 'No se pudo copiar automáticamente.': 'It could not be copied automatically.',
       'Aún no hay diálogos guardados.': 'No saved dialogues yet.', 'Borrar': 'Delete', 'Retomar': 'Resume', 'Ver cierre': 'See closing', 'Sesión recuperada.': 'Session restored.', '¿Vaciar historial?': 'Clear history?', 'Se borrarán todos los diálogos guardados.': 'All saved dialogues will be deleted.', 'Historial borrado.': 'History cleared.', '¿Empezar un nuevo diálogo?': 'Start a new dialogue?', 'Se limpiará el diálogo actual no guardado.': 'The current unsaved dialogue will be cleared.', 'Listo para un nuevo diálogo.': 'Ready for a new dialogue.',
+      // Música, escuchar desde lo seleccionado y subrayar
+      'Otra música': 'Other music', 'Apagar': 'Turn off', 'Volumen de la música': 'Music volume', 'Música de': 'Music by', 'recortada. Licencia': 'trimmed. License', 'Texto seleccionado': 'Selected text', 'Escuchar desde aquí': 'Listen from here', 'Subrayar': 'Highlight', 'Quitar subrayado': 'Remove highlight',
       // Instalar y actualizar
       'Instalar en la pantalla de inicio': 'Install on your home screen', 'Seguir sin instalar': 'Continue without installing', 'Instalar Amable Mind': 'Install Amable Mind', 'Son 3 pasos': 'Just 3 steps', 'Ya la he instalado': 'I’ve installed it',
       'Toca Compartir, el cuadrado con la flecha hacia arriba.': 'Tap Share, the square with the arrow pointing up.', 'Si no lo ves, toca antes los tres puntos (···).': 'If you don’t see it, tap the three dots (···) first.', 'Baja por la lista y toca «Añadir a pantalla de inicio».': 'Scroll down the list and tap “Add to Home Screen.”', 'Si ves «Ver más», con una flecha hacia abajo, tócalo primero.': 'If you see “View More,” with an arrow pointing down, tap it first.', 'Deja encendido «Abrir como app web», si aparece.': 'Leave “Open as Web App” on, if it appears.', '¿No sale «Añadir a pantalla de inicio»?': 'Can’t see “Add to Home Screen”?', 'Baja hasta el final de esa lista.': 'Scroll to the bottom of that list.', 'Toca «Editar acciones».': 'Tap “Edit Actions.”', 'Toca el + de «Añadir a pantalla de inicio».': 'Tap the + next to “Add to Home Screen.”', 'Vuelve a la lista: ya aparece.': 'Go back to the list: it’s there now.', 'Toca «Añadir», arriba a la derecha.': 'Tap “Add,” at the top right.',
@@ -450,6 +452,17 @@
     .mv-cascada { animation: mvCascada 2.600s linear infinite; }
     @keyframes mvCascada { from { stroke-dashoffset: 170; } to { stroke-dashoffset: 0; } }
     .ap-portada { height: min(78vw, 390px); }
+    /* Panel de abajo: la música y el texto seleccionado */
+    .pan { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40; width: min(calc(100vw - 24px), 440px); padding: 12px 14px; border-radius: 20px; background: #FCFBF8; border: 1px solid #D6CFC2; box-shadow: 0 10px 30px rgba(39,37,34,.3); color: #493A23; }
+    .pan.hidden { display: none; } .pm-fila { display: flex; align-items: center; gap: 8px; } .pm-fila + .pm-fila { margin-top: 10px; } .pm-fila svg { width: 22px; height: 22px; flex: none; }
+    .pm-fila b { flex: 1; min-width: 0; font-size: 15px; line-height: 20px; } .pan button { min-height: 44px; padding: 0 12px; border-radius: 14px; border: 1px solid #D6CFC2; background: #F6F3EC; color: #272522; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .pan p { margin-top: 8px; font-size: 12px; line-height: 17px; color: #6b645f; } .pan a { text-decoration: underline; }
+    #barSel button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 0 8px; white-space: normal; line-height: 18px; } #barSel svg { width: 20px; height: 20px; }
+    #volMusica { flex: 1; min-width: 0; height: 32px; -webkit-appearance: none; appearance: none; background: none; }
+    #volMusica::-webkit-slider-runnable-track { height: 5px; border-radius: 99px; background: linear-gradient(90deg, #3B7574 calc(var(--p, .5) * 100%), #D6CFC2 0); }
+    #volMusica::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8.500px; border-radius: 99px; background: #3B7574; }
+    #volMusica::-moz-range-track { height: 5px; border-radius: 99px; background: #D6CFC2; } #volMusica::-moz-range-progress { height: 5px; border-radius: 99px; background: #3B7574; } #volMusica::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 99px; background: #3B7574; }
+    mark.sub, html.oscuro mark.sub { background: #FFE866; color: #2B2B2B; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     /* El vídeo del ciclo se queda fijo bajo la barra mientras se leen sus fases */
     .fases { position: sticky; top: var(--barra, 64px); z-index: 5; height: min(32vh, 78vw, 300px); margin: 24px -20px 0; background: #F7F3E9; box-shadow: 0 6px 14px -8px rgba(39,37,34,.45); }
     .fases video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0s .45s; } .fases video.va { opacity: 1; z-index: 1; transition: opacity .45s; }
@@ -803,6 +816,9 @@
     html.oscuro .home-ver{color:#B9B1A7}
     html.oscuro .splash-ver{color:#B9B1A7}
     html.oscuro .ap-carta{background:#2A2622;border:1px solid #3D3833}
+    html.oscuro .pan{background:#2A2622;border:1px solid #57504A;color:#E0CDA8}
+    html.oscuro .pan button{border:1px solid #57504A;background:#1E1B18;color:#EFE8DC}
+    html.oscuro .pan p{color:#B9B1A7}
     html.oscuro .ap-hecho{color:#8FCBC8}
     html.oscuro .salto{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
     html.oscuro #btnMusica{background:#2A2622;color:#E0CDA8;border:1px solid #57504A}
@@ -896,9 +912,9 @@
       <span class="nav-title" id="navTitle"></span>
     </div>
     <div class="barra-voz hidden" id="barraVoz">
-      <button type="button" id="btnLeer" onclick="leerCuento(pantallaActual)"></button>
+      <button type="button" id="btnLeer" onclick="botonEscuchar()"></button>
       <button type="button" id="btnVel" onclick="cambiaVelocidad()"></button>
-      <button type="button" id="btnMusica" onclick="alternaMusica()" aria-label="Música" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg></button>
+      <button type="button" id="btnMusica" onclick="botonMusica()" aria-label="Música" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg></button>
       <button type="button" class="salto" id="btnAnterior" onclick="saltaA(-1)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="salto" id="btnSiguiente" onclick="saltaA(1)" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
@@ -2675,7 +2691,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.45'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.46'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -4799,7 +4815,7 @@
       if (!sec || (n !== null && !sec.items[n])) return irAlInicio();
       stopSingleFieldMic();
       document.getElementById('apartadoArea').innerHTML = n === null ? htmlLista(p, sec) : htmlDetalle(p, sec, n);
-      mostrarPantalla(p, sustituye);
+      cierraSel(); mostrarPantalla(p, sustituye);
       rellenaNotas();
       refrescarDialogo();
       window.scrollTo({ top: 0 });
@@ -4936,7 +4952,7 @@
     function rellenaNotas() {
       document.querySelectorAll('#apartadoArea [data-nota]').forEach(el => { el.value = notas[el.dataset.nota] || ''; });
       for (let d = 1; d <= 7; d++) document.getElementById('dia' + d)?.classList.toggle('si', !!notas.hechos['dia' + d]);
-      pintaHecho();
+      pintaHecho(); pintaSubrayados();
     }
     function pintaHecho() {
       const b = document.getElementById('btnHecho'); if (!b) return;
@@ -5205,6 +5221,7 @@
         else if (!porIr) { porIr = true; a.addEventListener('loadedmetadata', () => { porIr = false; if (lectura === L) a.currentTime = base + seg; }, { once: true }); }
       };
       const vuelve = () => { if (L.espera) { L.espera = false; viene(false); pintaVelocidad(); } }; // estaba en el aviso del siguiente y se vuelve al texto
+      L.repinta = () => { if (fr) { fr = ''; sigueCon(seg); } }; // al subrayar cambia el párrafo por dentro
       L.pausa = () => viene(false);
       L.irA = (s) => { vuelve(); pon(s); marca(trozoDe(s)); sigueCon(s); };
       L.sigue = () => {
@@ -5239,24 +5256,45 @@
       lectura.salta([...document.querySelectorAll('#apartadoArea .ap-voz')].indexOf(p), letra);
     });
 
-    // ---- Música de fondo (audio/musica.mp3, propia). El volumen bajo va en el archivo: el iPhone no deja cambiarlo desde la web ----
-    let musica = null, musicaSi = false; // musicaSi: la persona la ha encendido
-    function pintaMusica() { document.getElementById('btnMusica').setAttribute('aria-pressed', musicaSi); }
+    // ---- Música de fondo: cuatro piezas de Kevin MacLeod (incompetech.com, CC BY 4.0), de 20 minutos, recortadas para que suenen desde el primer momento ----
+    const PISTAS = { lotus: 'White Lotus', garden: 'Garden Music', almost: 'Almost in F', ethereal: 'Ethereal Relaxation' };
+    const PISTA_DE = { s6: 'lotus', s5: 'garden', s1: 'almost', s4: 'ethereal', s2: 'lotus', s3: 'garden' }; // cada apartado, distinta de la del anterior
+    let elegidas = {}; try { elegidas = JSON.parse(localStorage.getItem('amablemind_pistas')) || {}; } catch (e) {} // las que cambia la persona
+    const secMusica = () => String(pantallaActual).split('-')[0], pistaDe = (s) => PISTAS[elegidas[s]] ? elegidas[s] : PISTA_DE[s];
+    let musica = null, musicaSi = false, pista = ''; // musicaSi: la persona la ha encendido
+    let volMusica = 50; try { const v = parseInt(localStorage.getItem('amablemind_volmusica')); if (v >= 0 && v <= 100) volMusica = v; } catch (e) {}
+    // El archivo ya trae el volumen de fondo (50 en la barra). Por debajo basta con bajar el audio; por encima, o en el iPhone, que no deja tocarlo, pasa por un mezclador.
+    // El mezclador solo se crea si hace falta: con la pantalla apagada el iPhone puede callarlo
+    const volumenFijo = (() => { const a = new Audio(); a.volume = .5; return a.volume !== .5; })();
+    let mezcla = null;
+    function ponVolumen(q = 1) {
+      if (!musica) return;
+      const v = (volMusica <= 50 ? (volMusica / 50) ** 2 : 1 + (volMusica - 50) / 50 * 1.8) * q;
+      if (!mezcla && (volumenFijo ? v === 1 : v <= 1)) { musica.volume = v; return; }
+      if (!mezcla) try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)(), g = ctx.createGain();
+        ctx.createMediaElementSource(musica).connect(g); g.connect(ctx.destination); mezcla = { ctx, g };
+      } catch (e) { return; }
+      musica.volume = 1; mezcla.g.gain.value = v; if (mezcla.ctx.state !== 'running') mezcla.ctx.resume().catch(() => {});
+    }
+    function pintaMusica() {
+      document.getElementById('btnMusica').setAttribute('aria-pressed', musicaSi);
+      if (!musicaSi || !conVoz(pantallaActual)) cierraPanMusica(); else if (pista) document.getElementById('pmNombre').textContent = PISTAS[pista];
+    }
     let finalMusica = 0, bajando = 0; // al terminar un relato: 5 s más y se apaga poco a poco
     function dejaMusica() { // anula el final: se ha tocado algo o empieza otra lectura
       clearTimeout(finalMusica); clearInterval(bajando); finalMusica = bajando = 0;
-      if (musica) { musica.volume = 1; musica.loop = true; musica.onended = null; }
+      if (musica) { ponVolumen(); musica.loop = true; musica.onended = null; }
     }
     function desvaneceMusica() {
       if (!musica || musica.paused || leyendo) return dejaMusica();
       const fin = () => { musicaSi = false; ajustaMusica(); dejaMusica(); };
-      musica.volume = .99;
-      if (musica.volume === 1) { // iPhone: no deja bajar el volumen; se salta al final de la pieza, que ya se apaga sola
+      if (volumenFijo && !mezcla) { // iPhone: no deja bajar el volumen; se salta al final de la pieza, que ya se apaga sola
         musica.loop = false; musica.currentTime = Math.max(0, musica.duration - 7); musica.onended = fin;
         finalMusica = setTimeout(() => { if (musica.duration - musica.currentTime > 9) fin(); }, 1500); return; // si no ha podido saltar, se apaga sin más
       }
       const t0 = Date.now(), dura = 6000;
-      bajando = setInterval(() => { const q = 1 - (Date.now() - t0) / dura; if (q <= 0) fin(); else musica.volume = q * q; }, 60);
+      bajando = setInterval(() => { const q = 1 - (Date.now() - t0) / dura; if (q <= 0) fin(); else ponVolumen(q * q); }, 60);
     }
     function alternaMusica() { dejaMusica(); musicaSi = !musicaSi; ajustaMusica(); }
     function apagaMusica() { if (musicaSi) { musicaSi = false; ajustaMusica(); } }
@@ -5264,14 +5302,118 @@
     function ajustaMusica() { // suena solo en los cuentos y relatos; con la pantalla apagada, solo si hay lectura
       if (tocaMusica()) {
         if (!musica) {
-          musica = new Audio(`audio/musica.mp3?v=${VERSION}`); musica.loop = true;
+          musica = new Audio(); musica.loop = true;
           musica.onpause = () => { if (musica.paused && !musica.ended && tocaMusica()) { musicaSi = false; pintaMusica(); } }; // pausada desde fuera
         }
-        if (musica.paused) musica.play().catch(e => { if (e.name !== 'AbortError' && musicaSi) { musicaSi = false; pintaMusica(); musica = null; notifyToast('La música no carga. Prueba con conexión a internet.', 4000); } });
+        const q = pistaDe(secMusica());
+        if (pista !== q) { pista = q; musica.src = `audio/musica/${q}.mp3?v=1`; }
+        if (!bajando) ponVolumen();
+        if (musica.paused) musica.play().catch(e => { if (e.name !== 'AbortError' && musicaSi) { musicaSi = false; pista = ''; pintaMusica(); notifyToast('La música no carga. Prueba con conexión a internet.', 4000); } });
       } else if (musica && !musica.paused) musica.pause();
       pintaMusica();
     }
     document.addEventListener('visibilitychange', () => { lectura?.mira?.(); ajustaMusica(); }); // al encender la pantalla, la página se pone donde va la voz
+
+    // Panel de abajo: sale al tocar el botón de la música y se esconde solo. Con la música puesta, el botón lo vuelve a sacar; con el panel a la vista, la quita
+    let relojPan = 0;
+    const panMusica = () => document.getElementById('panMusica');
+    function cierraPanMusica() { clearTimeout(relojPan); panMusica()?.classList.add('hidden'); }
+    function quedaPan() { clearTimeout(relojPan); relojPan = setTimeout(cierraPanMusica, 9000); }
+    function abrePanMusica() { cierraSel(); document.getElementById('volMusica').value = volMusica; pintaVolumen(); panMusica().classList.remove('hidden'); quedaPan(); }
+    function botonMusica() {
+      if (musicaSi && panMusica().classList.contains('hidden')) return abrePanMusica();
+      alternaMusica(); if (musicaSi) abrePanMusica();
+    }
+    function otraMusica() { const K = Object.keys(PISTAS), s = secMusica(); elegidas[s] = K[(K.indexOf(pistaDe(s)) + 1) % K.length]; ponJSON('amablemind_pistas', elegidas); dejaMusica(); ajustaMusica(); }
+    function pintaVolumen() { document.getElementById('volMusica').style.setProperty('--p', volMusica / 100); }
+    document.body.insertAdjacentHTML('beforeend', `<div id="panMusica" class="pan hidden" role="group" aria-label="Música">
+      <div class="pm-fila"><b id="pmNombre" translate="no"></b><button type="button" onclick="otraMusica()">Otra música</button><button type="button" onclick="alternaMusica()">Apagar</button></div>
+      <div class="pm-fila">${linea('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>')}<input type="range" id="volMusica" min="0" max="100" step="1" aria-label="Volumen de la música" />${linea('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>')}</div>
+      <p><span>Música de</span> <a href="https://incompetech.com" target="_blank" rel="noopener" translate="no">Kevin MacLeod (incompetech.com)</a>, <span>recortada. Licencia</span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" translate="no">CC BY 4.0</a></p></div>`);
+    panMusica().addEventListener('pointerdown', quedaPan);
+    document.getElementById('volMusica').addEventListener('input', (e) => { volMusica = +e.target.value; try { localStorage.setItem('amablemind_volmusica', volMusica); } catch (x) {} dejaMusica(); pintaVolumen(); quedaPan(); });
+
+    // ---- Texto seleccionado: escuchar desde ahí o subrayarlo ----
+    const trozosVoz = () => [...document.querySelectorAll('#apartadoArea .ap-voz')];
+    let elegido = null, relojSel = 0; // [{ i, a, b }]: párrafo y letras, desde y hasta
+    function trozosDe(r) {
+      const hasta = (p, n, o) => { const g = document.createRange(); g.setStart(p, 0); g.setEnd(n, o); return g.toString().length; };
+      return trozosVoz().flatMap((p, i) => {
+        if (!r.intersectsNode(p)) return [];
+        const t = p.textContent; let a = p.contains(r.startContainer) ? hasta(p, r.startContainer, r.startOffset) : 0, b = p.contains(r.endContainer) ? hasta(p, r.endContainer, r.endOffset) : t.length;
+        while (a < b && /\s/.test(t[a])) a++; while (b > a && /\s/.test(t[b - 1])) b--;
+        return b > a ? [{ i, a, b }] : [];
+      });
+    }
+    const barSel = () => document.getElementById('barSel');
+    function cierraSel() { clearTimeout(relojSel); elegido = null; barSel()?.classList.add('hidden'); }
+    function abreSel(e) {
+      clearTimeout(relojSel); elegido = e; cierraPanMusica(); const quita = yaSubrayado(e);
+      document.getElementById('bsSub').innerHTML = ICONO_SUB + `<span>${quita ? 'Quitar subrayado' : 'Subrayar'}</span>`;
+      barSel().classList.remove('hidden');
+    }
+    document.addEventListener('selectionchange', () => {
+      const s = getSelection(), r = s.rangeCount && !s.isCollapsed ? s.getRangeAt(0) : null, e = r && conVoz(pantallaActual) ? trozosDe(r) : [];
+      if (e.length) abreSel(e);
+      else if (elegido) { clearTimeout(relojSel); relojSel = setTimeout(cierraSel, 500); } // el toque en un botón puede quitar antes la selección
+    });
+    function escuchaDesde({ i, a }) {
+      getSelection()?.removeAllRanges(); cierraSel();
+      if (lectura) return lectura.salta(i, a);
+      const id = partes(pantallaActual).sec.items[partes(pantallaActual).n].id; let t = AUDIOS[id][i];
+      for (const [c, x] of FRASES[id][i]) if (c <= a) t = x;
+      pintaAvance(t); leerCuento(pantallaActual);
+    }
+    // «Escuchar» de la barra: con texto seleccionado, desde ahí
+    function botonEscuchar() { if (!leyendo && elegido) escuchaDesde(elegido[0]); else leerCuento(pantallaActual); }
+
+    // Subrayados: van con las notas (y con su copia), por texto e idioma: [[párrafo, desde, hasta, lo subrayado]…]
+    const ICONO_SUB = linea('<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.600 4.600a2 2 0 0 1-2.800 0l-5.200-5.200a2 2 0 0 1 0-2.800L14 4"/>'); // el mismo de Amable Meta
+    const claveSub = () => { const { sec, n } = partes(pantallaActual); return 'subrayado.' + sec.items[n].id + (IDIOMA === 'en' ? '.en' : ''); };
+    function subrayados() { // los que siguen en el texto; si un texto cambia, se busca la misma frase
+      let L = []; try { L = JSON.parse(notas[claveSub()] || '[]'); } catch (e) {}
+      const T = trozosVoz().map(p => p.textContent), van = [], perdidos = [];
+      for (const [i, a, b, x] of L) {
+        if (T[i]?.slice(a, b) === x) { van.push({ i, a, b }); continue; }
+        const j = T.findIndex(t => t.includes(x)); if (j < 0) perdidos.push([i, a, b, x]); else { const k = T[j].indexOf(x); van.push({ i: j, a: k, b: k + x.length }); }
+      }
+      return { T, van, perdidos };
+    }
+    const yaSubrayado = (e) => { const { van } = subrayados(); return e.every(x => van.some(v => v.i === x.i && v.a <= x.a && v.b >= x.b)); };
+    function subraya() {
+      if (!elegido) return;
+      const e = elegido, quita = yaSubrayado(e), { T, van, perdidos } = subrayados(); let L = van;
+      for (const x of e) {
+        const otros = L.filter(v => v.i !== x.i), mios = L.filter(v => v.i === x.i);
+        if (quita) L = [...otros, ...mios.flatMap(v => [{ i: v.i, a: v.a, b: Math.min(v.b, x.a) }, { i: v.i, a: Math.max(v.a, x.b), b: v.b }].filter(y => y.b > y.a && T[y.i].slice(y.a, y.b).trim()))];
+        else { const toca = mios.filter(v => v.a <= x.b + 1 && v.b >= x.a - 1); L = [...otros, ...mios.filter(v => !toca.includes(v)), { i: x.i, a: Math.min(x.a, ...toca.map(v => v.a)), b: Math.max(x.b, ...toca.map(v => v.b)) }]; }
+      }
+      L.sort((p, q) => p.i - q.i || p.a - q.a);
+      const todo = [...L.map(v => [v.i, v.a, v.b, T[v.i].slice(v.a, v.b)]), ...perdidos];
+      if (todo.length) notas[claveSub()] = JSON.stringify(todo); else delete notas[claveSub()];
+      guardaNotas(); getSelection()?.removeAllRanges(); cierraSel(); pintaSubrayados();
+    }
+    function pintaSubrayados() {
+      if (!conVoz(pantallaActual)) return;
+      const P = trozosVoz();
+      P.forEach(p => { const m = p.querySelectorAll('mark.sub'); m.forEach(x => x.replaceWith(...x.childNodes)); if (m.length) p.normalize(); });
+      for (const { i, a, b } of subrayados().van) {
+        const w = document.createTreeWalker(P[i], NodeFilter.SHOW_TEXT), N = []; let n = 0;
+        while (w.nextNode()) { const l = w.currentNode.length; if (n < b && n + l > a) N.push([w.currentNode, Math.max(0, a - n), Math.min(l, b - n)]); n += l; }
+        for (const [t, d, h] of N) { const m = document.createElement('mark'); m.className = 'sub'; const x = d ? t.splitText(d) : t; if (h - d < x.length) x.splitText(h - d); x.replaceWith(m); m.append(x); }
+      }
+      lectura?.repinta?.();
+    }
+    // Un toque en lo subrayado saca la misma barra, para quitarlo o escuchar desde ahí
+    document.getElementById('apartadoArea').addEventListener('click', (e) => {
+      const m = e.target.closest('mark.sub'); if (!m || !getSelection().isCollapsed) return;
+      const p = m.closest('.ap-voz'), g = document.createRange(); g.setStart(p, 0); g.setEnd(m, 0);
+      const i = trozosVoz().indexOf(p), a = g.toString().length, v = subrayados().van.find(x => x.i === i && x.a <= a && x.b > a); if (!v) return;
+      abreSel([v]); relojSel = setTimeout(cierraSel, 6000);
+    });
+    document.body.insertAdjacentHTML('beforeend', `<div id="barSel" class="pan hidden" role="group" aria-label="Texto seleccionado">
+      <div class="pm-fila"><button type="button" id="bsOir" onclick="elegido && escuchaDesde(elegido[0])">${ICONOS.play}<span>Escuchar desde aquí</span></button><button type="button" id="bsSub" onclick="subraya()"></button></div></div>`);
+    barSel().addEventListener('mousedown', (e) => e.preventDefault()); // que no se pierda la selección
 
     // Botones ‹ y ›: al texto anterior o al siguiente de la misma lista. Si estaba sonando, el nuevo empieza a sonar
     function saltaA(d) {
