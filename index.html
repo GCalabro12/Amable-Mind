@@ -450,6 +450,10 @@
     .mv-cascada { animation: mvCascada 2.600s linear infinite; }
     @keyframes mvCascada { from { stroke-dashoffset: 170; } to { stroke-dashoffset: 0; } }
     .ap-portada { height: min(78vw, 390px); }
+    /* El vídeo del ciclo se queda fijo bajo la barra mientras se leen sus fases */
+    .fases { position: sticky; top: var(--barra, 64px); z-index: 5; height: min(32vh, 78vw, 300px); margin: 24px -20px 0; background: #F7F3E9; box-shadow: 0 6px 14px -8px rgba(39,37,34,.45); }
+    .fases video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0s .45s; } .fases video.va { opacity: 1; z-index: 1; transition: opacity .45s; }
+    .fases + .ap-texto { margin-top: 0; }
     .ap-portada.con-video { height: auto; } .esc.esc-video, .ap-carta .esc.esc-video { height: auto; aspect-ratio: 792 / 696; background: #F7F3E9; } .esc-video::after { display: none; } /* la animación entera, a todo el ancho */
     .ap-hecho { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; font-weight: 600; color: #2E5E5D; }
     .ap-hecho svg { width: 14px; height: 14px; }
@@ -668,6 +672,27 @@
     .mv-paso { animation: mvPaso 9s ease-in-out infinite; } /* siete piedras: cada una se enciende un poco después */
     @keyframes mvPaso { 0% { opacity: 0; } 9%, 62% { opacity: 1; } 78%, 100% { opacity: 0; } }
     .mv-sol { transform-origin: center; animation: mvRueda 90s linear infinite; }
+    /* El ciclo del testigo: cuatro fases en 24 segundos. Los fotogramas los calcula partes142.py */
+    .esc .mv-ccu, .esc .mv-cnu, .esc .mv-cco { transform-origin: center; animation: mvCcu 24s linear infinite; } .esc .mv-cnu { animation-name: mvCnu; } .esc .mv-cco { animation-name: mvCco; }
+    .esc .mv-cvib { animation: mvCvib .46s ease-in-out infinite alternate; }
+    @keyframes mvCvib { from { transform: translate(-.6px, .5px); } to { transform: translate(.7px, -.5px); } }
+    @keyframes mvCcu { 0%{transform:translate(0px,0px) rotate(0deg) scale(1.00)} 1.67%{transform:translate(17.7px,-4.2px) rotate(5.9deg) scale(1.28)} 3.33%{transform:translate(19.6px,-8.5px) rotate(-2.7deg) scale(1.49)} 5%{transform:translate(1.2px,10.9px) rotate(-13.9deg) scale(1.41)} 6.67%{transform:translate(8.7px,8.1px) rotate(0.5deg) scale(1.38)} 8.33%{transform:translate(33.1px,-12px) rotate(14deg) scale(1.49)} 10%{transform:translate(37.9px,-6.4px) rotate(2deg) scale(1.61)} 11.67%{transform:translate(15.7px,12.9px) rotate(-13.6deg) scale(1.60)} 13.33%{transform:translate(0px,4.6px) rotate(-4.5deg) scale(1.47)} 15%{transform:translate(14.4px,-13.5px) rotate(12.8deg) scale(1.37)} 16.67%{transform:translate(37.2px,-2.8px) rotate(6.8deg) scale(1.43)} 18.33%{transform:translate(34.2px,13.9px) rotate(-11.6deg) scale(1.57)} 20%{transform:translate(9.9px,0.8px) rotate(-8.9deg) scale(1.63)} 21.67%{transform:translate(0.8px,-14px) rotate(9.9deg) scale(1.53)} 23.33%{transform:translate(20.6px,1.1px) rotate(10.7deg) scale(1.40)} 25%{transform:translate(39.5px,13.8px) rotate(-8deg) scale(1.39)} 34.17%{transform:none} 100%{transform:none} }
+    @keyframes mvCnu { 0%{transform:translate(-0px,-0px) rotate(0deg) scale(1.00)} 1.67%{transform:translate(-12.9px,0.6px) rotate(-2.6deg) scale(1.22)} 3.33%{transform:translate(-35.3px,13px) rotate(-11.7deg) scale(1.33)} 5%{transform:translate(-14.7px,8px) rotate(3.6deg) scale(1.42)} 6.67%{transform:translate(0.7px,-9.4px) rotate(13.8deg) scale(1.56)} 8.33%{transform:translate(-21.6px,-14.1px) rotate(-1.1deg) scale(1.63)} 10%{transform:translate(-41px,0.2px) rotate(-14deg) scale(1.55)} 11.67%{transform:translate(-22.2px,14.3px) rotate(-1.5deg) scale(1.41)} 13.33%{transform:translate(0.6px,9px) rotate(13.7deg) scale(1.38)} 15%{transform:translate(-14px,-8.4px) rotate(4deg) scale(1.50)} 16.67%{transform:translate(-39.5px,-14.5px) rotate(-13deg) scale(1.62)} 18.33%{transform:translate(-29.5px,-1px) rotate(-6.3deg) scale(1.60)} 20%{transform:translate(-2.2px,13.8px) rotate(11.9deg) scale(1.46)} 21.67%{transform:translate(-7.3px,10px) rotate(8.5deg) scale(1.37)} 23.33%{transform:translate(-35.5px,-7.3px) rotate(-10.3deg) scale(1.44)} 25%{transform:translate(-35.5px,-14.8px) rotate(-10.4deg) scale(1.58)} 34.17%{transform:none} 100%{transform:none} }
+    @keyframes mvCco { 0%{transform:translate(-0px,0px) rotate(-0deg) scale(1.00)} 1.67%{transform:translate(-6.8px,-3.8px) rotate(-4.5deg) scale(1.17)} 3.33%{transform:translate(0.6px,-5.3px) rotate(7.8deg) scale(1.45)} 5%{transform:translate(15.8px,11.6px) rotate(11.7deg) scale(1.62)} 6.67%{transform:translate(12px,-0.3px) rotate(-6.7deg) scale(1.59)} 8.33%{transform:translate(-6.2px,-11.5px) rotate(-12.9deg) scale(1.45)} 10%{transform:translate(-17px,6.4px) rotate(4.3deg) scale(1.37)} 11.67%{transform:translate(-7.3px,8.1px) rotate(13.7deg) scale(1.44)} 13.33%{transform:translate(11.1px,-10.7px) rotate(-1.8deg) scale(1.59)} 15%{transform:translate(16.2px,-2.4px) rotate(-14deg) scale(1.62)} 16.67%{transform:translate(1.8px,12px) rotate(-0.7deg) scale(1.51)} 18.33%{transform:translate(-14.8px,-4px) rotate(13.9deg) scale(1.39)} 20%{transform:translate(-13.6px,-9.9px) rotate(3.2deg) scale(1.40)} 21.67%{transform:translate(3.9px,9.2px) rotate(-13.3deg) scale(1.53)} 23.33%{transform:translate(16.7px,5px) rotate(-5.6deg) scale(1.63)} 25%{transform:translate(9.5px,-11.9px) rotate(12.3deg) scale(1.57)} 34.17%{transform:translate(0.9px,-0.6px)} 35.42%{transform:translate(-0.9px,0.6px)} 36.67%{transform:translate(0.9px,-0.6px)} 37.92%{transform:translate(-0.9px,0.6px)} 39.17%{transform:translate(0.9px,-0.6px)} 40.42%{transform:translate(-0.9px,0.6px)} 41.67%{transform:translate(0.9px,-0.6px)} 42.92%{transform:translate(-0.9px,0.6px)} 44.17%{transform:translate(0.9px,-0.6px)} 45.42%{transform:translate(-0.9px,0.6px)} 46.67%{transform:translate(0.9px,-0.6px)} 47.92%{transform:translate(-0.9px,0.6px)} 49.17%{transform:translate(0.9px,-0.6px)} 50.42%{transform:translate(-0.9px,0.6px)} 51.67%{transform:translate(0.9px,-0.6px)} 52.92%{transform:translate(-0.9px,0.6px)} 54.17%{transform:translate(0.9px,-0.6px)} 55.42%{transform:translate(-0.9px,0.6px)} 56.67%{transform:translate(0.9px,-0.6px)} 57.92%{transform:translate(-0.9px,0.6px)} 59.17%{transform:translate(0.9px,-0.6px)} 60.42%{transform:translate(-0.9px,0.6px)} 62.5%{transform:none} 100%{transform:none} }
+    .esc .mv-cojo { transform-origin: center; animation: mvCojo 24s ease-in-out infinite; } .esc .mv-cpar { animation: mvCpar 24s linear infinite; } .esc .mv-cluz { animation: mvCluz 24s ease-in-out infinite; }
+    @keyframes mvCojo { 0%, 25% { transform: scaleY(.04); opacity: 0; } 26.25% { transform: scaleY(.1); opacity: 1; } 35.83%, 54.17% { transform: none; opacity: 1; } 54.67% { transform: scaleY(.1); } 55.42%, 95.83% { transform: none; opacity: 1; } 98.75% { transform: scaleY(.1); opacity: 1; } 100% { transform: scaleY(.04); opacity: 0; } }
+    @keyframes mvCpar { 0%, 25% { opacity: 1; } 27.08%, 97.92% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes mvCluz { 0%, 25% { opacity: 0; } 35.83%, 95.83% { opacity: 1; } 100% { opacity: 0; } }
+    .esc .mv-csel { animation: mvCsel 24s ease-in-out infinite; }
+    @keyframes mvCsel { 0%, 46.67% { transform: translate(-55px, 0); opacity: 0; } 48.33%, 52.92% { transform: translate(-55px, 0); opacity: 1; } 55.83%, 60.42% { transform: translate(56px, -1px); opacity: 1; } 62.92%, 95.83% { transform: none; opacity: 1; } 98.33%, 100% { transform: none; opacity: 0; } }
+    .esc .mv-cn1 { animation: mvCn1 24s linear infinite; } @keyframes mvCn1 { 0%, 23.75% { opacity: 1; } 25%, 98.33% { opacity: 0; } 100% { opacity: 1; } }
+    .esc .mv-cn2 { animation: mvCn2 24s linear infinite; } @keyframes mvCn2 { 0%, 25% { opacity: 0; } 26.67%, 44.58% { opacity: 1; } 45.83%, 100% { opacity: 0; } }
+    .esc .mv-cn3 { animation: mvCn3 24s linear infinite; } @keyframes mvCn3 { 0%, 45.83% { opacity: 0; } 47.5%, 69.58% { opacity: 1; } 70.83%, 100% { opacity: 0; } }
+    .esc .mv-cn4 { animation: mvCn4 24s linear infinite; } @keyframes mvCn4 { 0%, 70.83% { opacity: 0; } 72.5%, 96.67% { opacity: 1; } 98.33%, 100% { opacity: 0; } }
+    .esc .mv-cr1 { animation: mvCr1 24s ease-out infinite; } @keyframes mvCr1 { 0%, 72.92% { stroke-dashoffset: 1; opacity: 0; } 73.12% { stroke-dashoffset: 1; opacity: 1; } 76.25%, 95.83% { stroke-dashoffset: 0; opacity: 1; } 97.92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    .esc .mv-cr2 { animation: mvCr2 24s ease-out infinite; } @keyframes mvCr2 { 0%, 76.67% { stroke-dashoffset: 1; opacity: 0; } 76.88% { stroke-dashoffset: 1; opacity: 1; } 80%, 95.83% { stroke-dashoffset: 0; opacity: 1; } 97.92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    .esc .mv-cr3 { animation: mvCr3 24s ease-out infinite; } @keyframes mvCr3 { 0%, 80.42% { stroke-dashoffset: 1; opacity: 0; } 80.62% { stroke-dashoffset: 1; opacity: 1; } 83.75%, 95.83% { stroke-dashoffset: 0; opacity: 1; } 97.92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    .esc .mv-cr4 { animation: mvCr4 24s ease-out infinite; } @keyframes mvCr4 { 0%, 84.17% { stroke-dashoffset: 1; opacity: 0; } 84.38% { stroke-dashoffset: 1; opacity: 1; } 87.5%, 95.83% { stroke-dashoffset: 0; opacity: 1; } 97.92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .esc [class^="mv-"] { animation: none; } .ap-resp svg { transition: none !important; } }
     /* ===== Tema oscuro (lo genera tema.py) ===== */
     html.oscuro .bg-creamCard{background-color:#2A2622}
@@ -2650,7 +2675,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.44'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.45'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -3291,7 +3316,7 @@
             ojo: 'Mirar desde arriba no es dejar de sentir, ni creerte por encima de nadie. Si el cuerpo tiene hambre, hay que darle de comer. Si algo te duele, hay que atenderlo. El testigo mira para cuidar mejor.', desvio: 's2-2',
             pregunta: 'Ahora mismo, ¿qué pide tu cuerpo? ¿Qué sientes? ¿Qué dice tu mente? ¿Y quién se está dando cuenta?',
             origen: 'Texto propio. La idea de la conciencia testigo aparece en muchas tradiciones de meditación y en la teoría integral de Ken Wilber.' },
-          { id: 'ciclo', video: 'ciclo', titulo: 'El ciclo del testigo', gancho: 'Se duerme y se despierta muchas veces al día.',
+          { id: 'ciclo', escena: 'ciclo', fases: 'ciclo', titulo: 'El ciclo del testigo', gancho: 'Se duerme y se despierta muchas veces al día.',
             ensena: 'La conciencia testigo no está siempre despierta: se duerme y se despierta muchas veces al día. Este es su recorrido, en cuatro fases.',
             texto: [
               '## Fase 1: el testigo está dormido',
@@ -4209,6 +4234,33 @@
     const nube = (x, y, s, c, o = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 10C-52 -2 -36 -10 -27 -4C-22 -20 2 -22 8 -8C20 -16 38 -8 36 2C48 2 50 12 42 14H-40C-44 14 -46 12 -46 10Z" fill="${c}" opacity="${o}"/></g>`;
     const mota = (x, y, r, c, d, t) => `<circle class="mv-mota" style="animation-delay:-${d}s;animation-duration:${t}s" cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
     Object.assign(ESCENAS, {
+      // La parte 2 de «¿Qué es la conciencia testigo?»: el ojo dormido, el ojo que se abre, el círculo que elige y el mensaje del corazón
+      ciclo: u => {
+        const num = (n, x, y) => `<text class="mv-cn${n}" x="${x}" y="${y}" opacity="${n === 4 ? 1 : 0}" text-anchor="middle" font-family="Lora, serif" font-size="25" font-weight="600" fill="#FFF3DA">${n}</text>`;
+        return `
+        <defs>
+          <radialGradient id="a${u}" cx=".5" cy=".42" r=".8"><stop offset="0" stop-color="#5FA39F"/><stop offset=".5" stop-color="#2F6E70"/><stop offset="1" stop-color="#173C46"/></radialGradient>
+          <radialGradient id="b${u}" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#F6E7CD"/></radialGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8825A"/><stop offset=".5" stop-color="#EBC36A"/><stop offset="1" stop-color="#7CC4BE"/></linearGradient>
+          <radialGradient id="d${u}" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#FFD868"/><stop offset="1" stop-color="#DE9C1F"/></radialGradient>
+          <radialGradient id="e${u}" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#FF9A5E"/><stop offset="1" stop-color="#D9531F"/></radialGradient>
+          <radialGradient id="f${u}" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#7CCBC4"/><stop offset="1" stop-color="#2F8582"/></radialGradient>
+          <radialGradient id="g${u}"><stop offset="0" stop-color="#FFF3C9" stop-opacity=".95"/><stop offset="1" stop-color="#FFF3C9" stop-opacity="0"/></radialGradient>
+          <radialGradient id="h${u}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#5DB3AD"/><stop offset="1" stop-color="#1F5A5B"/></radialGradient>
+        </defs>
+        <path d="M-10 -10H410V310H-10Z" fill="url(#a${u})"/>
+        ${[128, 160, 196].map((r, i) => `<circle cx="200" cy="150" r="${r}" fill="none" stroke="#FFF3DA" stroke-opacity="${[.16, .1, .06][i]}" stroke-width="1.500"/>`).join('')}
+        <circle cx="200" cy="150" r="96" fill="url(#b${u})"/><circle cx="200" cy="150" r="96" fill="none" stroke="url(#c${u})" stroke-width="6"/>
+        <circle class="mv-cluz" cx="200" cy="102" r="50" fill="url(#g${u})"/>
+        <g class="mv-cojo"><path d="M166 102C181 80 219 80 234 102C219 124 181 124 166 102Z" fill="#FFFFFF" stroke="#224747" stroke-width="3.500" stroke-linejoin="round"/><circle cx="200" cy="102" r="13" fill="url(#h${u})"/><circle cx="200" cy="102" r="5.500" fill="#122E33"/><circle cx="204.500" cy="97.500" r="2.800" fill="#FFFFFF"/></g>
+        <path class="mv-cpar" opacity="0" d="M166 101C181 117 219 117 234 101M176 109L171 117M188 113.500L185.500 122.500M200 115V124M212 113.500L214.500 122.500M224 109L229 117" fill="none" stroke="#224747" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="mv-ccu"><g class="mv-cvib"><g transform="translate(145 183) scale(1.12)" fill="url(#d${u})" stroke="#A86F0C" stroke-width="1.600" stroke-linejoin="round"><path d="M-22 14C-20 7 -10 6 0 11C10 6 20 7 22 14C20 21 8 21 0 17C-8 21 -20 21 -22 14Z"/><path d="M-7 -8C-3 -11 3 -11 7 -8C13 -3 15 4 17 9L12 11L7 3L8 11C3 9 -3 9 -8 11L-7 3L-12 11L-17 9C-15 4 -13 -3 -7 -8Z"/><circle cx="0" cy="-17" r="7"/></g></g></g>
+        <g class="mv-cnu"><g class="mv-cvib" style="animation-delay:-.23s"><path transform="translate(256 181) scale(1.12)" d="M-15 12C-26 11 -26 -3 -16 -5C-16 -17 -1 -20 5 -12C14 -17 24 -8 19 0C26 5 22 13 14 12Z" fill="url(#f${u})" stroke="#1F5F5E" stroke-width="1.600" stroke-linejoin="round"/></g></g>
+        <g class="mv-cco"><g transform="translate(200 181) scale(1.14) translate(-200 -181)"><path d="M200 201C174 184 179 162 190 162C196 162 200 167 200 171C200 167 204 162 210 162C221 162 226 184 200 201Z" fill="url(#e${u})" stroke="#A63C12" stroke-width="1.600" stroke-linejoin="round"/>
+          ${[[187, 213, 172], [186.500, 213.500, 178], [189, 211, 184], [193, 207, 190]].map(([x, z, y], i) => `<path class="mv-cr${i + 1}" pathLength="1" stroke-dasharray="1" d="M${x} ${y}H${z}" stroke="#FFF8E8" stroke-width="2.600" stroke-linecap="round"/>`).join('')}</g></g>
+        <circle class="mv-csel" cx="200" cy="181" r="29.500" fill="none" stroke="#224747" stroke-width="2.600"/>
+        ${num(1, 112, 240)}${num(2, 112, 78)}${num(3, 288, 78)}${num(4, 288, 240)}`;
+      },
       // Las 6 enseñanzas: seis farolillos en una misma cuerda, entre el árbol del otoño y el de la noche
       faroles: u => {
         const T = [.09, .255, .42, .58, .745, .91], TONO = ['#E2703F', '#EE9A4A', '#F3C25C', '#CFCB86', '#7FC0AE', '#4FA3A6'];
@@ -4751,6 +4803,7 @@
       rellenaNotas();
       refrescarDialogo();
       window.scrollTo({ top: 0 });
+      fase = -1; miraFases();
     }
 
     const MINI_DIALOGO = `<div class="home-mini mt-5">
@@ -4807,6 +4860,36 @@
               : `<button type="button" class="ap-b1" onclick="volverAtras()">Volver a la lista</button>`}</div>`;
     }
 
+    // El vídeo del ciclo, un trozo en bucle por fase (video/ciclo-1.mp4…) y, para «Y vuelta a empezar», entero. Va arriba, fijo, mientras se lee:
+    // sale la fase que se está oyendo o, si no se escucha, la última cuyo título ha pasado de la mitad del hueco que queda para el texto
+    let fase = -1;
+    const barraAlto = () => document.getElementById('navbar').offsetHeight;
+    function htmlFases(it) {
+      const T = it.texto.filter(t => t.startsWith('## ')).length;
+      return `<div class="fases" id="fases" aria-hidden="true">${varias(T, k => { const f = it.fases + (k + 1 < T ? '-' + (k + 1) : ''); return `<video src="video/${f}.mp4?v=${VERSION}" poster="img/${f}.jpg?v=${VERSION}" preload="none" muted loop playsinline></video>`; })}</div>`;
+    }
+    function miraFases() {
+      const c = document.getElementById('fases'); if (!c) return;
+      document.documentElement.style.setProperty('--barra', barraAlto() + 'px');
+      const T = [...document.querySelectorAll('#apTexto .ap-sub')], oye = leyendo && document.querySelector('#apTexto .ap-leyendo');
+      const r = c.getBoundingClientRect(), techo = Math.max(barraAlto(), r.bottom), raya = techo + (innerHeight - techo) / 2;
+      const k = Math.max(0, T.filter(x => oye ? x === oye || x.compareDocumentPosition(oye) & 4 : x.getBoundingClientRect().top <= raya).length - 1);
+      const V = c.children, v = V[k], seVe = r.bottom > 0 && r.top < innerHeight;
+      if (k !== fase) {
+        fase = k; for (const x of V) { x.classList.toggle('va', x === v); if (x !== v) x.pause(); }
+        if (v.readyState) v.currentTime = 0;
+        if (V[k + 1]) V[k + 1].preload = 'auto';
+      }
+      if (!seVe) v.pause(); else if (v.paused) v.play().catch(() => {});
+    }
+    // Lleva a la vista lo que se está leyendo, sin que lo tape el vídeo fijo
+    function aLaVista(x) {
+      const r = x.getBoundingClientRect(), c = document.getElementById('fases'), conVideo = c?.parentElement.contains(x), techo = barraAlto() + (conVideo ? c.offsetHeight : 0);
+      if (r.top >= techo + 10 && r.bottom <= innerHeight - 20) return;
+      if (!conVideo) return x.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      scrollTo({ top: scrollY + r.top - techo - Math.max(14, (innerHeight - techo - r.height) / 2), behavior: 'smooth' });
+    }
+
     function htmlDetalle(p, sec, n) {
       const it = sec.items[n];
       const s = p.split('-')[0];
@@ -4817,7 +4900,7 @@
           <h2 class="ap-voz font-serif text-[26px] font-semibold leading-tight text-warmCharcoal" data-voz="${it.titulo}">${tituloEnDos(s, n, it, minutos(it))}</h2>
           ${it.ensena ? `<div class="ap-ensena"><p class="ap-voz">${it.ensena}</p></div>` : ''}
           ${it.grafico ? GRAFICOS[it.grafico]() : ''}
-          <div class="ap-texto" id="apTexto">${it.texto.map(t => t.startsWith('## ') ? `<h3 class="ap-voz ap-sub">${t.slice(3)}</h3>` : `<p class="ap-voz">${t}</p>`).join('')}</div>
+          <div>${it.fases ? htmlFases(it) : ''}<div class="ap-texto" id="apTexto">${it.texto.map(t => t.startsWith('## ') ? `<h3 class="ap-voz ap-sub">${t.slice(3)}</h3>` : `<p class="ap-voz">${t}</p>`).join('')}</div></div>
           <div class="ap-idea" id="apIdea"><p class="ap-voz">${it.idea}</p></div>
           ${it.ojo ? `<div class="ap-ojo"><p class="ap-voz"><b>Sin irte al otro lado. </b>${it.ojo}</p><button type="button" onclick="abrirApartado('${it.desvio}')">Más sobre esto: ${APARTADOS[it.desvio.split('-')[0]].items[+it.desvio.split('-')[1]].titulo}</button></div>` : ''}
           ${it.senal ? `<dl class="ap-aviso"><div class="ap-voz"><dt>Te has desviado si… </dt><dd>${it.senal}</dd></div><div class="ap-voz"><dt>Para volver </dt><dd>${it.volver}</dd></div></dl>` : ''}
@@ -5001,8 +5084,7 @@
       const marca = (i) => {
         va = i;
         trozos.forEach((x, k) => x.classList.toggle('ap-leyendo', k === i));
-        const r = trozos[i].getBoundingClientRect(), barra = document.getElementById('navbar').offsetHeight;
-        if (r.top < barra + 10 || r.bottom > innerHeight - 20) trozos[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
+        aLaVista(trozos[i]); miraFases();
       };
       const acaba = () => { // solo con la voz del móvil; con la grabación, alFinal()
         if (s !== 's3') marcaLeido(it.id); // una práctica no está hecha por haberla oído
@@ -5083,6 +5165,8 @@
         if (i !== va) marca(i);
         if (fr === i + '-' + k) return;
         fr = i + '-' + k; marcaFrase(trozos[i], k < 0 ? 0 : f[k][0], f[k + 1]?.[0]);
+        const c = document.getElementById('fases'), hueco = c && innerHeight - barraAlto() - c.offsetHeight;
+        if (c?.parentElement.contains(trozos[i]) && trozos[i].offsetHeight > hueco - 30) { const R = [...(window.CSS?.highlights?.get('frase') || [])][0]?.getBoundingClientRect(); if (R && (R.bottom > innerHeight - 16 || R.top < innerHeight - hueco)) scrollBy({ top: R.top - (innerHeight - hueco) - 14, behavior: 'smooth' }); }
       };
       const limpia = () => { document.querySelectorAll('.ap-leyendo').forEach(x => x.classList.remove('ap-leyendo')); marcaFrase(null); fr = ''; pintaAvance(+avance.max); };
       const alFinal = () => { // acaba este texto y la voz sigue sola: el aviso del siguiente o, si es el último, «Fin de los cuentos» y el cuenco
@@ -5212,7 +5296,9 @@
     }
     function marcaLeido(id) { if (!notas.hechos[id]) { notas.hechos[id] = true; guardaNotas(); } }
     // Leído también si llega al final de la página
+    addEventListener('resize', miraFases); document.addEventListener('visibilitychange', () => { if (!document.hidden) miraFases(); });
     addEventListener('scroll', () => {
+      miraFases();
       if (!esApartado(pantallaActual) || !/^s[12456]-/.test(pantallaActual)) return;
       const idea = document.getElementById('apIdea');
       if (idea && idea.getBoundingClientRect().bottom < innerHeight) { const { sec, n } = partes(pantallaActual); marcaLeido(sec.items[n].id); }
