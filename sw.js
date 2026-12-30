@@ -1,7 +1,7 @@
 // Service worker de Amable Mind: primero la red (siempre la versión nueva) y, sin conexión, la copia guardada.
 // Receta de autoactualización de Amable Sleep. CACHE se sube con cada versión, igual que VERSION.
-const CACHE = 'amablemind-v1.48';
-const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'amablemind-v1.49';
+const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './img/logo-1.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
