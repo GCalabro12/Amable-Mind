@@ -371,7 +371,8 @@
     .mi-txt b { font-size: 15px; }
     .mi-txt small { font-size: 13px; line-height: 18px; font-weight: 400; color: #6b645f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .home-cab .inst-pill { position: absolute; left: 14px; top: 13px; }
-    .home-logo { width: 104px; height: 104px; } .home-logo img { width: 100%; height: 100%; } .home-logo.viva { background: none; }
+    .home-logo { width: 104px; height: 104px; } .home-logo img { width: 100%; height: 100%; } .home-logo.viva { background: none; position: relative; }
+    #logoOjo { position: absolute; left: 22.727%; top: 9.091%; width: 53.03%; height: 27.273%; background: 0 0 / 600% 100% no-repeat; } /* el párpado: seis dibujos en una tira */
     .logo-img { display: block; flex: none; background: var(--logo) center / contain no-repeat; }
     .nav-logo { border-radius: 0; }
     /* El nombre: las letras, el lema a su mismo ancho y la flecha, que nace donde acaba el lema. Medidas en 880 × 280 */
@@ -954,7 +955,7 @@
       <div class="home-cab flex flex-col items-center text-center">
         <button class="inst-pill" id="instPill" type="button" onclick="instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar</button>
         <div class="home-dcha"><span class="home-ver" id="verPill"></span><button class="menu-btn" id="menuBtn" type="button" onclick="abrirMenu(true)" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.2h16M4 12h16M4 17.8h16"/></svg></button></div>
-        <span class="logo-img home-logo" aria-hidden="true"><img id="logoVivo" alt="" hidden></span>
+        <span class="logo-img home-logo" aria-hidden="true"><img id="logoVivo" alt="" hidden><i id="logoOjo" hidden></i></span>
         <div class="nombre"><h1 class="letras" aria-label="Amable Mind" translate="no"></h1><span class="flecha" aria-hidden="true"></span><p class="lema"><svg viewBox="0 0 880 280"><text x="2" y="266" textLength="816" lengthAdjust="spacingAndGlyphs"><tspan class="lema-a">Desarrollando la</tspan> <tspan class="lema-m">conciencia testigo</tspan></text></svg></p></div>
       </div>
 
@@ -2691,7 +2692,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.49'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.50'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -5456,12 +5457,21 @@
     };
     document.getElementById('homeApartados').innerHTML = PARTES.map(([t, ss], i) => `<section><h2 class="home-parte">${i + 1}. ${t}</h2><div class="space-y-5">${ss.map((s, k) => portadaDe(s, ss.length > 1 ? `${i + 1}.${k + 1}` : '')).join('')}</div></section>`).join('');
 
-    // El logotipo del Inicio, animado (lo hace logo_animado.py). 1: el ojo parpadea; 2, con ?logo=2: localiza y capta el mensaje.
+    // El logotipo del Inicio, animado (lo hace logo_animado.py): localiza y capta el mensaje, y el ojo parpadea al azar, a veces dos veces seguidas.
     // Debajo está el logotipo quieto: es el que se ve mientras carga, sin conexión o si el móvil pide menos movimiento
-    addEventListener('load', () => {
+    addEventListener('load', async () => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const i = document.getElementById('logoVivo'); i.onload = () => { i.hidden = false; i.parentNode.classList.add('viva'); };
-      i.src = `img/logo-${/[?&]logo=2\b/.test(location.search) ? 2 : 1}.webp?v=${VERSION}`;
+      const i = document.getElementById('logoVivo'), ojo = document.getElementById('logoOjo'), tira = new Image(), espera = ms => new Promise(r => setTimeout(r, ms));
+      i.onload = () => { i.hidden = false; i.parentNode.classList.add('viva'); };
+      i.src = `img/logo-2.webp?v=${VERSION}`; tira.src = `img/ojo.webp?v=${VERSION}`;
+      try { await Promise.all([i.decode(), tira.decode()]); } catch { return; }
+      ojo.style.backgroundImage = `url("${tira.src}")`;
+      for (let otra = false; ;) {
+        await espera(otra ? 180 : 1500 + Math.random() * 4500);
+        if (document.hidden) continue;
+        for (const [k, ms] of [40, 40, 90, 40, 50, 50].entries()) { ojo.style.backgroundPositionX = k * 20 + '%'; ojo.hidden = false; await espera(ms); }
+        ojo.hidden = true; otra = !otra && Math.random() < .2;
+      }
     });
 
     // =========================================================================
