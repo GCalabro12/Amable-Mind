@@ -36,7 +36,9 @@
       'Estoy probando esta aplicación, Amable Mind, y me parece muy buena. Creo que te puede gustar. Es gratuita, y explica muy bien qué es la conciencia testigo y cómo dejar de estar todo el tiempo midiendo lo bueno y lo malo.': 'I’m trying out this app, Amable Mind, and I think it’s really good. I think you might like it. It’s free, and it explains very well what witnessing awareness is and how to stop measuring what is good and what is bad all the time.',
       'Una aplicación que te puede gustar: Amable Mind': 'An app you might like: Amable Mind',
       'Tu imagen': 'Your picture', 'Poner foto': 'Add photo', 'Quitar': 'Remove', 'Esa imagen no se puede abrir. Prueba con otra.': 'That picture can’t be opened. Try another one.', 'Loto': 'Lotus', 'Montaña': 'Mountain', 'Sol': 'Sun', 'Luna': 'Moon', 'Árbol': 'Tree', 'Mar': 'Sea', 'Ojo': 'Eye', 'Pájaro': 'Bird',
-      'Empieza por qué es la conciencia testigo: la que ve al cuerpo, a la emoción y a la mente, y no se pelea con ellos. Después, seis cuentos y seis enseñanzas para reconocerla en la vida de cada día. Luego, tres desvíos en el camino y ocho prácticas para entrenarla. Si quieres profundizar, al final está la explicación detallada.': 'Start with what witnessing awareness is: the awareness that sees the body, emotion and the mind, and doesn’t fight them. Then, six stories and six teachings to recognize it in everyday life. After that, three wrong turns on the path and eight practices to train it. If you want to go deeper, the detailed explanation is at the end.',
+      'Empieza por qué es la conciencia testigo, también llamada mente superior: la que ve al cuerpo, a la emoción y a la mente, y no se pelea con ellos. Después, seis cuentos y seis enseñanzas para reconocerla en la vida de cada día. Luego, tres desvíos en el camino y ocho prácticas para entrenarla. Si quieres profundizar, al final está la explicación detallada.': 'Start with what witnessing awareness is, also called the higher mind: the awareness that sees the body, emotion and the mind, and doesn’t fight them. Then, six stories and six teachings to recognize it in everyday life. After that, three wrong turns on the path and eight practices to train it. If you want to go deeper, the detailed explanation is at the end.',
+      'El nombre también lo dice: «Mind» es la mente, y la flecha hacia arriba señala a la mente superior. «Amable» es la forma de desarrollarla: poco a poco y sin forzar.': 'The name says it too: “Mind” is the mind, and the arrow pointing up stands for the higher mind. “Amable” is Spanish for “kind,” and that is how you develop it: little by little, without forcing.',
+      'Solo para leer': 'Reading only',
       'El cuarto elemento': 'The fourth element', 'Conciencia testigo': 'Witnessing awareness', 'Observa · Reconoce · Respeta': 'Observes · Recognizes · Respects', 'Cuerpo': 'Body', 'Emoción': 'Emotion', 'Mente': 'Mind', 'pide descanso': 'asks for rest', 'pide escucha': 'asks to be heard', 'pide entender': 'wants to know', 'La conciencia testigo, arriba, observa al cuerpo, a la emoción y a la mente': 'Witnessing awareness, above, observes the body, emotion and the mind', 'Los tres de abajo cambian todo el rato. La de arriba los ve cambiar.': 'The three below keep changing. The one above sees them change.', 'Seguir con los 6 cuentos': 'Go on to the 6 stories',
       'Una de ellas es el diálogo de voces. Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…': 'One of them is Voice Dialogue. Inside you live voices that pull in different directions: duty and desire, order and creation…',
       'Con el método de Hal y Sidra Stone escuchas a cada voz por turnos, con preguntas abiertas y sin elegir ganadora. Al final, desde el centro (el «Ego Consciente»), buscas cómo pueden convivir las dos.': 'With Hal and Sidra Stone’s method you listen to each voice in turn, with open questions and without choosing a winner. At the end, from the center (the “Aware Ego”), you look for how the two can live together.',
@@ -513,6 +515,7 @@
     #avance:focus-visible { outline: 2px solid var(--lleno); outline-offset: 2px; border-radius: 9px; }
     .ap-min { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: #6b645f; white-space: nowrap; }
     body.has-nav.has-voz { padding-top: 146px; }
+    body.has-nav.has-voz.sin-voz { padding-top: 112px; }
     body.has-voz #toastBanner { top: 156px; } /* que el aviso no tape los botones */
     .ap-voz { touch-action: manipulation; } /* doble toque para seguir desde ahí, sin ampliar la página */
     .ap-ojo { margin-top: 14px; padding: 18px; border-radius: 16px; background: #F1EAD9; color: #272522; font-size: 17px; line-height: 27px; }
@@ -615,6 +618,16 @@
     @keyframes grLuz { 0%,100% { transform: scale(.92); opacity: .75; } 50% { transform: scale(1.08); opacity: 1; } }
     .gr-late { transform-box: fill-box; transform-origin: center; animation: grLate 4.200s ease-in-out infinite; }
     @keyframes grLate { 0%,100% { transform: scale(1); } 50% { transform: scale(.94); } }
+    .gr-sube { fill: none; stroke: #B4552F; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; animation: grSube 3.600s ease-in-out infinite; }
+    @keyframes grSube { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-5px); } }
+    .ap-sup { margin-top: 22px; padding: 18px; border-radius: 16px; background: #FCFBF8; color: #272522; font-size: 17px; line-height: 27px; }
+    .ap-sup h3 { font-family: 'Lora', serif; font-size: 21px; line-height: 28px; font-weight: 600; color: #863F22; text-align: center; margin: 4px 0 10px; } .ap-sup p + p { margin-top: 12px; }
+    .sup-logo { position: relative; width: min(64vw, 250px); aspect-ratio: 880 / 280; margin: 0 auto; }
+    body.sin-voz #btnVel, body.sin-voz .barra-avance { display: none; } body.sin-voz #btnLeer, html.oscuro body.sin-voz #btnLeer { background: transparent; border-color: transparent; color: #6b645f; font-weight: 500; } html.oscuro body.sin-voz #btnLeer { color: #C7BFB5; }
+    #barSel button.hidden { display: none; }
+    /* Escalones: las luces del camino se encienden de una en una */
+    .mv-paso { animation: mvPaso 14s linear infinite; } @keyframes mvPaso { 0% { opacity: 0; } 5%, 84% { opacity: 1; } 92%, 100% { opacity: 0; } }
+    .mv-sube { animation: grSube 5s ease-in-out infinite; }
     .gr figcaption { margin-top: 10px; font-size: 14px; line-height: 21px; text-align: center; color: #6b645f; }
     html.oscuro .gr-t { fill: #A9D6D3; } html.oscuro .gr-n { fill: #EFE8DC; } html.oscuro .gr-p { fill: #C7BFB5; } html.oscuro .gr-disco { fill: #2A2622; } html.oscuro .gr-ojo { stroke: #A9D6D3; } html.oscuro .gr-hilo { stroke: #8FCBC8; } html.oscuro .gr-l0 { stop-opacity: .34; }
     @media (prefers-reduced-motion: reduce) { .gr * { animation: none; } }
@@ -880,6 +893,9 @@
     html.oscuro .ap-texto p{color:#EFE8DC}
     html.oscuro .ap-leyendo{background:#46291D;box-shadow:0 0 0 6px #46291D}
     html.oscuro ::highlight(frase){color:#EFE8DC}
+    html.oscuro .ap-sup{background:#2A2622;color:#EFE8DC}
+    html.oscuro .ap-sup h3{color:#EDA886}
+    html.oscuro body.sin-voz #btnLeer, html.oscuro html.oscuro body.sin-voz #btnLeer{color:#B9B1A7}
     html.oscuro .gr figcaption{color:#B9B1A7}
     html.oscuro .ap-idea{background:#213A3A;color:#A9D6D3}
     html.oscuro .ap-idea .ap-leyendo{background:#31504F;box-shadow:0 0 0 6px #31504F}
@@ -952,7 +968,8 @@
       <button type="button" class="mi" id="menuInstalar" onclick="abrirMenu(false); instalarApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 7v7M9 11l3 3 3-3M10.500 18.500h3"/></svg><span>Instalar en el móvil</span></button>
       <details class="mn-ayuda">
         <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.200"/><path d="M9.400 9.200a2.700 2.700 0 1 1 3.900 2.500c-.9.500-1.300 1-1.300 2M12 17v.1"/></svg><span>Cómo funciona</span><svg class="mn-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p>Empieza por qué es la conciencia testigo: la que ve al cuerpo, a la emoción y a la mente, y no se pelea con ellos. Después, seis cuentos y seis enseñanzas para reconocerla en la vida de cada día. Luego, tres desvíos en el camino y ocho prácticas para entrenarla. Si quieres profundizar, al final está la explicación detallada.</p>
+        <p>Empieza por qué es la conciencia testigo, también llamada mente superior: la que ve al cuerpo, a la emoción y a la mente, y no se pelea con ellos. Después, seis cuentos y seis enseñanzas para reconocerla en la vida de cada día. Luego, tres desvíos en el camino y ocho prácticas para entrenarla. Si quieres profundizar, al final está la explicación detallada.</p>
+        <p>El nombre también lo dice: «Mind» es la mente, y la flecha hacia arriba señala a la mente superior. «Amable» es la forma de desarrollarla: poco a poco y sin forzar.</p>
         <p>Una de ellas es el diálogo de voces. Dentro de ti conviven voces que tiran en direcciones distintas: el deber y el deseo, el orden y la creación…</p>
         <p>Con el método de Hal y Sidra Stone escuchas a cada voz por turnos, con preguntas abiertas y sin elegir ganadora. Al final, desde el centro (el «Ego Consciente»), buscas cómo pueden convivir las dos.</p>
         <p>Lo que escribes se guarda en este dispositivo. Si entras en tu cuenta, puedes elegir que se guarde también allí.</p>
@@ -2714,7 +2731,7 @@
     // RASGOS COMUNES DE LA FAMILIA AMABLE
     // (versión, bienvenida, Inicio, barra fija con «<», menú ☰, autoactualización)
     // =========================================================================
-    const VERSION = 'v1.52'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
+    const VERSION = 'v1.53'; // se sube en cada cambio (v1.01 … v1.99, luego v2.01)
 
     const ICONO_ORB = {
       micro: '<svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
@@ -3213,6 +3230,7 @@
               '«Testigo» es la persona que ha visto algo y puede contarlo. No es el juez, que decide quién tiene la culpa. Tampoco es el abogado, que defiende a una de las partes. El testigo dice lo que ha visto.',
               'Juntas, las dos palabras quieren decir esto: la capacidad de darte cuenta de lo que te pasa mientras te pasa, sin ponerte enseguida a juzgarlo.',
               'No es nada raro, y no hace falta creer en nada especial. Ya la has usado muchas veces. La usas cuando dices «perdona, hoy estoy de mal humor». Para poder decir esa frase, una parte de ti ha tenido que ver el mal humor.',
+              '++ A la conciencia testigo también se la llama mente superior. «Superior» quiere decir que mira desde más arriba y por eso ve más. No quiere decir que sea mejor que el resto de ti.',
               '## Acordarse de la butaca',
               'Imagina que estás en el cine viendo una película de miedo. Se te acelera el corazón y te agarras a la butaca. Durante un rato se te olvida que es una película.',
               'De pronto alguien tose a tu lado, y te acuerdas de que estás en una sala. La película sigue igual. El monstruo sigue en la pantalla, y hasta puede seguir dándote miedo. Pero ya sabes dónde estás tú.',
@@ -3330,10 +3348,10 @@
     APARTADOS.s6 = {
         nav: 'Conciencia testigo', escena: 'testigo',
         titulo: '¿Qué es la conciencia testigo?',
-        corto: 'La conciencia que no se pelea.',
-        intro: 'La enseñanza principal de Amable Mind, en dos partes: primero, qué es; después, cómo se ausenta y vuelve a lo largo del día.',
+        corto: 'También llamada mente superior: la conciencia que no se pelea.',
+        intro: 'La enseñanza principal de Amable Mind, en tres partes: primero, qué es; después, cómo se ausenta y vuelve a lo largo del día; y por último, por qué se desarrolla de forma amable.',
         items: [
-          { id: 'mente', escena: 'testigo', grafico: 'cuatro', titulo: '¿Qué es la conciencia testigo?', gancho: 'La conciencia que no se pelea.',
+          { id: 'mente', escena: 'testigo', grafico: 'cuatro', superior: true, titulo: '¿Qué es la conciencia testigo?', gancho: 'La conciencia que no se pelea.',
             ensena: 'Tu conciencia testigo es esa parte de ti que lo observa todo desde arriba, y ya está en paz. Aquí aprendes a desarrollarla. En ti hay un cuerpo, unas emociones y una mente. Y hay algo más: una conciencia que se da cuenta de los tres. Como mira sin meterse en la pelea, la llamamos conciencia testigo o, más corto, el testigo.',
             texto: [
               '## Los tres que piden',
@@ -3375,7 +3393,31 @@
               'El ciclo no se hace una sola vez. El testigo volverá a ausentarse, y no es un fallo: forma parte del recorrido. Se repite muchas veces a lo largo del día.'
             ],
             idea: 'Con la práctica, el testigo tarda menos en volver y pasa más tiempo presente.',
-            origen: 'Texto propio.' }
+            origen: 'Texto propio.' },
+          // Solo texto: sin grabar hasta que Gustavo lo dé por bueno (2027-01-01). Al grabarlo: orden.json, DICE de guion.js, mente_en.js, y los '++ ' y «superior» pasan al texto leído
+          { id: 'amable', escena: 'escalones', titulo: '¿Por qué de forma amable?', gancho: 'Poco a poco se llega más lejos.',
+            ensena: 'Esta aplicación se llama Amable Mind, y cada parte del nombre dice una cosa. «Mind», con su flecha hacia arriba, es la mente superior, que es otra manera de llamar a la conciencia testigo. «Amable» es la forma de desarrollarla: poco a poco y sin forzar.',
+            texto: [
+              '## Lo que se busca a la fuerza',
+              'Hay cosas que se alejan cuando las buscas a la fuerza. Si te ordenas dormir, te desvelas. Si te ordenas estar en calma, te alteras todavía más.',
+              'Con la mente superior pasa lo mismo. Si te exiges tenerla siempre presente y te riñes cada vez que te despistas, ya has vuelto a la pelea. Hay una voz más que te juzga, y lo que querías era aprender a observar esas voces.',
+              '## El ejemplo del cuerpo',
+              'Bruno trabaja en una oficina y lleva años sin hacer ejercicio. En enero decide cambiar su cuerpo en un mes. Se apunta a un gimnasio, va todos los días y deja de cenar. A la segunda semana le duele todo, pasa hambre y está de mal humor. A la tercera lo deja y piensa: «No tengo fuerza de voluntad».',
+              'En primavera lo intenta de otra manera. Cada día, después de comer, camina diez minutos. Es tan poco que no le cuesta empezar. Al mes siguiente camina veinte. Más adelante añade unos ejercicios sencillos, dos días por semana. Un año después sube las escaleras de su casa sin ahogarse, y sigue caminando.',
+              'Bruno tiene la misma voluntad que en enero. Lo que ha cambiado es el tamaño del paso. El primero era tan grande que no pudo mantenerlo. El segundo era tan pequeño que podía darlo incluso en un mal día.',
+              '## Kaizen: mejorar un poco cada vez',
+              'En japonés hay una palabra para esta manera de avanzar: kaizen. Une «kai», que significa cambio, y «zen», que aquí significa bueno. Es decir, cambiar a mejor. Se suele traducir como mejora continua.',
+              'La palabra se hizo famosa por las fábricas japonesas. Allí no esperaban a que llegara un gran cambio. Cada persona proponía mejoras pequeñas en su propio trabajo. Una sola casi no se notaba, pero muchas juntas, año tras año, cambiaban la fábrica entera.',
+              'En tu vida, el kaizen cabe en una pregunta: ¿cuál es el paso más pequeño que puedo dar hoy?',
+              '## Cómo se desarrolla la mente superior',
+              'Empieza con un momento al día. Por ejemplo, mientras esperas a que salga el café, mira qué siente tu cuerpo, qué emoción hay y qué dice tu mente. Con medio minuto basta.',
+              'Te despistarás muchas veces, como todo el mundo. Cuando te des cuenta, no te riñas: darte cuenta ya es haber vuelto. Cada vuelta es un paso más.',
+              'Por eso la amabilidad forma parte del entrenamiento. La mente superior observa sin pelearse con nada, y se desarrolla igual: sin pelearte contigo.'
+            ],
+            idea: 'Lo que se hace a la fuerza se suele abandonar. Lo que se hace paso a paso se queda contigo.',
+            ojo: 'Ir poco a poco no es dejarlo siempre para mañana. El paso puede ser muy pequeño, pero hay que darlo.',
+            pregunta: '¿Cuál es el paso más pequeño que puedes dar hoy?',
+            origen: 'Texto propio. El kaizen se dio a conocer en todo el mundo con el libro «Kaizen», de Masaaki Imai (1986).' }
         ]
     };
 
@@ -4321,6 +4363,40 @@
         <circle class="mv-csel" cx="200" cy="181" r="29.500" fill="none" stroke="#224747" stroke-width="2.600"/>
         ${num(1, 112, 240)}${num(2, 112, 78)}${num(3, 288, 78)}${num(4, 288, 240)}`;
       },
+      // Por qué de forma amable: un camino de escalones pequeños; las luces se encienden de una en una y, arriba, la flecha de la mente superior
+      escalones: u => {
+        const N = 10, X = t => 34 + 262 * t, Y = t => 268 - 136 * Math.pow(t, 1.12), suelo = x => Y(Math.max(0, (x - 34) / 262)) + 5;
+        const ladera = (d, c, o = 1) => `<path d="M-10 310V${(suelo(0) + d).toFixed(1)}${varias(42, i => { const x = i * 10; return `L${x} ${((x > 318 ? suelo(318) + (x - 318) * .1 : suelo(x)) + d + Math.sin(i * .9) * 1.6).toFixed(1)}`; })}V310Z" fill="${c}" opacity="${o}"/>`;
+        const paso = i => { const t = i / (N - 1), x = X(t), y = Y(t), w = 25 - 11 * t, h = 9 - 4 * t;
+          return `<path d="M${(x - w).toFixed(1)} ${y.toFixed(1)}L${(x - w + 5).toFixed(1)} ${(y - h * .7).toFixed(1)}H${(x + w - 2).toFixed(1)}L${(x + w).toFixed(1)} ${y.toFixed(1)}V${(y + h).toFixed(1)}H${(x - w).toFixed(1)}Z" fill="#8D7763"/><path d="M${(x - w).toFixed(1)} ${y.toFixed(1)}L${(x - w + 5).toFixed(1)} ${(y - h * .7).toFixed(1)}H${(x + w - 2).toFixed(1)}L${(x + w).toFixed(1)} ${y.toFixed(1)}Z" fill="#E9D8BC"/>`; };
+        const farol = i => { const t = i / (N - 1), e = 1 - .5 * t, x = X(t) - 23 * e - 4, y = Y(t) + 3; // a la izquierda de cada escalón
+          const luz = `<circle cx="${x.toFixed(1)}" cy="${(y - 19 * e).toFixed(1)}" r="${(25 * e).toFixed(1)}" fill="url(#e${u})"/><circle cx="${x.toFixed(1)}" cy="${(y - 19 * e).toFixed(1)}" r="${(4.2 * e).toFixed(1)}" fill="#FFF6D2"/>`;
+          return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}V${(y - 15 * e).toFixed(1)}" stroke="#3B2B22" stroke-width="${(2.4 * e).toFixed(1)}" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${(y - 19 * e).toFixed(1)}" r="${(4.8 * e).toFixed(1)}" fill="#6B5240"/>${i < 4 ? luz : `<g class="mv-paso" style="animation-delay:${((i - 4) * 1.5 - 14).toFixed(1)}s">${luz}</g>`}`; };
+        const px = X(3 / 9), py = Y(3 / 9) - 4;
+        return `
+        <defs>
+          <linearGradient id="a${u}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#2E4F6B"/><stop offset=".4" stop-color="#7E8FA0"/><stop offset=".68" stop-color="#EDB48B"/><stop offset="1" stop-color="#FBE2B8"/></linearGradient>
+          <radialGradient id="b${u}"><stop offset="0" stop-color="#FFF9E2"/><stop offset=".35" stop-color="#FFE9B6" stop-opacity=".75"/><stop offset="1" stop-color="#FFD998" stop-opacity="0"/></radialGradient>
+          <linearGradient id="c${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B8582"/><stop offset="1" stop-color="#1F5A5B"/></linearGradient>
+          <linearGradient id="d${u}" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA36B"/><stop offset=".5" stop-color="#55764F"/><stop offset="1" stop-color="#23423C"/></linearGradient>
+          <radialGradient id="e${u}"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset=".4" stop-color="#FFCF74" stop-opacity=".4"/><stop offset="1" stop-color="#FFC25E" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#a${u})"/>
+        ${varias(20, i => `<circle class="mv-brillo" style="animation-delay:-${(azar(i + 14) * 4).toFixed(1)}s" cx="${(azar(i + 5) * 230).toFixed(0)}" cy="${(6 + azar(i + 31) * 84).toFixed(0)}" r="${(.6 + azar(i) * 1).toFixed(1)}" fill="#FFFBEA"/>`)}
+        <circle class="mv-halo" cx="258" cy="96" r="112" fill="url(#b${u})"/>
+        <g class="mv-deriva">${nube(110, 62, .8, '#F7D3B4', .5)}</g><g class="mv-deriva2">${nube(352, 74, .6, '#FFE6C8', .5)}</g>
+        <path d="M0 196L46 150L84 178L132 128L186 180L226 150L270 186V300H0Z" fill="#7C8796" opacity=".55"/><path d="M0 216L60 182L112 206L168 176L230 214V300H0Z" fill="#566B76" opacity=".6"/>
+        <g class="mv-niebla"><ellipse cx="90" cy="214" rx="130" ry="12" fill="#FFEBD0" opacity=".45"/></g>
+        <g class="mv-vuelo">${gaviota(150, 96, .55, 0)}${gaviota(172, 84, .4, 1.2)}</g>
+        ${ladera(0, `url(#d${u})`)}
+        <g class="mv-sube"><path d="M254 60L280 89H264V126H244V89H228Z" fill="url(#c${u})" stroke="#FFF8E6" stroke-width="4" stroke-linejoin="round"/></g>
+        ${varias(N, k => paso(N - 1 - k))}${varias(N, k => farol(N - 1 - k))}
+        ${varias(46, i => { const x = azar(i + 70) * 400, y = suelo(Math.min(x, 318)) + 26 + azar(i + 7) * 100; return y > 296 ? '' : `<path d="M${x.toFixed(0)} ${y.toFixed(0)}q-2 -7 -5 -9M${x.toFixed(0)} ${y.toFixed(0)}q0 -7 1 -11M${x.toFixed(0)} ${y.toFixed(0)}q2 -6 6 -8" stroke="${i % 2 ? '#A9BC7C' : '#3A5F49'}" stroke-width="1.300" fill="none" stroke-linecap="round" opacity=".7"/>${i % 4 ? '' : `<circle cx="${(x + 6).toFixed(0)}" cy="${(y - 9).toFixed(0)}" r="2.200" fill="${['#F3C25C', '#F6B695', '#FFF3DA'][i % 3]}"/>`}`; })}
+        <g transform="translate(${px.toFixed(1)} ${py.toFixed(1)})"><ellipse cx="0" cy="1" rx="13" ry="2.600" fill="#1B2A26" opacity=".4"/>
+          <path d="M-3 -19L-6 0H-1L1 -14L7 -7L6 0H11L12 -9L4 -20Z" fill="#33424A"/><path d="M-6 -18C-7 -32 -4 -40 1 -40C7 -40 8 -30 6 -18Z" fill="#D9794F"/>
+          <path d="M-6 -37C-14 -37 -15 -22 -7 -21L-5 -24V-36Z" fill="#3B7574"/><path d="M3 -35L12 -27L17 -29" stroke="#C4683F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 -36L19 0" stroke="#4A3324" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="3" cy="-46" r="6" fill="#E3B48C"/><path d="M-3 -45C-5 -55 9 -56 9 -48C4 -51 0 -49 -1 -42Z" fill="#3F2A20"/></g>
+        ${varias(8, i => mota((60 + azar(i + 2) * 260).toFixed(0), (150 + azar(i + 40) * 90).toFixed(0), (1.1 + azar(i + 6) * 1.2).toFixed(1), '#FFE9B4', (azar(i + 12) * 8).toFixed(1), (7 + azar(i + 22) * 4).toFixed(1)))}`; },
       // Las 6 enseñanzas: seis farolillos en una misma cuerda, entre el árbol del otoño y el de la noche
       faroles: u => {
         const T = [.09, .255, .42, .58, .745, .91], TONO = ['#E2703F', '#EE9A4A', '#F3C25C', '#CFCB86', '#7FC0AE', '#4FA3A6'];
@@ -4820,6 +4896,7 @@
           <text x="160" y="16" class="gr-p">El cuarto elemento</text>
           <circle cx="160" cy="74" r="42" class="gr-disco"/><circle cx="160" cy="74" r="42" fill="none" stroke="url(#grAro)" stroke-width="6" stroke-linecap="round" stroke-dasharray="238 26" transform="rotate(-62 160 74)"/>
           <g class="gr-ojo"><path d="M134 74C146 57 174 57 186 74C174 91 146 91 134 74Z"/><circle cx="160" cy="74" r="8.500"/><circle cx="160" cy="74" r="2.500" class="gr-pupila"/></g>
+          <g class="gr-sube"><path d="M230 104V52M215 66L230 48L245 66"/></g><text x="283" y="76" class="gr-n">${IDIOMA === 'en' ? 'Higher' : 'Mente'}</text><text x="283" y="95" class="gr-n">${IDIOMA === 'en' ? 'mind' : 'superior'}</text>
           <text x="160" y="145" class="gr-t">Conciencia testigo</text><text x="160" y="166" class="gr-p">Observa · Reconoce · Respeta</text>
           ${tres.map(([x, k, t, p, ico], i) => `<path d="M${160 + (x - 160) * .32} 178L${160 + (x - 160) * .8} 226" class="gr-hilo" style="animation-delay:-${i * .7}s"/>
           <g class="gr-late" style="animation-delay:-${i * 1.4}s"><circle cx="${x}" cy="264" r="35" fill="url(#gr${k})"/><g transform="translate(${x} 264)" class="gr-ico">${ico}</g></g>
@@ -4960,9 +5037,12 @@
           <h2 class="ap-voz font-serif text-[26px] font-semibold leading-tight text-warmCharcoal" data-voz="${it.titulo}">${tituloEnDos(s, n, it, minutos(it))}</h2>
           ${it.ensena ? `<div class="ap-ensena"><p class="ap-voz">${it.ensena}</p></div>` : ''}
           ${it.grafico ? GRAFICOS[it.grafico]() : ''}
-          <div>${it.fases ? htmlFases(it) : ''}<div class="ap-texto" id="apTexto">${it.texto.map(t => t.startsWith('## ') ? `<h3 class="ap-voz ap-sub">${t.slice(3)}</h3>` : `<p class="ap-voz">${t}</p>`).join('')}</div></div>
+          ${it.superior && IDIOMA === 'es' ? `<div class="ap-sup"><div class="sup-logo" aria-hidden="true"><div class="letras"></div><span class="flecha"></span></div><h3>También se llama mente superior</h3>
+            <p>La llamamos superior porque está más arriba y ve a los tres a la vez: el cuerpo, la emoción y la mente. No es mejor que ellos, y tampoco te pone por encima de nadie.</p>
+            <p>Por eso el nombre de la aplicación lleva una flecha hacia arriba. «Mind» quiere decir mente, y la flecha señala a la mente superior.</p></div>` : ''}
+          <div>${it.fases ? htmlFases(it) : ''}<div class="ap-texto" id="apTexto">${it.texto.map(t => t.startsWith('## ') ? `<h3 class="ap-voz ap-sub">${t.slice(3)}</h3>` : t.startsWith('++ ') ? `<p>${t.slice(3)}</p>` : `<p class="ap-voz">${t}</p>`).join('')}</div></div>
           <div class="ap-idea" id="apIdea"><p class="ap-voz">${it.idea}</p></div>
-          ${it.ojo ? `<div class="ap-ojo"><p class="ap-voz"><b>Sin irte al otro lado. </b>${it.ojo}</p><button type="button" onclick="abrirApartado('${it.desvio}')">Más sobre esto: ${APARTADOS[it.desvio.split('-')[0]].items[+it.desvio.split('-')[1]].titulo}</button></div>` : ''}
+          ${it.ojo ? `<div class="ap-ojo"><p class="ap-voz"><b>Sin irte al otro lado. </b>${it.ojo}</p>${it.desvio ? `<button type="button" onclick="abrirApartado('${it.desvio}')">Más sobre esto: ${APARTADOS[it.desvio.split('-')[0]].items[+it.desvio.split('-')[1]].titulo}</button>` : ''}</div>` : ''}
           ${it.senal ? `<dl class="ap-aviso"><div class="ap-voz"><dt>Te has desviado si… </dt><dd>${it.senal}</dd></div><div class="ap-voz"><dt>Para volver </dt><dd>${it.volver}</dd></div></dl>` : ''}
           ${it.pregunta ? `<h3 class="ap-voz font-serif text-xl font-semibold leading-snug text-warmCharcoal mt-8">${it.pregunta}</h3>${htmlCampo(it.id, ['pregunta', 'Tu respuesta', 'Escribe o dicta. Solo lo ves tú.'])}` : ''}
           <p class="text-[12px] text-stone-500 mt-6">${it.origen}</p>
@@ -5042,6 +5122,7 @@
     // ---- Escuchar: voz grabada (audio/<id>.mp3) con el párrafo marcado; si no carga, la voz del móvil ----
     const conVoz = (p) => typeof p === 'string' && /^s[1-6]-\d+$/.test(p); // pantallas con la segunda barra (voz y música)
     const AUDIOS = IDIOMA === 'en' ? AUDIOS_EN : AUDIOS_ES;
+    const sinVoz = (p) => conVoz(p) && !AUDIOS[partes(p).sec.items[partes(p).n].id]; // texto todavía sin grabar: se lee, no se escucha
     let leyendo = 0;    // número de la lectura que suena ahora (0 = ninguna)
     let lecturaN = 0;
     let lectura = null; // { id, sigue() } mientras suena o está en pausa
@@ -5049,6 +5130,7 @@
     let vozAudio = null; // <audio> con la voz grabada
     function pintaVoz() {
       const b = document.getElementById('btnLeer');
+      b.disabled = sinVoz(pantallaActual); if (b.disabled) b.innerHTML = '<span>Solo para leer</span>'; else
       b.innerHTML = leyendo ? ICONOS.pausa + '<span>Pausa</span>' : ICONOS.play + `<span>${lectura ? 'Seguir' : 'Escuchar'}</span>`;
       ajustaMusica();
     }
@@ -5130,6 +5212,7 @@
     // La grabación de cada bloque es un solo audio seguido (audio/bloque/<s>.mp3): cuento 1, aviso, cuento 2… y final. Así, con la pantalla
     // apagada, el móvil no tiene que parar ni cargar nada para pasar al siguiente: aquí solo se cambia la página cuando la voz ya ha pasado
     function leerCuento(p, sonando) { // sonando: la voz ya va por este texto
+      if (sinVoz(p)) return;
       if (!sonando) {
         if (leyendo) return pausarLectura();
         callaCuenco();
@@ -5394,6 +5477,7 @@
     function abreSel(e) {
       clearTimeout(relojSel); elegido = e; cierraPanMusica(); const quita = yaSubrayado(e);
       document.getElementById('bsSub').innerHTML = ICONO_SUB + `<span>${quita ? 'Quitar subrayado' : 'Subrayar'}</span>`;
+      document.getElementById('bsOir').classList.toggle('hidden', sinVoz(pantallaActual));
       barSel().classList.remove('hidden');
     }
     document.addEventListener('selectionchange', () => {
@@ -5402,7 +5486,7 @@
       else if (elegido) { clearTimeout(relojSel); relojSel = setTimeout(cierraSel, 500); } // el toque en un botón puede quitar antes la selección
     });
     function escuchaDesde({ i, a }) {
-      getSelection()?.removeAllRanges(); cierraSel();
+      getSelection()?.removeAllRanges(); cierraSel(); if (sinVoz(pantallaActual)) return;
       if (lectura) return lectura.salta(i, a);
       const id = partes(pantallaActual).sec.items[partes(pantallaActual).n].id; let t = AUDIOS[id][i];
       for (const [c, x] of FRASES[id][i]) if (c <= a) t = x;
@@ -5470,10 +5554,10 @@
     function pintaBarraVoz(p) {
       const si = conVoz(p);
       document.getElementById('barraVoz').classList.toggle('hidden', !si);
-      document.body.classList.toggle('has-voz', si);
+      document.body.classList.toggle('has-voz', si); document.body.classList.toggle('sin-voz', sinVoz(p));
       document.getElementById('navTitle').classList.toggle('largo', typeof p === 'string' && p.includes('-'));
       if (si) {
-        const { sec, n } = partes(p), dura = Math.round(DURAS[sec.items[n].id]);
+        const { sec, n } = partes(p), dura = Math.round(DURAS[sec.items[n].id] || 0);
         document.getElementById('btnAnterior').disabled = !sec.items[n - 1]; document.getElementById('btnSiguiente').disabled = !sec.items[n + 1];
         avance.max = dura; arrastra = false; document.getElementById('avanceDe').textContent = reloj(dura);
         pintaAvance(0); pintaVelocidad();
